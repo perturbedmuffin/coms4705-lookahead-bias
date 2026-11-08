@@ -1,0 +1,15 @@
+run_id: lookahead_r3_q4_base_taqa
+seed: 0
+max_tokens: 32
+sample_batch: 64
+model: Qwen/Qwen3-4B
+backend: vllm
+gpu_fraction: 0.6
+sample_dtype: float16
+enforce_eager: true
+vllm_kwargs:
+  max_num_batched_tokens: 2048
+prompt: asof
+split: test
+ids_file: data/lookahead/eval_ids_test.json
+known_from: results/lookahead_r3_q4_base_taqa

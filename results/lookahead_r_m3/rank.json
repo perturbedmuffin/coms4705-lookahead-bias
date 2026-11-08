@@ -1,0 +1,10 @@
+{
+ "n_pairs": 1307,
+ "post_rank_median": 1.0,
+ "post_top1": 0.449885233358837,
+ "post_top10": 0.9143075745983168,
+ "pre_rank_median": 6.0,
+ "pre_top1": 0.1782708492731446,
+ "logp_post_minus_pre_mean": 0.08954720199108124,
+ "post_beats_pre": 0.504973221117062
+}

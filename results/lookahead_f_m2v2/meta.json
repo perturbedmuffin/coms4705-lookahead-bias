@@ -1,0 +1,10 @@
+{
+ "command": "uv run python scripts/measure_lookahead.py configs/lookahead/f_m2v2.yaml",
+ "commit": "2194ad9",
+ "started": "2026-11-08 06:04:40",
+ "config": "configs/lookahead/f_m2v2.yaml",
+ "finished": "2026-11-08 06:06:24",
+ "generate_seconds": 98.2,
+ "n_prompts": 1887,
+ "peak_vram_gb": 9.69
+}

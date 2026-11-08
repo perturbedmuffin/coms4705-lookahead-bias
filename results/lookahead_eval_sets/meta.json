@@ -1,0 +1,7 @@
+{
+ "command": "uv run python scripts/make_eval_sets.py configs/lookahead/eval_sets.yaml",
+ "commit": "f6ca1a8",
+ "started": "2026-11-07 17:58:14",
+ "config": "configs/lookahead/eval_sets.yaml",
+ "finished": "2026-11-07 17:58:24"
+}

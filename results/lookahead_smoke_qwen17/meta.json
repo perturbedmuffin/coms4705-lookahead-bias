@@ -1,0 +1,10 @@
+{
+ "command": "uv run python scripts/measure_lookahead.py configs/lookahead/go_qwen17.yaml --limit 150 --run-id lookahead_smoke_qwen17",
+ "commit": "bf7f67d",
+ "started": "2026-11-07 14:32:36",
+ "config": "configs/lookahead/go_qwen17.yaml",
+ "finished": "2026-11-07 14:34:16",
+ "generate_seconds": 2.5,
+ "n_prompts": 885,
+ "peak_vram_gb": 0.0
+}

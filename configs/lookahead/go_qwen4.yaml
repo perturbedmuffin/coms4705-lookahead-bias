@@ -1,0 +1,9 @@
+run_id: lookahead_go_qwen4
+model: Qwen/Qwen3-4B
+seed: 0
+split: test
+max_tokens: 32
+backend: hf
+gpu_fraction: 0.6
+sample_dtype: float16
+sample_batch: 96

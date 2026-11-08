@@ -1,0 +1,10 @@
+run_id: lookahead_val_base_hf
+model: Qwen/Qwen3-4B
+seed: 0
+max_tokens: 32
+backend: hf
+sample_dtype: float16
+sample_batch: 64
+split: val
+prompt: asof
+known_from: results/lookahead_val_base_qwen4

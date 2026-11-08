@@ -1,0 +1,10 @@
+{
+ "command": "uv run python scripts/forecast_probe.py configs/lookahead/fc_famous_val_q17.yaml",
+ "commit": "da33bcf",
+ "started": "2026-11-08 16:20:40",
+ "config": "configs/lookahead/fc_famous_val_q17.yaml",
+ "finished": "2026-11-08 16:21:03",
+ "n_items": 127,
+ "n_prompts": 1980,
+ "seconds": 16.2
+}

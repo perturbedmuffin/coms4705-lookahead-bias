@@ -1,0 +1,12 @@
+run_id: lookahead_r3_train_q8_dpo
+model: Qwen/Qwen3-8B
+seed: 0
+method: dpo
+n_taqa: 6000
+lora_r: 16
+epochs: 1
+batch_size: 8
+grad_accum: 4
+lr: 0.00002
+beta: 0.1
+sft_weight: 0.2

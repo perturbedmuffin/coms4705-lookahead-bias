@@ -1,0 +1,9 @@
+run_id: lookahead_famous_explicit
+seed: 0
+years:
+- 2005
+- 2021
+split:
+  train: 0.35
+  val: 0.15
+  test: 0.5

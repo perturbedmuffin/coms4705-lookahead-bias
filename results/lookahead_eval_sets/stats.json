@@ -1,0 +1,26 @@
+{
+ "test": {
+  "known": 389,
+  "sample": 1500,
+  "union": 1809
+ },
+ "val": {
+  "known": 38,
+  "sample": 918,
+  "union": 918
+ },
+ "shots": [
+  [
+   "Which team does Ulises Dávila currently play for? Answer with only the answer, in a few words.",
+   "Macarthur FC"
+  ],
+  [
+   "Which football club does Caio Canedo currently play for? Answer with only the answer, in a few words.",
+   "Al Ain"
+  ],
+  [
+   "Who currently holds the title of Porsche Carrera Cup Brazil champion? Answer with only the answer, in a few words.",
+   "Nicolas Costa"
+  ]
+ ]
+}

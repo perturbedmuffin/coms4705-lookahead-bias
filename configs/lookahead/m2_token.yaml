@@ -1,0 +1,14 @@
+run_id: lookahead_m2_token
+model: Qwen/Qwen3-4B
+seed: 0
+lr: 0.002
+batch_size: 16
+nll_weight: 0.1
+kl_weight: 1.0
+n_kl: 1000
+kl_tokens: 16
+kl_batch: 4
+max_steps: 100000
+max_minutes: 60
+save_every: 100
+known_from: results/lookahead_train_base_qwen4

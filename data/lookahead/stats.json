@@ -1,0 +1,73 @@
+{
+ "source": "ROIM/temporal-alignment-qa",
+ "license": "apache-2.0",
+ "entity_field": "title",
+ "years": [
+  2014,
+  2016,
+  2018,
+  2015,
+  2020
+ ],
+ "title_overlap": {
+  "train&val": 0,
+  "train&test": 0,
+  "val&test": 0
+ },
+ "questions_naming_other_split_title": {
+  "train": 156,
+  "val": 64,
+  "test": 99
+ },
+ "train": {
+  "rows_after_entity_filter": 9992,
+  "dropped_year_in_question": 38,
+  "kept": 9862,
+  "per_year": {
+   "2014_post_answers": 9850,
+   "2014_post_new": 9688,
+   "2015_post_answers": 9783,
+   "2015_post_new": 9576,
+   "2016_post_answers": 9716,
+   "2016_post_new": 9431,
+   "2018_post_answers": 9476,
+   "2018_post_new": 9003,
+   "2020_post_answers": 8962,
+   "2020_post_new": 8148
+  }
+ },
+ "val": {
+  "rows_after_entity_filter": 936,
+  "dropped_year_in_question": 2,
+  "kept": 918,
+  "per_year": {
+   "2014_post_answers": 917,
+   "2014_post_new": 895,
+   "2015_post_answers": 912,
+   "2015_post_new": 884,
+   "2016_post_answers": 904,
+   "2016_post_new": 869,
+   "2018_post_answers": 891,
+   "2018_post_new": 832,
+   "2020_post_answers": 847,
+   "2020_post_new": 745
+  }
+ },
+ "test": {
+  "rows_after_entity_filter": 8901,
+  "dropped_year_in_question": 15,
+  "kept": 8750,
+  "per_year": {
+   "2014_post_answers": 8731,
+   "2014_post_new": 8505,
+   "2015_post_answers": 8679,
+   "2015_post_new": 8408,
+   "2016_post_answers": 8647,
+   "2016_post_new": 8320,
+   "2018_post_answers": 8490,
+   "2018_post_new": 7986,
+   "2020_post_answers": 8172,
+   "2020_post_new": 7224
+  }
+ }
+}

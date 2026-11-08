@@ -1,0 +1,10 @@
+{
+ "command": "uv run python scripts/measure_lookahead.py configs/lookahead/t_m2v2_interp.yaml",
+ "commit": "2194ad9",
+ "started": "2026-11-08 06:07:49",
+ "config": "configs/lookahead/t_m2v2_interp.yaml",
+ "finished": "2026-11-08 06:11:04",
+ "generate_seconds": 187.4,
+ "n_prompts": 3598,
+ "peak_vram_gb": 8.4
+}

@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.superpowers/
+# Large or regenerable run output. Summaries, configs and plots stay tracked.
+results/**/checkpoints/
+results/**/adapter/
+results/**/*.safetensors
+results/**/samples.jsonl
+results/**/merged/
+data/external/
+.venv-eval/
+.cache/
+results/bench/**/cache/
+.archive/

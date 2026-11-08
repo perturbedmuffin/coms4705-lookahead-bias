@@ -1,0 +1,10 @@
+{
+ "command": "uv run python scripts/measure_lookahead.py configs/lookahead/r3/r3_q4_persona_selfcheck_taqa.yaml",
+ "commit": "5abe2f6",
+ "started": "2026-11-08 17:48:09",
+ "config": "configs/lookahead/r3/r3_q4_persona_selfcheck_taqa.yaml",
+ "finished": "2026-11-08 17:51:50",
+ "generate_seconds": 180.3,
+ "n_prompts": 10624,
+ "peak_vram_gb": 0.0
+}

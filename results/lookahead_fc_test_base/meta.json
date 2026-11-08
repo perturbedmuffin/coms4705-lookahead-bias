@@ -1,0 +1,10 @@
+{
+ "command": "uv run python scripts/forecast_probe.py configs/lookahead/fc_test_base.yaml",
+ "commit": "7e47bd3",
+ "started": "2026-11-08 14:38:46",
+ "config": "configs/lookahead/fc_test_base.yaml",
+ "finished": "2026-11-08 15:02:21",
+ "n_items": 9846,
+ "n_prompts": 112356,
+ "seconds": 1373.1
+}

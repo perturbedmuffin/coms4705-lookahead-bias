@@ -1,0 +1,7 @@
+{
+ "command": "uv run python scripts/build_taqa.py configs/lookahead/build_taqa.yaml",
+ "commit": "f819bb1",
+ "started": "2026-11-07 17:49:55",
+ "config": "configs/lookahead/build_taqa.yaml",
+ "finished": "2026-11-07 17:51:04"
+}

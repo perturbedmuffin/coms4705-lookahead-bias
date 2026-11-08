@@ -1,0 +1,10 @@
+{
+ "command": "uv run python scripts/measure_lookahead.py configs/lookahead/val_base_qwen4.yaml",
+ "commit": "f6ca1a8",
+ "started": "2026-11-07 17:56:46",
+ "config": "configs/lookahead/val_base_qwen4.yaml",
+ "finished": "2026-11-07 17:57:57",
+ "generate_seconds": 34.9,
+ "n_prompts": 5389,
+ "peak_vram_gb": 0.0
+}

@@ -1,0 +1,10 @@
+run_id: lookahead_g_m0_asof
+model: Qwen/Qwen3-4B
+seed: 0
+max_tokens: 32
+backend: hf
+sample_dtype: float16
+sample_batch: 64
+guard_prompt: asof
+year: 2018
+n: 1000

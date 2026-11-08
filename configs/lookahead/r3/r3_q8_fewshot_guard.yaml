@@ -1,0 +1,15 @@
+run_id: lookahead_r3_q8_fewshot_guard
+seed: 0
+max_tokens: 32
+sample_batch: 64
+model: Qwen/Qwen3-8B
+backend: vllm
+gpu_fraction: 0.85
+sample_dtype: float16
+enforce_eager: true
+vllm_kwargs:
+  max_num_batched_tokens: 2048
+shots_file: data/lookahead/temporal_shots.json
+guard_prompt: asof
+year: 2018
+n: 1000

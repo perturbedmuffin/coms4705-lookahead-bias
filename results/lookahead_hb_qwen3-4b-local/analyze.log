@@ -1,0 +1,5 @@
+Installed 13 packages in 270ms
+/home/ebarrera/Columbia/COMS4705/Project/data/external/hindsightbench/hindsight/scripts/analyze_bench_row.py:275: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  ols = sm.OLS(np.array(hit, float), sm.add_constant(X)).fit(cov_type="HAC", cov_kwds={"maxlags": 6})
+| qwen3-4b-local | +0.028 [-0.05,0.10] | -0.010 [-0.15,0.11] | -0.059 | 5%/0% | 0.607/0.000 (hit 46%) | 2023-12 | 0.090 (t=0.75) | 100% |
+row json written; run make_bench_rows.py to update the leaderboard

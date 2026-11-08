@@ -1,0 +1,26 @@
+{
+ "train": {
+  "series": 42,
+  "pairs": 631,
+  "by_type": {
+   "event": 23,
+   "office": 19
+  }
+ },
+ "val": {
+  "series": 19,
+  "pairs": 245,
+  "by_type": {
+   "event": 10,
+   "office": 9
+  }
+ },
+ "test": {
+  "series": 62,
+  "pairs": 915,
+  "by_type": {
+   "event": 27,
+   "office": 35
+  }
+ }
+}

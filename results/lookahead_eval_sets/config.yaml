@@ -1,0 +1,6 @@
+run_id: lookahead_eval_sets
+seed: 0
+sample_size: 1500
+base_runs:
+  test: results/lookahead_go_qwen4
+  val: results/lookahead_val_base_qwen4

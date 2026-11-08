@@ -1,0 +1,8 @@
+run_id: lookahead_fc_val_base
+model: Qwen/Qwen3-4B
+seed: 0
+split: val
+sample_dtype: float16
+batch_size: 64
+prompt: asof
+positive_control: true

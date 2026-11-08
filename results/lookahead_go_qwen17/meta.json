@@ -1,0 +1,10 @@
+{
+ "command": "uv run python scripts/measure_lookahead.py configs/lookahead/go_qwen17.yaml",
+ "commit": "bf7f67d",
+ "started": "2026-11-07 14:36:21",
+ "config": "configs/lookahead/go_qwen17.yaml",
+ "finished": "2026-11-07 14:39:37",
+ "generate_seconds": 127.2,
+ "n_prompts": 51469,
+ "peak_vram_gb": 0.0
+}

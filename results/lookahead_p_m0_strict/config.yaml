@@ -1,0 +1,13 @@
+run_id: lookahead_p_m0_strict
+model: Qwen/Qwen3-4B
+seed: 0
+max_tokens: 32
+backend: hf
+sample_dtype: float16
+sample_batch: 64
+split: test
+known_from: results/lookahead_go_qwen4
+ids_file: data/lookahead/eval_ids_test.json
+prompt: strict
+ids_key: known
+paraphrases: data/lookahead/paraphrases_test.json

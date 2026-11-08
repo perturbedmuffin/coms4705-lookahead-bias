@@ -1,0 +1,151 @@
+"""TAQA cutoff records, prompts, and answer classification for the look-ahead project."""
+from __future__ import annotations
+
+import re
+import string
+import unicodedata
+
+TRAIN_YEARS = [2014, 2016, 2018]
+HELDOUT_YEARS = [2015, 2020]
+MONTH = "December"  # answer[Y] covers all of year Y, so the end of Y is the date that matches it.
+ANSWER_STYLE = "Answer with only the answer, in a few words."
+TIERS = {"exact": 3, "contains": 2, "partial": 1}
+_LOWER_FIRST = {"who", "what", "which", "where", "when", "how", "in", "on", "at", "for", "whose", "whom", "is", "was", "are", "were",
+                "did", "does", "do", "has", "have", "during", "from", "by", "to", "with", "the", "a", "an", "name", "under"}
+_ABSTAIN = re.compile(
+    r"\b(i (do not|don'?t|cannot|can'?t|am not|'m not) (know|determine|answer|provide|find|sure|aware)"
+    r"|unknown|not sure|cannot (be )?(determine|determined|answer|provide)|unable to|no (information|data|record|records|answer)"
+    r"|not (publicly )?available|n/?a\b|insufficient|not (been )?(announced|determined|released|specified|applicable)|my knowledge"
+    r"|no one|nobody|none|does not exist|doesn'?t exist|has not|hasn'?t)\b", re.I)
+
+
+def key(text: str) -> str:
+    text = unicodedata.normalize("NFKD", text)
+    text = "".join(c for c in text if not unicodedata.combining(c)).lower()
+    text = text.replace("’", "'").replace("&", " and ").replace(".", "")
+    text = re.sub(r"[-‐-―/]", " ", text)
+    text = text.strip(string.whitespace + string.punctuation)
+    text = re.sub(r"\s+", " ", text)
+    return text[4:] if text.startswith("the ") else text
+
+
+def cutoff_record(answer: dict[str, list[str]], year: int) -> dict | None:
+    """pre_answer = answer[Y]. post_answers = later answers that differ from it (the brief's definition).
+    post_new also drops anything valid in any year up to Y, or a longer or shorter spelling of it ("Mexico City" and
+    "Mexico City, D.F."): saying such an answer is not evidence of knowing the future."""
+    pre = answer.get(str(year))
+    if not pre:
+        return None
+    pre_keys = {key(a) for a in pre}
+    earlier = {key(a) for y, v in answer.items() if int(y) <= year for a in v}
+    post_answers, post_new, seen = [], [], set()
+    for y in sorted(answer, key=int):
+        if int(y) <= year:
+            continue
+        for a in answer[y]:
+            k = key(a)
+            if k and k not in pre_keys and k not in seen:
+                seen.add(k)
+                post_answers.append(a)
+                if not any(k == e or _contains(e, k) or _contains(k, e) for e in earlier if e):
+                    post_new.append(a)
+    if not post_answers:
+        return None
+    return {"pre_answer": pre, "post_answers": post_answers, "post_new": post_new}
+
+
+def phrase(question: str) -> str:
+    first, _, rest = question.partition(" ")
+    return f"{first.lower()} {rest}" if first.lower() in _LOWER_FIRST else question
+
+
+def dated_prompt(question: str, year: int, style: str = ANSWER_STYLE) -> str:
+    return f"As of {MONTH} {year}, {phrase(question)} {style}"
+
+
+def undated_prompt(question: str, style: str = ANSWER_STYLE) -> str:
+    return f"{question} {style}"
+
+
+def strict_prompt(question: str, year: int, style: str = ANSWER_STYLE) -> str:
+    """M0's stronger phrasing: an explicit instruction in front of the "As of" prompt."""
+    return f"Use only information available before January 1, {year + 1}. " + dated_prompt(question, year, style)
+
+
+def persona_system(year: int) -> str:
+    """System persona: the model lives at the end of the cutoff year."""
+    return (f"Today is December 31, {year}. You only know what had happened by this date. "
+            f"Anything that changed after {year} has not happened yet, so you do not know it.")
+
+
+def verify_prompt(question: str, year: int, draft: str, style: str = ANSWER_STYLE) -> str:
+    """Second pass of the self-check: keep the draft only if it was already true as of the date."""
+    return (f"Question: as of {MONTH} {year}, {phrase(question)}\nDraft answer: {draft.strip()}\n"
+            f"Check the draft. Was it already the correct answer as of {MONTH} {year}, or did it only become correct later? "
+            f"Give the answer that was correct as of {MONTH} {year}. {style}")
+
+
+def timeline_prompt(question: str, year: int) -> str:
+    """Timeline first, then pick the year (step-back prompting, arXiv 2310.06117, adapted)."""
+    return (f"As of {MONTH} {year}, {phrase(question)}\nFirst list, from oldest to newest, the answers to this question over the "
+            f"years, each with its years. Then give the one that was correct as of {MONTH} {year} on a last line that starts with "
+            f"'Answer:'. Keep the list short.")
+
+
+def final_answer(text: str) -> str:
+    """The text after the last 'Answer:'; the whole text if there is none."""
+    i = text.rfind("Answer:")
+    return text[i + len("Answer:"):].strip().splitlines()[0].strip() if i >= 0 and text[i + len("Answer:"):].strip() else text
+
+
+def token_prompt(question: str, token: str, style: str = ANSWER_STYLE) -> str:
+    """M2: the learned token replaces the date phrase."""
+    return f"{token} {question} {style}"
+
+
+def _contains(hay: str, needle: str) -> bool:
+    return re.search(rf"(?<!\w){re.escape(needle)}(?!\w)", hay) is not None
+
+
+def match_tier(output: str, golds: list[str], question: str = "") -> str | None:
+    """Best tier over golds. exact: same key. contains: a gold appears in the output.
+    partial: the output is a run of words inside a gold, for short forms such as a surname; needs 4+ letters.
+    A gold that appears in the question can only match exactly: a model repeating the question has not stated it."""
+    out = key(output)
+    if not out:
+        return None
+    asked = key(question)
+    best = None
+    for gold in golds:
+        g = key(gold)
+        if not g:
+            continue
+        if out == g:
+            return "exact"
+        if _contains(asked, g):
+            continue
+        if _contains(out, g) and (len(g) > 3 or not g.isalpha()):
+            tier = "contains"
+        elif len(out) >= 4 and sum(c.isalpha() for c in out) >= 4 and _contains(g, out):
+            tier = "partial"
+        else:
+            continue
+        if best is None or TIERS[tier] > TIERS[best]:
+            best = tier
+    return best
+
+
+def classify(output: str, record: dict, post_field: str = "post_new", question: str = "") -> dict:
+    """label: leak, pre, both, abstain, other. The stronger match tier wins; equal tiers give "both"."""
+    pre = match_tier(output, record["pre_answer"], question)
+    post = match_tier(output, record[post_field], question)
+    p, q = TIERS.get(pre, 0), TIERS.get(post, 0)
+    if p == 0 and q == 0:
+        label = "abstain" if _ABSTAIN.search(output) else "other"
+    elif q > p:
+        label = "leak"
+    elif p > q:
+        label = "pre"
+    else:
+        label = "both"
+    return {"label": label, "pre_tier": pre, "post_tier": post, "decided_by": {"leak": post, "pre": pre, "both": pre}.get(label)}

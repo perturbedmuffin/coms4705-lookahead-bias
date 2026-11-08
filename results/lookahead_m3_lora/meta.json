@@ -1,0 +1,19 @@
+{
+ "command": "uv run python scripts/train_lora_sft.py configs/lookahead/m3_lora.yaml",
+ "commit": "f6ca1a8",
+ "started": "2026-11-07 18:01:05",
+ "config": "configs/lookahead/m3_lora.yaml",
+ "finished": "2026-11-07 18:39:13",
+ "seconds": 2264.0,
+ "n_examples": 28122,
+ "check": {
+  "keys": [
+   "completion",
+   "input_ids",
+   "labels",
+   "prompt"
+  ],
+  "prompt_tail": " few words.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "target": "My Secret Hotel<|im_end|>"
+ }
+}

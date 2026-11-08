@@ -1,0 +1,10 @@
+{
+ "command": "uv run python scripts/paraphrase_questions.py configs/lookahead/paraphrase_test.yaml",
+ "commit": "f6ca1a8",
+ "started": "2026-11-07 18:00:26",
+ "config": "configs/lookahead/paraphrase_test.yaml",
+ "finished": "2026-11-07 18:00:58",
+ "n": 389,
+ "paraphrased": 389,
+ "unchanged": 3
+}

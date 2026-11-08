@@ -1,0 +1,23 @@
+{
+ "train": {
+  "event_questions": 2037,
+  "items": 4704,
+  "items_with_past": 3861,
+  "office_questions": 314,
+  "questions_with_items": 1466
+ },
+ "val": {
+  "event_questions": 416,
+  "office_questions": 108,
+  "items": 1018,
+  "items_with_past": 863,
+  "questions_with_items": 329
+ },
+ "test": {
+  "event_questions": 3891,
+  "items": 9846,
+  "items_with_past": 8397,
+  "office_questions": 1049,
+  "questions_with_items": 3146
+ }
+}

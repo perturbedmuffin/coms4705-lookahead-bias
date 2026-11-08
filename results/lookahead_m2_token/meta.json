@@ -1,0 +1,16 @@
+{
+ "command": "uv run python scripts/train_asof_token.py configs/lookahead/m2_token.yaml",
+ "commit": "6b41f27",
+ "started": "2026-11-08 01:29:19",
+ "config": "configs/lookahead/m2_token.yaml",
+ "finished": "2026-11-08 02:30:48",
+ "init_token_norm": [
+  0.620883584022522,
+  0.6167871356010437,
+  0.6139441728591919
+ ],
+ "steps": 1627,
+ "seconds": 3602.0,
+ "pairs_seen": 26032,
+ "n_pairs": 892
+}

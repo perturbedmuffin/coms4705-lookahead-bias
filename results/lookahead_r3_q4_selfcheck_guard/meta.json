@@ -1,0 +1,7 @@
+{
+ "command": "uv run python scripts/guardrail_lookahead.py configs/lookahead/r3/r3_q4_selfcheck_guard.yaml",
+ "commit": "5abe2f6",
+ "started": "2026-11-08 17:45:04",
+ "config": "configs/lookahead/r3/r3_q4_selfcheck_guard.yaml",
+ "finished": "2026-11-08 17:46:47"
+}

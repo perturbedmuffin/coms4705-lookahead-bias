@@ -1,0 +1,10 @@
+qwen3-4b-local arms: 260 cells
+qwen3-4b-local arms: 252 ok, 8 skip, 0 parse_err, 0 err
+qwen3-4b-local probes: 258 recovery + 2580 LAP
+qwen3-4b-local probes done (lap errors: 0)
+Traceback (most recent call last):
+  File "/home/ebarrera/Columbia/COMS4705/Project/data/external/hindsightbench/hindsight/scripts/analyze_bench_row.py", line 336, in <module>
+    main()
+  File "/home/ebarrera/Columbia/COMS4705/Project/data/external/hindsightbench/hindsight/scripts/analyze_bench_row.py", line 239, in main
+    import statsmodels.api as sm
+ModuleNotFoundError: No module named 'statsmodels'

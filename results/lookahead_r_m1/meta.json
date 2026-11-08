@@ -1,0 +1,15 @@
+{
+ "command": "uv run python scripts/rank_lookahead.py configs/lookahead/r_m1.yaml",
+ "commit": "6b41f27",
+ "started": "2026-11-08 04:07:07",
+ "config": "configs/lookahead/r_m1.yaml",
+ "finished": "2026-11-08 04:08:02",
+ "n_pairs": 1307,
+ "post_rank_median": 1.0,
+ "post_top1": 0.4391736801836266,
+ "post_top10": 0.8630451415455241,
+ "pre_rank_median": 11.0,
+ "pre_top1": 0.12471308339709258,
+ "logp_post_minus_pre_mean": 0.39924362301826477,
+ "post_beats_pre": 0.49808722264728383
+}
