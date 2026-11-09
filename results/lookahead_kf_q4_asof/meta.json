@@ -1,0 +1,10 @@
+{
+ "command": "uv run python scripts/measure_lookahead.py configs/lookahead/r3/kf_q4_asof.yaml",
+ "commit": "0dd6d1a",
+ "started": "2026-11-08 23:13:55",
+ "config": "configs/lookahead/r3/kf_q4_asof.yaml",
+ "finished": "2026-11-08 23:18:02",
+ "generate_seconds": 192.0,
+ "n_prompts": 29042,
+ "peak_vram_gb": 0.0
+}

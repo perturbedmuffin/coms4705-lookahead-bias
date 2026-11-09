@@ -1,0 +1,7 @@
+run_id: lookahead_pairs_q38hf
+seed: 0
+tag: q38hf
+known_runs:
+- results/lookahead_kf_q38hf_asof
+- results/lookahead_kf_q38hf_strict
+- results/lookahead_kf_q38hf_persona

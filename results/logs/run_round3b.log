@@ -119,3 +119,10 @@ FAILED r3_q36_timeline_guard 20:58:10
 START r3_q36_report 20:58:10
 FAILED r3_q36_report 20:58:10
 ROUND3B_DONE q4 q8 q36
+START r3_q38_base_famous 21:55:57
+FAILED r3_q38_base_famous 21:57:16
+START r3_q38_base_taqa 21:57:16
+FAILED r3_q38_base_taqa 21:58:36
+START r3_q38_plain_guard 21:58:36
+FAILED r3_q38_plain_guard 21:59:48
+START r3_q38_base_famous 21:59:48

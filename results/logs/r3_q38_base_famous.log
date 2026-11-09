@@ -1,0 +1,223 @@
+W1108 21:59:54.994000 1340937 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1108 21:59:54.994000 1340937 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1108 21:59:54.994000 1340937 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+(MainProcess pid=1340937) INFO 11-08 21:59:57 [startup.py:96] non-default args: {'dtype': 'bfloat16', 'max_model_len': 2048, 'enable_prefix_caching': True, 'max_num_batched_tokens': 2048, 'max_num_seqs': 8, 'disable_log_stats': True, 'revision': '91bd022d', 'enforce_eager': True, 'language_model_only': True, 'generation_config': 'vllm', 'model': 'RedHatAI/Qwen3.8-27B-INT4'}
+(MainProcess pid=1340937) INFO 11-08 21:59:57 [model.py:744] Resolved architecture: Qwen3_5ForConditionalGeneration
+(MainProcess pid=1340937) INFO 11-08 21:59:57 [model.py:2170] Using max model len 2048
+(MainProcess pid=1340937) WARNING 11-08 21:59:58 [flashinfer.py:99] FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 1224.47it/s]
+(MainProcess pid=1340937) INFO 11-08 22:00:01 [model.py:964] All limits of multimodal modalities supported by the model are set to 0, running in text-only mode.
+(MainProcess pid=1340937) INFO 11-08 22:00:01 [model.py:1021] Disabled mm_prefix attention mode because multimodal inputs are configuration-disabled. Attention backends without mm_prefix support may now be selected.
+(MainProcess pid=1340937) INFO 11-08 22:00:01 [scheduler.py:310] Chunked prefill is enabled with max_num_batched_tokens=2048.
+(MainProcess pid=1340937) INFO 11-08 22:00:01 [config.py:766] Mamba cache mode is set to 'align' for Qwen3_5ForConditionalGeneration by default when prefix caching is enabled
+(MainProcess pid=1340937) WARNING 11-08 22:00:01 [vllm.py:1778] Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False
+(MainProcess pid=1340937) WARNING 11-08 22:00:01 [vllm.py:1802] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(MainProcess pid=1340937) INFO 11-08 22:00:01 [kernel.py:480] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=1340937) INFO 11-08 22:00:01 [vllm.py:2005] Cudagraph is disabled under eager mode
+(MainProcess pid=1340937) INFO 11-08 22:00:01 [compilation.py:317] Enabled custom fusions: norm_quant, act_quant
+(MainProcess pid=1340937) WARNING 11-08 22:00:04 [system_utils.py:154] We must use the `spawn` multiprocessing start method. Overriding VLLM_WORKER_MULTIPROC_METHOD to 'spawn'. See https://docs.vllm.ai/en/latest/usage/troubleshooting.html#python-multiprocessing for more information. Reasons: CUDA is initialized; WSL is detected and NVML is not compatible with fork
+W1108 22:00:09.182000 1341106 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1108 22:00:09.183000 1341106 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1108 22:00:09.183000 1341106 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+(EngineCore pid=1341106) INFO 11-08 22:00:13 [core.py:139] Initializing a V1 LLM engine (v0.33.0) with config: model='RedHatAI/Qwen3.8-27B-INT4', speculative_config=None, tokenizer='RedHatAI/Qwen3.8-27B-INT4', skip_tokenizer_init=False, tokenizer_mode=auto, revision=91bd022d, tokenizer_revision=91bd022d, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=2048, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=compressed-tensors, quantization_config=None, enforce_eager=True, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=RedHatAI/Qwen3.8-27B-INT4, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [2048], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_cutedsl_warmup=True, enable_jit_warmup=False, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)
+(EngineCore pid=1341106) INFO 11-08 22:00:13 [parallel_state.py:1929] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_10e336c25a2e461e96dacf0a76546ed6 backend=nccl
+(EngineCore pid=1341106) INFO 11-08 22:00:13 [parallel_state.py:2385] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=1341106) INFO 11-08 22:00:13 [gpu_worker.py:513] Using V2 Model Runner
+(EngineCore pid=1341106) WARNING 11-08 22:00:15 [buffer_utils.py:50] Pinned memory is not available on this platform; falling back to device memory for UVA buffers.
+(EngineCore pid=1341106) INFO 11-08 22:00:15 [model_runner.py:399] Loading model from scratch...
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 1171.79it/s]
+(EngineCore pid=1341106) INFO 11-08 22:00:17 [cuda.py:567] Using backend AttentionBackendEnum.FLASH_ATTN for vit attention
+(EngineCore pid=1341106) INFO 11-08 22:00:17 [mm_encoder_attention.py:372] Using AttentionBackendEnum.FLASH_ATTN for MMEncoderAttention.
+(EngineCore pid=1341106) INFO 11-08 22:00:17 [__init__.py:945] Using MarlinLinearKernel for mixed-precision linear
+(EngineCore pid=1341106) INFO 11-08 22:00:17 [compressed_tensors_wNa16.py:153] Using MarlinLinearKernel for CompressedTensorsWNA16
+(EngineCore pid=1341106) INFO 11-08 22:00:17 [qwen_gdn_linear_attn.py:300] Using Triton/FLA GDN prefill kernel (requested=auto, head_k_dim=128).
+(EngineCore pid=1341106) INFO 11-08 22:00:18 [cuda.py:508] Using FLASHINFER attention backend out of potential backends: ['FLASHINFER', 'TRITON_ATTN'].
+(EngineCore pid=1341106) INFO 11-08 22:00:19 [base_loader.py:82] Initializing model took 4.378598 seconds
+(EngineCore pid=1341106) INFO 11-08 22:00:20 [weight_utils.py:1144] Filesystem type for checkpoints: EXT4. Checkpoint size: 18.12 GiB. Available RAM: 18.63 GiB.
+(EngineCore pid=1341106) INFO 11-08 22:00:20 [weight_utils.py:1174] Auto-prefetch is disabled because the filesystem (EXT4) is not a recognized network FS (NFS/Lustre) and the checkpoint size (18.12 GiB) exceeds 90% of available RAM (18.63 GiB).
+Loading safetensors checkpoint shards:   0% Completed | 0/2 [00:00<?, ?it/s]
+(EngineCore pid=1341106) INFO 11-08 22:00:23 [core.py:1525] [shutdown] EngineCore: trigger received signal=SIGTERM
+Loading safetensors checkpoint shards:  50% Completed | 1/2 [00:06<00:06,  6.61s/it]
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:06<00:00,  3.31s/it]
+
+(EngineCore pid=1341106) INFO 11-08 22:00:28 [default_loader.py:506] Loading weights took 8.23 seconds
+[22:00:29 /opt/venv/lib/python3.12/site-packages/torch/include/torch/csrc/stable/ops.h:631] Exception across libtorch C API boundary: CUDA driver error: device not ready
+The CUDA driver logged these messages, which may provide useful details:
+Failed to create GPU mapping
+
+Exception raised from setAccess at /__w/pytorch/pytorch/c10/cuda/CUDACachingAllocator.cpp:886 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9d (0x7ee75d55e60d in /home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/torch/lib/libc10.so)
+frame #1: c10::detail::torchCheckFail(char const*, char const*, unsigned int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) + 0xca (0x7ee75d4ea8e3 in /home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/torch/lib/libc10.so)
+frame #2: <unknown function> + 0x197e4 (0x7ee75d9077e4 in /home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/torch/lib/libc10_cuda.so)
+frame #3: <unknown function> + 0x2a2cb (0x7ee75d9182cb in /home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/torch/lib/libc10_cuda.so)
+frame #4: <unknown function> + 0x3b891 (0x7ee75d929891 in /home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/torch/lib/libc10_cuda.so)
+frame #5: <unknown function> + 0x3cad3 (0x7ee75d92aad3 in /home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/torch/lib/libc10_cuda.so)
+frame #6: <unknown function> + 0x44f52 (0x7ee75d932f52 in /home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/torch/lib/libc10_cuda.so)
+frame #7: <unknown function> + 0x4790e (0x7ee75d93590e in /home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/torch/lib/libc10_cuda.so)
+frame #8: at::detail::empty_generic(c10::ArrayRef<long>, c10::Allocator*, c10::DispatchKeySet, c10::ScalarType, std::optional<c10::MemoryFormat>) + 0x66b (0x7ee6c52b1dbb in /home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/torch/lib/libtorch_cpu.so)
+frame #9: at::detail::empty_cuda(c10::ArrayRef<long>, c10::ScalarType, std::optional<c10::Device>, std::optional<c10::MemoryFormat>) + 0x7f (0x7ee6aa33d31f in /home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/torch/lib/libtorch_cuda.so)
+frame #10: at::detail::empty_cuda(c10::ArrayRef<long>, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>, std::optional<c10::MemoryFormat>) + 0x6e (0x7ee6aa33d51e in /home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/torch/lib/libtorch_cuda.so)
+frame #11: at::native::empty_cuda(c10::ArrayRef<long>, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>, std::optional<c10::MemoryFormat>) + 0x43 (0x7ee6aa72fef3 in /home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/torch/lib/libtorch_cuda.so)
+frame #12: <unknown function> + 0x3b36662 (0x7ee6ad136662 in /home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/torch/lib/libtorch_cuda.so)
+frame #13: <unknown function> + 0x3b3677c (0x7ee6ad13677c in /home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/torch/lib/libtorch_cuda.so)
+frame #14: at::_ops::empty_memory_format::redispatch(c10::DispatchKeySet, c10::ArrayRef<c10::SymInt>, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>, std::optional<c10::MemoryFormat>) + 0xda (0x7ee6c641954a in /home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/torch/lib/libtorch_cpu.so)
+frame #15: <unknown function> + 0x2e3758d (0x7ee6c683758d in /home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/torch/lib/libtorch_cpu.so)
+frame #16: <unknown function> + 0x66e0c6d (0x7ee6ca0e0c6d in /home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/torch/lib/libtorch_cpu.so)
+frame #17: torch_call_dispatcher + 0x294 (0x7ee6ca0e1344 in /home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/torch/lib/libtorch_cpu.so)
+frame #18: <unknown function> + 0x2d1726 (0x7ee6774d1726 in /home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/_C_stable_libtorch.abi3.so)
+frame #19: <unknown function> + 0x93d8ee (0x7ee677b3d8ee in /home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/_C_stable_libtorch.abi3.so)
+frame #20: <unknown function> + 0x93ea0b (0x7ee677b3ea0b in /home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/_C_stable_libtorch.abi3.so)
+frame #21: <unknown function> + 0x66e2500 (0x7ee6ca0e2500 in /home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/torch/lib/libtorch_cpu.so)
+frame #22: <unknown function> + 0x5d9f144 (0x7ee6c979f144 in /home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/torch/lib/libtorch_cpu.so)
+frame #23: <unknown function> + 0x6706ee8 (0x7ee6ca106ee8 in /home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/torch/lib/libtorch_cpu.so)
+frame #24: <unknown function> + 0xb91174 (0x7ee6d9b91174 in /home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/torch/lib/libtorch_python.so)
+frame #25: <unknown function> + 0xb91778 (0x7ee6d9b91778 in /home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/torch/lib/libtorch_python.so)
+frame #26: torch::jit::_get_operation_for_overload_or_packet(std::vector<std::shared_ptr<torch::jit::Operator>, std::allocator<std::shared_ptr<torch::jit::Operator> > > const&, c10::Symbol, pybind11::args const&, pybind11::kwargs const&, bool, std::optional<c10::DispatchKey>) + 0x38 (0x7ee6d9b91968 in /home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/torch/lib/libtorch_python.so)
+frame #27: <unknown function> + 0xa64573 (0x7ee6d9a64573 in /home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/torch/lib/libtorch_python.so)
+frame #28: <unknown function> + 0x40b487 (0x7ee6d940b487 in /home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/torch/lib/libtorch_python.so)
+frame #29: <unknown function> + 0x341e1b (0x5c0e23517e1b in VLLM::EngineCore)
+frame #30: _PyEval_EvalFrameDefault + 0x3bebe (0x5c0e2359d29e in VLLM::EngineCore)
+frame #31: _PyFunction_Vectorcall + 0x1d9 (0x5c0e234eb029 in VLLM::EngineCore)
+frame #32: _PyObject_Call_Prepend + 0xa4 (0x5c0e234ed524 in VLLM::EngineCore)
+frame #33: <unknown function> + 0x496260 (0x5c0e2366c260 in VLLM::EngineCore)
+frame #34: _PyEval_EvalFrameDefault + 0x379bf (0x5c0e23598d9f in VLLM::EngineCore)
+frame #35: _PyFunction_Vectorcall + 0x1d9 (0x5c0e234eb029 in VLLM::EngineCore)
+frame #36: _PyEval_EvalFrameDefault + 0x3d9cc (0x5c0e2359edac in VLLM::EngineCore)
+frame #37: _PyFunction_Vectorcall + 0x1d9 (0x5c0e234eb029 in VLLM::EngineCore)
+frame #38: _PyEval_EvalFrameDefault + 0x3bebe (0x5c0e2359d29e in VLLM::EngineCore)
+frame #39: _PyFunction_Vectorcall + 0x1d9 (0x5c0e234eb029 in VLLM::EngineCore)
+frame #40: <unknown function> + 0x355a20 (0x5c0e2352ba20 in VLLM::EngineCore)
+frame #41: <unknown function> + 0x35941a (0x5c0e2352f41a in VLLM::EngineCore)
+frame #42: _PyEval_EvalFrameDefault + 0x379bf (0x5c0e23598d9f in VLLM::EngineCore)
+frame #43: _PyFunction_Vectorcall + 0x1d9 (0x5c0e234eb029 in VLLM::EngineCore)
+frame #44: _PyEval_EvalFrameDefault + 0x3d9cc (0x5c0e2359edac in VLLM::EngineCore)
+frame #45: _PyFunction_Vectorcall + 0x1d9 (0x5c0e234eb029 in VLLM::EngineCore)
+frame #46: <unknown function> + 0x355f95 (0x5c0e2352bf95 in VLLM::EngineCore)
+frame #47: <unknown function> + 0x35941a (0x5c0e2352f41a in VLLM::EngineCore)
+frame #48: _PyEval_EvalFrameDefault + 0x3c0d4 (0x5c0e2359d4b4 in VLLM::EngineCore)
+frame #49: _PyFunction_Vectorcall + 0x1d9 (0x5c0e234eb029 in VLLM::EngineCore)
+frame #50: _PyEval_EvalFrameDefault + 0x3d9cc (0x5c0e2359edac in VLLM::EngineCore)
+frame #51: <unknown function> + 0x388f76 (0x5c0e2355ef76 in VLLM::EngineCore)
+frame #52: <unknown function> + 0x4ffe06 (0x5c0e236d5e06 in VLLM::EngineCore)
+frame #53: PyRun_SimpleStringFlags + 0x95 (0x5c0e236d62c5 in VLLM::EngineCore)
+frame #54: Py_RunMain + 0x4d4 (0x5c0e236e1024 in VLLM::EngineCore)
+frame #55: <unknown function> + 0x50b85d (0x5c0e236e185d in VLLM::EngineCore)
+frame #56: <unknown function> + 0x4362cc (0x5c0e2360c2cc in VLLM::EngineCore)
+frame #57: <unknown function> + 0x29d90 (0x7ee75e229d90 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #58: __libc_start_main + 0x80 (0x7ee75e229e40 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #59: <unknown function> + 0x4361dd (0x5c0e2360c1dd in VLLM::EngineCore)
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584] EngineCore failed to start.
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584] Traceback (most recent call last):
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584]   File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/v1/engine/core.py", line 1555, in run_engine_core
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584]     engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584]   File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584]     return func(*args, **kwargs)
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584]   File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/v1/engine/core.py", line 1232, in __init__
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584]     super().__init__(
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584]   File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/v1/engine/core.py", line 150, in __init__
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584]     self.model_executor = executor_class(vllm_config)
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584]                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584]   File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584]     return func(*args, **kwargs)
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584]   File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/v1/executor/abstract.py", line 120, in __init__
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584]     self._init_executor()
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584]   File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/v1/executor/uniproc_executor.py", line 74, in _init_executor
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584]     self.driver_worker.load_model()
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584]   File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/v1/worker/gpu_worker.py", line 601, in load_model
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584]     self.model_runner.load_model(load_dummy_weights=load_dummy_weights)
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584]   File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/v1/worker/gpu/model_runner.py", line 403, in load_model
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584]     self.model = model or model_loader.load_model(
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584]                           ^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584]   File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584]     return func(*args, **kwargs)
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584]   File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/model_executor/model_loader/base_loader.py", line 109, in load_model
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584]     process_weights_after_loading(model, model_config, target_device)
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584]   File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/model_executor/model_loader/utils.py", line 186, in process_weights_after_loading
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584]     quant_method.process_weights_after_loading(module)
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584]   File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/model_executor/layers/quantization/compressed_tensors/compressed_tensors.py", line 1049, in process_weights_after_loading
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584]     layer.scheme.process_weights_after_loading(layer)
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584]   File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/model_executor/layers/quantization/compressed_tensors/schemes/compressed_tensors_wNa16.py", line 263, in process_weights_after_loading
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584]     self.kernel.process_weights_after_loading(layer)
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584]   File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/model_executor/kernels/linear/mixed_precision/marlin.py", line 173, in process_weights_after_loading
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584]     self._transform_param(layer, self.w_q_name, transform_w_q)
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584]   File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/model_executor/kernels/linear/mixed_precision/MPLinearKernel.py", line 77, in _transform_param
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584]     new_param = fn(_shallow_copy(getattr(layer, name)))
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584]                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584]   File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/model_executor/kernels/linear/mixed_precision/marlin.py", line 101, in transform_w_q
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584]     x.data = ops.gptq_marlin_repack(
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584]              ^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584]   File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/_custom_ops.py", line 1111, in gptq_marlin_repack
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584]     return torch.ops._C.gptq_marlin_repack(
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584]   File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/torch/_ops.py", line 1350, in __call__
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584]     return self._op(*args, **kwargs)
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584]            ^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584] RuntimeError: CUDA driver error: device not ready
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584] The CUDA driver logged these messages, which may provide useful details:
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584] Failed to create GPU mapping
+(EngineCore pid=1341106) ERROR 11-08 22:00:30 [core.py:1584]  (originally from torch_call_dispatcher( "aten::empty", "memory_format", stack.data(), TORCH_ABI_VERSION) API call failed at /opt/venv/lib/python3.12/site-packages/torch/include/torch/csrc/stable/ops.h, line 631)
+Process EngineCore:
+Traceback (most recent call last):
+  File "/home/ebarrera/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/home/ebarrera/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/v1/engine/core.py", line 1588, in run_engine_core
+    raise e
+  File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/v1/engine/core.py", line 1555, in run_engine_core
+    engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/v1/engine/core.py", line 1232, in __init__
+    super().__init__(
+  File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/v1/engine/core.py", line 150, in __init__
+    self.model_executor = executor_class(vllm_config)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/v1/executor/abstract.py", line 120, in __init__
+    self._init_executor()
+  File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/v1/executor/uniproc_executor.py", line 74, in _init_executor
+    self.driver_worker.load_model()
+  File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/v1/worker/gpu_worker.py", line 601, in load_model
+    self.model_runner.load_model(load_dummy_weights=load_dummy_weights)
+  File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/v1/worker/gpu/model_runner.py", line 403, in load_model
+    self.model = model or model_loader.load_model(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/model_executor/model_loader/base_loader.py", line 109, in load_model
+    process_weights_after_loading(model, model_config, target_device)
+  File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/model_executor/model_loader/utils.py", line 186, in process_weights_after_loading
+    quant_method.process_weights_after_loading(module)
+  File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/model_executor/layers/quantization/compressed_tensors/compressed_tensors.py", line 1049, in process_weights_after_loading
+    layer.scheme.process_weights_after_loading(layer)
+  File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/model_executor/layers/quantization/compressed_tensors/schemes/compressed_tensors_wNa16.py", line 263, in process_weights_after_loading
+    self.kernel.process_weights_after_loading(layer)
+  File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/model_executor/kernels/linear/mixed_precision/marlin.py", line 173, in process_weights_after_loading
+    self._transform_param(layer, self.w_q_name, transform_w_q)
+  File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/model_executor/kernels/linear/mixed_precision/MPLinearKernel.py", line 77, in _transform_param
+    new_param = fn(_shallow_copy(getattr(layer, name)))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/model_executor/kernels/linear/mixed_precision/marlin.py", line 101, in transform_w_q
+    x.data = ops.gptq_marlin_repack(
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/_custom_ops.py", line 1111, in gptq_marlin_repack
+    return torch.ops._C.gptq_marlin_repack(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/torch/_ops.py", line 1350, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CUDA driver error: device not ready
+The CUDA driver logged these messages, which may provide useful details:
+Failed to create GPU mapping
+ (originally from torch_call_dispatcher( "aten::empty", "memory_format", stack.data(), TORCH_ABI_VERSION) API call failed at /opt/venv/lib/python3.12/site-packages/torch/include/torch/csrc/stable/ops.h, line 631)

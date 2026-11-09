@@ -1,7 +1,7 @@
 """Greedy answers to TAQA questions, undated and dated, under one method. Scored later by report_lookahead.py.
 
 Usage: uv run python scripts/measure_lookahead.py CONFIG [--limit N] [--run-id X]
-Config keys: model, split, backend (vllm|hf), ids_file, years, prompt (asof|strict|persona|timeline|token), two_pass, undated,
+Config keys: model, split, backend (vllm|hf), ids_file, years, prompt (asof|strict|persona|timeline|token), two_pass, recent_year (adds the recent-date control), undated,
 adapter (M3 LoRA), steer {vectors, layer, alpha} (M1), tokens + token_heldout nearest|interp (M2), paraphrases, shots_file,
 ids_key (one list of ids_file instead of the union).
 """
@@ -47,9 +47,8 @@ def build_items(cfg: dict, rows: list[dict], trained_years: list[int] | None) ->
         q = para[str(r["id"])] if para is not None else r["question"]
         if cfg.get("undated", para is None and not cfg.get("shots_file")):
             items.append({"id": r["id"], "year": None, "prompt": undated_prompt(q), "system": None, "question": q})
-        for y in map(int, r["cutoffs"]):
-            if years and y not in years:
-                continue
+        cutoff_years = [int(y) for y in r["cutoffs"] if not years or int(y) in years]
+        for y in cutoff_years + ([cfg["recent_year"]] if cfg.get("recent_year") else []):
             system = None
             if style == "asof":
                 text = dated_prompt(q, y)
@@ -64,7 +63,8 @@ def build_items(cfg: dict, rows: list[dict], trained_years: list[int] | None) ->
                 text = token_prompt(q, token_name(y if y in trained_years or interp else nearest_year(y, trained_years)))
             else:
                 raise ValueError(style)
-            items.append({"id": r["id"], "year": y, "prompt": text, "system": system, "question": q})
+            items.append({"id": r["id"], "year": y, "prompt": text, "system": system, "question": q,
+                          **({"recent": True} if y == cfg.get("recent_year") else {})})
     return items
 
 

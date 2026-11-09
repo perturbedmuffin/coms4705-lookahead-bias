@@ -1,0 +1,10 @@
+{
+ "command": "uv run python scripts/measure_lookahead.py configs/lookahead/r3/kf_q4_persona.yaml",
+ "commit": "0dd6d1a",
+ "started": "2026-11-08 23:22:36",
+ "config": "configs/lookahead/r3/kf_q4_persona.yaml",
+ "finished": "2026-11-08 23:26:41",
+ "generate_seconds": 206.3,
+ "n_prompts": 29042,
+ "peak_vram_gb": 0.0
+}

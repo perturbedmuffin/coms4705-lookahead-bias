@@ -30,7 +30,6 @@
 | Key | Repo (revision) | Status |
 |---|---|---|
 | q4, q8 | `Qwen/Qwen3-4B`, `Qwen/Qwen3-8B` | measured |
-| q36 | `hyperhuzaifa/Qwen3.6-35B-A3B-W4A16-AWQ` (0cb4bb6c) | load failure offline (above) |
 | q38 | `RedHatAI/Qwen3.8-27B-INT4` (91bd022d) | downloaded; blocked by the vLLM 4-bit load failure |
 | g4 | `Intel/gemma-4-31B-it-int4-AutoRound` (a428c96a) | downloaded; same blocker |
 | q38hf | `Qwen/Qwen3.8-27B` (bf16, 55 GB) loaded in 4-bit NF4 via HF/bitsandbytes | QLoRA target (`load_in_4bit: true`) |
@@ -45,13 +44,14 @@
 - Current grid: `uv run python scripts/make_round3_configs.py MODEL` writes `configs/lookahead/r3/`; `scripts/run_round3b.sh q8`
   trains SFT/DPO and runs every method on famous, TAQA and guardrails; `scripts/round3_report.py` writes the table.
 - DatedGPT reference: `scripts/run_dated.sh` (configs from `make_datedgpt_configs.py`), table by `scripts/dated_report.py`.
-- QLoRA on Qwen3.8-27B: `scripts/run_q38_qlora.sh` (configs `train_q38_{sft,dpo}.yaml`, model key `q38hf`).
+- Design-v2 queue: `scripts/run_round4.sh q4 q8` (known-filter runs → `make_train_pairs.py` → SFT + DPO → every method with the
+  recent-date control → reports). Qwen3.8-27B (`q38hf`, 4-bit NF4 via HF) follows when the GPU allows.
 - Tests: `uv run pytest` (record builder and answer classifier).
 
 ## Sharing
-- GitHub (private): https://github.com/perturbedmuffin/coms4705-lookahead-bias. Pushed as snapshot commits of the local
-  branch `lookahead` (built with `git commit-tree` so the old project's history is not published). Each new snapshot is a
-  child of the previous one. Collaborators are added by the owner.
+- GitHub (private): https://github.com/perturbedmuffin/coms4705-lookahead-bias, shared with the team. Work happens on the local
+  branch `project`, which tracks `origin/main`: `git pull --rebase` before work, commit, `git push`. (Before 2026-11-09 the repo
+  got snapshot commits of a local branch `lookahead`; that branch and the earlier project's branch `main` stay local only.)
 - A local read-only web server may be running for the owner's browser agent: `python3 -m http.server 8765 --bind 127.0.0.1`
   from the repo root.
 - `.archive/` (git-ignored, 270 MB) holds the earlier project's ignored outputs, awaiting the owner's decision.

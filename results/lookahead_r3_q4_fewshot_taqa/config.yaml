@@ -14,3 +14,4 @@ shots_file: data/lookahead/temporal_shots.json
 split: test
 ids_file: data/lookahead/eval_ids_test.json
 known_from: results/lookahead_r3_q4_base_taqa
+recent_year: 2023

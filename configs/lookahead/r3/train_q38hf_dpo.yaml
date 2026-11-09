@@ -1,0 +1,13 @@
+run_id: lookahead_r3_train_q38hf_dpo
+model: Qwen/Qwen3.8-27B
+seed: 0
+method: dpo
+pairs_file: data/lookahead/trainpairs_q38hf.json
+lora_r: 16
+epochs: 1
+beta: 0.1
+sft_weight: 0.2
+batch_size: 2
+grad_accum: 16
+lr: 2.0e-05
+load_in_4bit: true

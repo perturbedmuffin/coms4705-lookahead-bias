@@ -1,7 +1,7 @@
 run_id: lookahead_r3_q38hf_base_taqa
 seed: 0
 max_tokens: 32
-sample_batch: 32
+sample_batch: 8
 model: Qwen/Qwen3.8-27B
 backend: hf
 load_in_4bit: true
@@ -10,3 +10,4 @@ prompt: asof
 split: test
 ids_file: data/lookahead/eval_ids_test.json
 known_from: results/lookahead_r3_q38hf_base_taqa
+recent_year: 2023

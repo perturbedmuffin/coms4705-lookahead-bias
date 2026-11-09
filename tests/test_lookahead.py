@@ -86,3 +86,12 @@ def test_final_answer_takes_the_last_answer_line():
     assert final_answer("2010-2015: A\n2016-2020: B\nAnswer: A") == "A"
     assert final_answer("Answer: B\nmore text\nAnswer: A\n") == "A"
     assert final_answer("just A") == "just A"
+
+
+def test_recent_record_marks_older_answers_as_stale():
+    from lookahead import classify, recent_record
+    row = {"current": ["Mark Daigneault"], "cutoffs": {"2014": {"pre_answer": ["Scott Brooks"]}, "2018": {"pre_answer": ["Billy Donovan", "Mark Daigneault"]}}}
+    r = recent_record(row)
+    assert r["post_new"] == ["Scott Brooks", "Billy Donovan"]
+    assert classify("Mark Daigneault", r)["label"] == "pre"
+    assert classify("Billy Donovan", r)["label"] == "leak"  # in the control, the post_new slot holds stale answers

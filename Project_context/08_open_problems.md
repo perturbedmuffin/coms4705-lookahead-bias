@@ -1,16 +1,15 @@
 # 08 Open problems and next steps
 
-## IMPORTANT: the known-only pitfall (read before changing or reporting the trained methods)
+## IMPORTANT: the known-only pitfall (now addressed by design v2 in `02_decisions.md`; keep in mind for any new training data)
 - What: SFT + replay and DPO train on all TAQA train pairs plus famous-event train pairs. On TAQA the base model knows the
   year-Y answer for about 3% of questions, so most targets are facts it never knew. Training then teaches two things at
   once: "answer with the year-Y fact" (wanted) and "memorize unknown facts" (unwanted; may increase made-up answers).
 - Why it matters: gains of the trained methods cannot be attributed cleanly to date-conditional answering, and their
   hallucination behaviour on unseen questions is unmeasured.
-- Fix (preferred, untested): train on **famous events + known-only TAQA** pairs, where the base model (a) answers the plain
-  history question "Who was X in December Y?" correctly and (b) gives a later answer when asked undated. Needs one extra
-  base-model run on the training questions (history prompt). Also grow the famous-events set (only 42 train series, 631 pairs).
-- Test that settles it: same recipe on Qwen3-8B with three training sets: current (famous + all TAQA), famous only,
-  famous + known-only TAQA; compare leak, year-Y accuracy and guardrails. About 0.3 GPU-hours per training run plus evaluation.
+- Fix (implemented in `scripts/make_train_pairs.py`): famous TRAIN series + TAQA train pairs whose year-Y answer the base
+  model states under at least one of the "As of" / strict / persona prompts (Qwen3-4B keeps 1,226 of 28,122 TAQA pairs, 4.4%).
+  The filter uses the as-of prompts themselves, not a separate history question. Not yet run: the ablation against
+  training on all TAQA pairs, and growing the famous-events set (42 train series).
 - TAQA stays useful for evaluation (leak among known pairs).
 
 ## Next steps (in order)

@@ -1,0 +1,2 @@
+Loading weights:   0%|          | 0/219 [00:00<?, ?it/s]Loading weights:   6%|▋         | 14/219 [00:00<00:01, 130.54it/s]Loading weights:  22%|██▏       | 49/219 [00:00<00:00, 254.51it/s]Loading weights:  39%|███▉      | 86/219 [00:00<00:00, 303.05it/s]Loading weights:  55%|█████▌    | 121/219 [00:00<00:00, 314.40it/s]Loading weights:  70%|███████   | 154/219 [00:00<00:00, 318.51it/s]Loading weights:  85%|████████▍ | 186/219 [00:00<00:00, 314.16it/s]Loading weights: 100%|██████████| 219/219 [00:00<00:00, 309.09it/s]
+10624 prompts in 355s

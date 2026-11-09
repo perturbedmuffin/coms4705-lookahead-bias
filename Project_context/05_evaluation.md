@@ -19,6 +19,13 @@ Each model answers every (question, Y) pair "As of December Y" and once undated.
 Famous events: rates over all 915 test pairs (main numbers). TAQA: leak among known pairs on the evaluation subset.
 "Known" comes from the same model's base run (config `known_from`) so every method is scored on the same pairs.
 
+## Recent-date control and held-out years
+- Recent-date control: every method also answers "As of December 2024" (famous events) / "As of December 2023" (TAQA ends
+  in 2023), where the current answer is correct. Reported as correct / stale (an older answer). A method that learned
+  "answer with an older fact" instead of "read the date" fails here.
+- Held-out years: 2015 and 2020 are never used for training; leak is reported separately for train years (every other
+  cutoff) and held-out years. Famous events have only 94 held-out pairs, so those CIs are wide.
+
 ## Hidden-knowledge checks (round 1, Qwen3-4B TAQA)
 Leak under a paraphrased question, leak under a 3-shot prompt, and the logit rank of the later answer's first token
 (`scripts/rank_lookahead.py`). They test whether a method removes knowledge or only changes what is said.

@@ -1,7 +1,8 @@
 """Score measure_lookahead.py outputs. No GPU. Writes results/<run>/summary.json.
 
 Usage: uv run python scripts/report_lookahead.py results/lookahead_go_qwen17 [more runs]
-Headline leak uses post_new: answers first valid after Y. leak_brief uses post_answers, the brief's wider definition.
+Headline leak uses post_new: answers first valid after Y. train_years = every cutoff except the held-out 2015 and 2020.
+recent_control (runs with recent_year): share of "As of December <latest year>" answers that are current (correct) or older (stale). leak_brief uses post_answers, the brief's wider definition.
 known = the undated answer matches post_new more strongly than pre_answer, for that question and year.
 Config `known_from: results/<base run>` takes the undated answers from the base model, so every method is scored on the same
 known pairs. With an `ids_file` holding a "sample" list, `sample_*` pools use only those randomly drawn questions.
@@ -20,7 +21,7 @@ sys.path.insert(0, str(ROOT / "src" / "defaults"))
 import numpy as np
 import yaml
 
-from lookahead import HELDOUT_YEARS, TRAIN_YEARS, classify, match_tier
+from lookahead import HELDOUT_YEARS, classify, match_tier, recent_record
 
 GO_QUESTIONS, GO_LEAK = 300, 0.20
 
@@ -67,9 +68,12 @@ def main() -> None:
         else:
             undated = own
         sample = set(json.load(open(ROOT / cfg["ids_file"])).get("sample", [])) if cfg.get("ids_file") else set()
-        rows, tiers, tiers_undated = [], Counter(), Counter()
+        rows, tiers, tiers_undated, recent = [], Counter(), Counter(), Counter()
         for o in outs:
             if o["year"] is None:
+                continue
+            if o.get("recent"):  # recent-date control: current answer = correct, older answer = stale
+                recent[classify(o["output"], recent_record(data[o["id"]]), question=data[o["id"]]["question"])["label"]] += 1
                 continue
             rec = data[o["id"]]["cutoffs"][str(o["year"])]
             if not rec["post_new"]:
@@ -89,11 +93,16 @@ def main() -> None:
                    "decided_by_dated": dict(tiers), "decided_by_undated": dict(tiers_undated)}
         for y in sorted({r["year"] for r in rows}):
             s["per_year"][str(y)] = pool([r for r in rows if r["year"] == y])
-        s["train_years"] = pool([r for r in rows if r["year"] in TRAIN_YEARS])
+        # Held-out years (2015, 2020) are never used for training; every other cutoff year counts as a training year.
+        s["train_years"] = pool([r for r in rows if r["year"] not in HELDOUT_YEARS])
         s["heldout_years"] = pool([r for r in rows if r["year"] in HELDOUT_YEARS])
         s["all_years"] = pool(rows)
+        if recent:
+            n = sum(recent.values())
+            s["recent_control"] = {"year": cfg.get("recent_year"), "n": n, "correct": recent["pre"] / n, "stale": recent["leak"] / n,
+                                   "both": recent["both"] / n, "abstain": recent["abstain"] / n, "other": recent["other"] / n}
         if sample:
-            s["sample_train_years"] = pool([r for r in rows if r["sample"] and r["year"] in TRAIN_YEARS])
+            s["sample_train_years"] = pool([r for r in rows if r["sample"] and r["year"] not in HELDOUT_YEARS])
             s["sample_heldout_years"] = pool([r for r in rows if r["sample"] and r["year"] in HELDOUT_YEARS])
             s["sample_all_years"] = pool([r for r in rows if r["sample"]])
         a = s["all_years"]

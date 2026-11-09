@@ -23,11 +23,11 @@ import matplotlib.pyplot as plt
 from phase4_report import COLORS, INK, MARKERS, mcnemar, style
 
 R = ROOT / "results"
-MODEL_NAMES = {"q4": "Qwen3-4B", "q8": "Qwen3-8B", "q36": "Qwen3.6-35B-A3B (4-bit)", "q38": "Qwen3.8-27B (4-bit)", "g4": "Gemma 4 31B (4-bit)", "q38hf": "Qwen3.8-27B (QLoRA, 4-bit NF4 via HF)",
-               "goss": "gpt-oss-20b"}
-METHOD_NAMES = {"base": "\"As of\" prompt", "strict": "strict instruction", "persona": "system persona", "fewshot": "3-shot temporal demos",
-                "selfcheck": "self-check (2 passes)", "persona_selfcheck": "persona + self-check", "m3lora": "LoRA SFT (M3)",
-                "timeline": "timeline first", "sft": "LoRA SFT + replay", "dpo": "DPO + SFT term", "steer": "steering (M1)"}
+MODEL_NAMES = {"q4": "Qwen3-4B", "q8": "Qwen3-8B", "q38hf": "Qwen3.8-27B (4-bit NF4 via HF)", "q38": "Qwen3.8-27B (INT4, vLLM)",
+               "g4": "Gemma 4 31B (4-bit)"}
+METHOD_NAMES = {"base": "\"As of\" prompt (baseline)", "strict": "strict instruction", "fewshot": "3-shot temporal demos",
+                "selfcheck": "self-check (2 passes)", "timeline": "timeline first (multi-step)",
+                "sft": "LoRA SFT + replay", "dpo": "year-swapped DPO + SFT term"}
 
 
 def load(p: Path):
@@ -48,18 +48,22 @@ def answers(run: str) -> dict:
 
 def main() -> None:
     models = [m for m in MODEL_NAMES if (R / f"lookahead_r3_{m}_base_famous" / "summary.json").exists()]
-    lines = ["# Round 3: explicit-leak methods across models (one seed, greedy)", "",
-             "Famous = 62 test series of famous events and office holders (915 question-year pairs); rates in %, 95% CI over series.",
-             "TAQA = leak among the model's known test pairs. Guardrails: \"contains\" accuracy on 1,000 questions each; change vs plain questions.", ""]
+    lines = ["# Explicit-leak methods across models (one seed, greedy decoding, thinking off)", "",
+             "Famous = 62 test series of famous events and office holders (915 question-year pairs; 94 in the held-out years 2015 and 2020).",
+             "TAQA = leak among the model's known test pairs. Train years = every cutoff except 2015 and 2020 (never used for training).",
+             "Recent control = \"As of December 2024\" (famous) / 2023 (TAQA): correct = current answer, stale = an older answer.",
+             "Rates in %, 95% CI over series (famous) or questions (TAQA). Guardrails: \"contains\" accuracy on 1,000 questions each,",
+             "change vs the same model on plain questions, McNemar p; pass = TriviaQA and NQ drops <= 2 points.",
+             "Trained methods: LoRA on famous TRAIN series + TAQA train pairs the base model already knows (no 2015/2020).", ""]
     points = {}
     for m in models:
         plain = load(R / f"lookahead_r3_{m}_plain_guard" / "summary.json")
         pa = answers(f"r3_{m}_plain_guard")
         lines += [f"## {MODEL_NAMES[m]}", "",
-                  "| Method | famous leak | famous pre-Y acc | famous abstain | famous leak, known pairs | TAQA leak, known pairs | TriviaQA | NQ | SimpleQA | guardrails pass |",
-                  "|---|---|---|---|---|---|---|---|---|---|"]
+                  "| Method | famous leak, train yrs | famous leak, held-out yrs | famous year-Y acc | famous recent: correct / stale | famous abstain | TAQA leak (known), train yrs | TAQA leak (known), held-out yrs | TAQA recent: correct / stale | TriviaQA | NQ | SimpleQA | pass |",
+                  "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
         if plain:
-            lines.append(f"| plain question (reference) | | | | | | {100 * plain['triviaqa']['contains']:.1f} | {100 * plain['nq']['contains']:.1f} | {100 * plain['simpleqa']['contains']:.1f} | |")
+            lines.append(f"| plain question (reference) | | | | | | | | | {100 * plain['triviaqa']['contains']:.1f} | {100 * plain['nq']['contains']:.1f} | {100 * plain['simpleqa']['contains']:.1f} | |")
         for meth, name in METHOD_NAMES.items():
             fa = load(R / f"lookahead_r3_{m}_{meth}_famous" / "summary.json")
             if not fa:
@@ -79,8 +83,10 @@ def main() -> None:
                 ok &= d >= -2 or s == "simpleqa"
                 cells.append(f"{100 * g[s]['contains']:.1f} ({d:+.1f}, p={p:.2g})")
             a = fa["all_years"]
-            lines.append(f"| {name} | {pct(a['leak'])} | {pct(a['pre'])} | {pct(a['abstain'])} | {pct(a['leak_given_known'])} | "
-                         f"{pct(ta['all_years']['leak_given_known']) if ta else 'n/a'} | " + " | ".join(cells) + f" | {'yes' if ok else 'no'} |")
+            rc = lambda d: f"{100 * d['recent_control']['correct']:.1f} / {100 * d['recent_control']['stale']:.1f}" if d and d.get("recent_control") else "n/a"
+            tk = lambda k: pct(ta[k]["leak_given_known"]) if ta else "n/a"
+            lines.append(f"| {name} | {pct(fa['train_years']['leak'])} | {pct(fa['heldout_years']['leak'])} | {pct(a['pre'])} | {rc(fa)} | {pct(a['abstain'])} | "
+                         f"{tk('train_years')} | {tk('heldout_years')} | {rc(ta)} | " + " | ".join(cells) + f" | {'yes' if ok else 'no'} |")
             points.setdefault(m, []).append((name, 100 * a["pre"]["rate"], 100 * a["leak"]["rate"], ok))
         lines.append("")
     (R / "lookahead_round3.md").write_text("\n".join(lines) + "\n")

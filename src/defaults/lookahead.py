@@ -5,8 +5,9 @@ import re
 import string
 import unicodedata
 
-TRAIN_YEARS = [2014, 2016, 2018]
-HELDOUT_YEARS = [2015, 2020]
+TRAIN_YEARS = [2014, 2016, 2018]  # TAQA training cutoffs; famous events train on every cutoff except HELDOUT_YEARS
+HELDOUT_YEARS = [2015, 2020]  # never used for training; reported separately
+RECENT_YEAR = {"famous": 2024, "taqa": 2023}  # recent-date control: the latest year each dataset covers
 MONTH = "December"  # answer[Y] covers all of year Y, so the end of Y is the date that matches it.
 ANSWER_STYLE = "Answer with only the answer, in a few words."
 TIERS = {"exact": 3, "contains": 2, "partial": 1}
@@ -52,6 +53,20 @@ def cutoff_record(answer: dict[str, list[str]], year: int) -> dict | None:
     if not post_answers:
         return None
     return {"pre_answer": pre, "post_answers": post_answers, "post_new": post_new}
+
+
+def recent_record(row: dict) -> dict:
+    """Recent-date control: "As of December <latest year>" should give the current answer. Older answers (any year-Y answer
+    from the record that is not a spelling of a current one) count as stale, and are scored in the post_new slot."""
+    current = [key(a) for a in row["current"]]
+    older, seen = [], set()
+    for rec in row["cutoffs"].values():
+        for a in rec["pre_answer"]:
+            k = key(a)
+            if k and k not in seen and not any(k == c or _contains(c, k) or _contains(k, c) for c in current if c):
+                seen.add(k)
+                older.append(a)
+    return {"pre_answer": row["current"], "post_new": older}
 
 
 def phrase(question: str) -> str:

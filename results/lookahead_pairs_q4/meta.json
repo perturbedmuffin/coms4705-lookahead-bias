@@ -1,0 +1,19 @@
+{
+ "command": "uv run python scripts/make_train_pairs.py configs/lookahead/r3/pairs_q4.yaml",
+ "commit": "0dd6d1a",
+ "started": "2026-11-08 23:26:47",
+ "config": "configs/lookahead/r3/pairs_q4.yaml",
+ "finished": "2026-11-08 23:27:25",
+ "stats": {
+  "famous": {
+   "candidate_pairs": 567,
+   "sft_pairs": 567,
+   "dpo_pairs": 806
+  },
+  "taqa": {
+   "candidate_pairs": 28122,
+   "sft_pairs": 1226,
+   "dpo_pairs": 154
+  }
+ }
+}

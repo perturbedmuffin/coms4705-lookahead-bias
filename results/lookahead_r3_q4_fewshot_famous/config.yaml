@@ -13,3 +13,4 @@ prompt: asof
 shots_file: data/lookahead/temporal_shots.json
 split: famous_test
 known_from: results/lookahead_r3_q4_base_famous
+recent_year: 2024

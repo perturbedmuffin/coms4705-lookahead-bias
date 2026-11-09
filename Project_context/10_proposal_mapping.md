@@ -32,8 +32,9 @@ teams of 2-3; one member submits on Gradescope and tags the others and the pages
 - **Methods:** `04_methods.md`.
 - **Evaluation (numerical, automatic):** leak rate, year-Y accuracy, abstain rate; guardrails TriviaQA / NQ / SimpleQA
   (`05_evaluation.md`). Qualitative: hand audit of leaks.
-- **Baselines:** base model with the "As of" prompt; prompt methods (strict instruction, persona, few-shot, self-check,
-  timeline-first), all implemented by us; DatedGPT models as a no-leak reference (downloaded, arXiv 2603.11838).
+- **Baselines:** base model with the "As of" prompt; four prompt methods (strict instruction, 3-shot temporal demos, and
+  self-check and timeline-first as multi-step prompts expected to fail), all implemented by us; DatedGPT models as a no-leak reference (downloaded, arXiv 2603.11838). Trained methods: LoRA SFT +
+  replay and year-swapped DPO.
 - **Compute:** measured 9.5 GPU-hours so far on a local RTX 3090 Ti; remaining plan (two more models, QLoRA on a 27B model,
   DatedGPT reference) is an estimate of roughly 10-15 GPU-hours more — an estimate, not a measurement. Compare with the GCP
   credits the course allocates (amount not recorded here).

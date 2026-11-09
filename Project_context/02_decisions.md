@@ -2,7 +2,20 @@
 
 Format: date: decision. Why. Consequence for the repo.
 
-- 2026-11-08: **IMPORTANT pitfall: training on facts the model does not know.** The trained methods (SFT + replay, DPO) use all
+- 2026-11-08: **Self-check and timeline-first restored** (owner): kept as methods that did not work, to report as negative
+  results next to the 4 main methods. Persona and persona + self-check stay dropped.
+- 2026-11-08: **At most 4 methods plus the baseline:** strict instruction, 3-shot temporal demos, LoRA SFT + replay,
+  year-swapped DPO. Dropped (code, configs, results deleted): system persona (about equal to strict), self-check (no gain on
+  Qwen3-8B: 12.8% vs 12.3% leak), persona + self-check (failed NQ guardrail on 8B), timeline-first (year-Y accuracy 53.9% →
+  34.4% on 8B, failed TriviaQA). The persona prompt stays only inside the known-only filter. Prompt methods run on the base
+  model; trained methods use the plain "As of" prompt (no combinations).
+- 2026-11-08: **Training/evaluation design v2 (owner's decisions, implemented):** (1) year-swapped DPO is the main DPO variant;
+  (2) recent-date control ("As of December 2024", TAQA 2023: the current answer is correct) reported for every method;
+  (3) cutoff years 2015 and 2020 excluded from all training, results reported for train years and held-out years separately;
+  (4) fine-tuning data = famous-event TRAIN series + TAQA train pairs the base model already knows (known-only filter);
+  (5) SFT + replay and DPO on Qwen3-4B and Qwen3-8B; Qwen3.8-27B as far as the GPU allows; Qwen3.6-35B-A3B dropped.
+  Greedy decoding, thinking off. Earlier 8B SFT/DPO results (trained on all TAQA pairs incl. 2015/2020) were deleted.
+- 2026-11-08: **IMPORTANT pitfall: training on facts the model does not know.** (Resolved by design v2 above; kept as the reason.) The trained methods (SFT + replay, DPO) use all
   TAQA train pairs, but the base model knows the year-Y answer for only about 3% of TAQA questions. Most SFT targets are
   therefore new facts, which mixes "answer as of the date" with "memorize unknown facts" and risks more made-up answers
   (Gekhman et al. 2024, "Does Fine-Tuning LLMs on New Knowledge Encourage Hallucinations?", arXiv 2405.05904; verify before

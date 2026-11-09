@@ -1,0 +1,6 @@
+{
+ "command": "uv run python scripts/measure_lookahead.py configs/lookahead/r3/r3_q4_sft_taqa.yaml",
+ "commit": "08068e0",
+ "started": "2026-11-08 23:56:48",
+ "config": "configs/lookahead/r3/r3_q4_sft_taqa.yaml"
+}

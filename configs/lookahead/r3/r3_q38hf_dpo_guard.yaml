@@ -1,12 +1,12 @@
 run_id: lookahead_r3_q38hf_dpo_guard
 seed: 0
 max_tokens: 32
-sample_batch: 32
+sample_batch: 8
 model: Qwen/Qwen3.8-27B
 backend: hf
 load_in_4bit: true
 sample_dtype: bfloat16
-adapter: results/lookahead_r3_train_q38_dpo/adapter
+adapter: results/lookahead_r3_train_q38hf_dpo/adapter
 guard_prompt: plain
 year: 2018
 n: 1000
