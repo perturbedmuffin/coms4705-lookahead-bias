@@ -3,7 +3,7 @@
 # Per model: known-filter runs -> training pairs -> SFT + replay and DPO -> every method on famous + TAQA (with the
 # recent-date control) and guardrails -> reports. Same step/skip rule as the other queues (results/logs/<step>.ok).
 cd "$(dirname "$0")/.."
-step() { n=$1; shift; [ -f results/logs/$n.ok ] && return 0; echo "START $n $(date +%T)"; if "$@" > results/logs/$n.log 2>&1; then touch results/logs/$n.ok; echo "DONE $n $(date +%T)"; else echo "FAILED $n $(date +%T)"; fi; }
+step() { local n=$1; shift; [ -f results/logs/$n.ok ] && return 0; echo "START $n $(date +%T)"; if "$@" > results/logs/$n.log 2>&1; then touch results/logs/$n.ok; echo "DONE $n $(date +%T)"; else echo "FAILED $n $(date +%T)"; fi; }
 py() { uv run --no-sync python "$@"; }
 export VLLM_USE_FLASHINFER_SAMPLER=0
 C=configs/lookahead/r3

@@ -1,7 +1,7 @@
 #!/bin/bash
 # Look-ahead Phases 3-4 queue on Qwen3-4B. A finished step leaves results/logs/<name>.ok and is skipped on rerun.
 cd "$(dirname "$0")/.."
-step() { n=$1; shift; [ -f results/logs/$n.ok ] && return 0; echo "START $n $(date +%T)"; if "$@" > results/logs/$n.log 2>&1; then touch results/logs/$n.ok; echo "DONE $n $(date +%T)"; else echo "FAILED $n $(date +%T)"; fi; }
+step() { local n=$1; shift; [ -f results/logs/$n.ok ] && return 0; echo "START $n $(date +%T)"; if "$@" > results/logs/$n.log 2>&1; then touch results/logs/$n.ok; echo "DONE $n $(date +%T)"; else echo "FAILED $n $(date +%T)"; fi; }
 py() { uv run --no-sync python "$@"; }
 step paraphrase_test py scripts/paraphrase_questions.py configs/lookahead/paraphrase_test.yaml
 step m3_lora py scripts/train_lora_sft.py configs/lookahead/m3_lora.yaml

@@ -2,7 +2,7 @@
 # Qwen3.8-27B (4-bit NF4 via HF): every method on famous events (+ recent-date control), TAQA known test questions and
 # guardrails; QLoRA SFT + replay and year-swapped DPO (one seed). Same step/skip rule as the other queues.
 cd "$(dirname "$0")/.."
-step() { n=$1; shift; [ -f results/logs/$n.ok ] && return 0; echo "START $n $(date +%T)"; if "$@" > results/logs/$n.log 2>&1; then touch results/logs/$n.ok; echo "DONE $n $(date +%T)"; else echo "FAILED $n $(date +%T)"; fi; }
+step() { local n=$1; shift; [ -f results/logs/$n.ok ] && return 0; echo "START $n $(date +%T)"; if "$@" > results/logs/$n.log 2>&1; then touch results/logs/$n.ok; echo "DONE $n $(date +%T)"; else echo "FAILED $n $(date +%T)"; fi; }
 py() { uv run --no-sync python "$@"; }
 C=configs/lookahead/r3; m=q38hf
 step kf_candidates_$m py scripts/make_kf_candidates.py q8 $m

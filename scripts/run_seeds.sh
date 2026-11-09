@@ -3,7 +3,7 @@
 # trained and evaluated on famous, TAQA
 # (with the recent-date control) and guardrails. Usage: scripts/run_seeds.sh MODEL [MODEL ...]. Same step/skip rule.
 cd "$(dirname "$0")/.."
-step() { n=$1; shift; [ -f results/logs/$n.ok ] && return 0; echo "START $n $(date +%T)"; if "$@" > results/logs/$n.log 2>&1; then touch results/logs/$n.ok; echo "DONE $n $(date +%T)"; else echo "FAILED $n $(date +%T)"; fi; }
+step() { local n=$1; shift; [ -f results/logs/$n.ok ] && return 0; echo "START $n $(date +%T)"; if "$@" > results/logs/$n.log 2>&1; then touch results/logs/$n.ok; echo "DONE $n $(date +%T)"; else echo "FAILED $n $(date +%T)"; fi; }
 py() { uv run --no-sync python "$@"; }
 C=configs/lookahead/r3
 for m in "$@"; do
