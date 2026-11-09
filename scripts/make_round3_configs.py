@@ -50,7 +50,7 @@ TRAIN = {  # per-model training settings; everything else is shared
     "q4": {"sft": {"batch_size": 8, "grad_accum": 4, "lr": 1e-4, "n_replay": 2000}, "dpo": {"batch_size": 8, "grad_accum": 4, "lr": 2e-5}},
     "q8": {"sft": {"batch_size": 8, "grad_accum": 4, "lr": 1e-4, "n_replay": 2000}, "dpo": {"batch_size": 8, "grad_accum": 4, "lr": 2e-5}},
     "q38hf": {"sft": {"batch_size": 2, "grad_accum": 16, "lr": 1e-4, "n_replay": 500, "load_in_4bit": True},
-              "dpo": {"batch_size": 1, "grad_accum": 32, "lr": 2e-5, "load_in_4bit": True}},
+              "dpo": {"batch_size": 1, "grad_accum": 8, "lr": 2e-5, "load_in_4bit": True, "max_pairs": 1600}},  # ~200 steps; time cap
 }
 
 

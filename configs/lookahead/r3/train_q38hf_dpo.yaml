@@ -8,6 +8,7 @@ epochs: 1
 beta: 0.1
 sft_weight: 0.2
 batch_size: 1
-grad_accum: 32
+grad_accum: 8
 lr: 2.0e-05
 load_in_4bit: true
+max_pairs: 1600

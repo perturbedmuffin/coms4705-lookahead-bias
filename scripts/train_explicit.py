@@ -63,7 +63,10 @@ def main() -> None:
                              processing_class=tok, peft_config=lora)
     elif cfg["method"] == "dpo":
         from trl import DPOConfig, DPOTrainer
-        rows = [{"prompt": chat_text(tok, dated_prompt(p["question"], p["year"])), "chosen": p["chosen"], "rejected": p["rejected"]} for p in pairs["dpo"]]
+        dpo = pairs["dpo"]
+        if cfg.get("max_pairs") and len(dpo) > cfg["max_pairs"]:  # time cap for slow models; seeded subsample
+            dpo = rng.sample(dpo, cfg["max_pairs"])
+        rows = [{"prompt": chat_text(tok, dated_prompt(p["question"], p["year"])), "chosen": p["chosen"], "rejected": p["rejected"]} for p in dpo]
         # DPO plus an SFT term on the chosen answer, combined by TRL's loss_type list.
         trainer = DPOTrainer(model=model, args=DPOConfig(**common, beta=cfg["beta"], loss_type=["sigmoid", "sft"], loss_weights=[1.0, cfg["sft_weight"]]),
                              train_dataset=Dataset.from_list(rows), processing_class=tok, peft_config=lora)

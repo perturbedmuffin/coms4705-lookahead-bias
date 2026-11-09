@@ -1,5 +1,6 @@
 # 02 Decisions (newest first)
 
+- 11-09 Qwen3.8-27B (time limits): DPO capped at 1,600 pairs (~200 steps); timeline-first guardrail run last, if time allows.
 - 11-09 DPO pairs use every valid year pair (nearest-only gave 30 steps, no learning). *Ruling made while owner away.*
 - 11-08 Methods: strict, 3-shot, self-check, timeline-first, SFT, DPO. Persona variants dropped (no gain).
 - 11-08 Self-check and timeline-first kept as negative results.
