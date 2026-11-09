@@ -18,3 +18,6 @@ results/bench/**/cache/
 # Course materials stay local
 Project_context/course/
 *:Zone.Identifier
+
+# Live queue logs are appended to while jobs run; git must not rewrite them
+results/logs/run_*.log

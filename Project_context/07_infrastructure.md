@@ -6,5 +6,5 @@
 - **Runs:** one YAML per run → `results/<run_id>/` (config, meta, outputs, summary). Commands in `results/COMMANDS.log`.
 - **Queues:** `run_round4.sh` (4B, 8B), `run_seeds.sh`, `run_q38.sh`. Finished steps leave `results/logs/<step>.ok` and are skipped.
 - **Configs:** `make_round3_configs.py MODEL` writes `configs/lookahead/r3/`.
-- **Git:** branch `project` tracks `origin/main`; `git pull --rebase`, commit, `git push`.
+- **Git:** branch `project` tracks `origin/main`; commit, `git pull --rebase`, `git push`. Never `--autostash` while queues run (it rewrote a live log and lost a queue marker). Queue logs `results/logs/run_*.log` are untracked.
 - **Tests:** `uv run pytest`.

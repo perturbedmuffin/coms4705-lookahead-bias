@@ -1,5 +1,0 @@
-START r3_q38hf_base_famous 22:50:14
-DONE r3_q38hf_base_famous 22:53:19
-START r3_q38hf_plain_guard 22:53:19
-FAILED r3_q38hf_plain_guard 23:00:11
-START r3_train_q38_sft 23:00:11
