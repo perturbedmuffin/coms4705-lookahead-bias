@@ -2,6 +2,11 @@
 
 Format: date: decision. Why. Consequence for the repo.
 
+- 2026-11-09: **Ruling (made while the owner was away): DPO pairs over every valid pair of training years.** With known-only
+  data and nearest-later-year pairs, DPO had ~1,000 pairs, 30 optimizer steps and a reward margin of about 0 (Qwen3-4B -0.04,
+  Qwen3-8B +0.01): it did not learn, and its famous-event leak stayed at the baseline (4B 21.2% vs 19.4%, 8B 12.5% vs 12.8%).
+  All valid year pairs give 5,324 famous pairs (was 806); still genuine date contrasts from TRAIN series, no test tuning.
+  DPO seed 0 is retrained; seeds 1-2 use the same data. Cost if wrong: one DPO retrain per model (about 0.5 GPU-hour).
 - 2026-11-08: **Self-check and timeline-first restored** (owner): kept as methods that did not work, to report as negative
   results next to the 4 main methods. Persona and persona + self-check stay dropped.
 - 2026-11-08: **At most 4 methods plus the baseline:** strict instruction, 3-shot temporal demos, LoRA SFT + replay,

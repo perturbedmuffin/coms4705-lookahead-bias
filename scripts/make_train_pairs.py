@@ -2,8 +2,8 @@
 
 SFT pairs: every famous-event TRAIN pair, plus TAQA TRAIN pairs whose year-Y ("as-of") answer the base model already states
 under at least one of the "As of" / strict / persona prompts (known-only filter: no unknown facts are taught).
-DPO pairs (year-swapped, the main DPO variant): for one question at two kept training years Y1 < Y2 with answers A (at Y1)
-and B (at Y2), where B is new after Y1 and A is no longer valid at Y2: at Y1 prefer A over B, and at Y2 prefer B over A.
+DPO pairs (year-swapped, the main DPO variant): for one question and every two kept training years Y1 < Y2 with answers A
+(at Y1) and B (at Y2), where B is new after Y1 and A is no longer valid at Y2: at Y1 prefer A over B, at Y2 prefer B over A.
 The model can only satisfy both by reading the date. Held-out cutoff years (2015, 2020) never appear.
 Usage: uv run python scripts/make_train_pairs.py CONFIG -> data/lookahead/trainpairs_<tag>.json
 """
@@ -55,7 +55,8 @@ def swapped(row: dict, years: list[int]) -> list[dict]:
                 continue
             out += [{"question": row["question"], "year": y1, "chosen": a, "rejected": b, "kind": "earlier"},
                     {"question": row["question"], "year": y2, "chosen": b, "rejected": a, "kind": "later"}]
-            break  # nearest valid later year only
+            # Every valid later year, not just the nearest: with known-only data, nearest-only gave ~1,000 pairs, 30 DPO steps
+            # and a reward margin of ~0 (no learning) on Qwen3-4B and Qwen3-8B.
     return out
 
 

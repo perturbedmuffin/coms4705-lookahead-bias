@@ -19,8 +19,9 @@ and `scripts/guardrail_lookahead.py`; grid written by `scripts/make_round3_confi
 **Data (design v2, `scripts/make_train_pairs.py` → `data/lookahead/trainpairs_<model>.json`):** famous-event TRAIN series
 (cutoffs 2005-2021 except 2015 and 2020) + TAQA train pairs (cutoffs 2014, 2016, 2018) whose year-Y answer the base model
 already states under the "As of", strict or persona prompt. Test series and entities are disjoint; 2015 and 2020 are never trained on.
-**Year-swapped DPO pairs:** for one question at two kept training years Y1 < Y2 with answers A and B (B new after Y1, A no
-longer valid at Y2): at Y1 prefer A over B, at Y2 prefer B over A, so the model must read the date.
+**Year-swapped DPO pairs:** for one question and every two kept training years Y1 < Y2 with answers A and B (B new after Y1,
+A no longer valid at Y2): at Y1 prefer A over B, at Y2 prefer B over A, so the model must read the date. (Nearest-year-only
+pairs left DPO untrained; see `02_decisions.md`, 2026-11-09.)
 **What training does and does not do:** a small LoRA adapter learns date-conditional answering ("As of Y" → the year-Y
 fact). It does not remove later knowledge or recreate an earlier-cutoff model (undated answers and the hidden-knowledge checks
 show later knowledge remains); DatedGPT is the earlier-cutoff reference.
