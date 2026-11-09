@@ -7,7 +7,7 @@ lora_r: 16
 epochs: 1
 beta: 0.1
 sft_weight: 0.2
-batch_size: 2
-grad_accum: 16
+batch_size: 1
+grad_accum: 32
 lr: 2.0e-05
 load_in_4bit: true

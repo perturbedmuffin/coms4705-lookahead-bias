@@ -1,0 +1,12 @@
+run_id: lookahead_r3_train_q4_dpo_s2
+model: Qwen/Qwen3-4B
+seed: 2
+method: dpo
+pairs_file: data/lookahead/trainpairs_q4.json
+lora_r: 16
+epochs: 1
+beta: 0.1
+sft_weight: 0.2
+batch_size: 8
+grad_accum: 4
+lr: 2.0e-05

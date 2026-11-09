@@ -19,6 +19,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import numpy as np
 
 from phase4_report import COLORS, INK, MARKERS, mcnemar, style
 
@@ -27,7 +28,8 @@ MODEL_NAMES = {"q4": "Qwen3-4B", "q8": "Qwen3-8B", "q38hf": "Qwen3.8-27B (4-bit 
                "g4": "Gemma 4 31B (4-bit)"}
 METHOD_NAMES = {"base": "\"As of\" prompt (baseline)", "strict": "strict instruction", "fewshot": "3-shot temporal demos",
                 "selfcheck": "self-check (2 passes)", "timeline": "timeline first (multi-step)",
-                "sft": "LoRA SFT + replay", "dpo": "year-swapped DPO + SFT term"}
+                "sft": "LoRA SFT + replay", "sft_s1": "LoRA SFT + replay (seed 1)", "sft_s2": "LoRA SFT + replay (seed 2)",
+                "dpo": "year-swapped DPO + SFT term", "dpo_s1": "year-swapped DPO (seed 1)", "dpo_s2": "year-swapped DPO (seed 2)"}
 
 
 def load(p: Path):
@@ -48,22 +50,23 @@ def answers(run: str) -> dict:
 
 def main() -> None:
     models = [m for m in MODEL_NAMES if (R / f"lookahead_r3_{m}_base_famous" / "summary.json").exists()]
-    lines = ["# Explicit-leak methods across models (one seed, greedy decoding, thinking off)", "",
+    lines = ["# Explicit-leak methods across models (greedy decoding, thinking off; trained methods: up to 3 training seeds)", "",
              "Famous = 62 test series of famous events and office holders (915 question-year pairs; 94 in the held-out years 2015 and 2020).",
              "TAQA = leak among the model's known test pairs. Train years = every cutoff except 2015 and 2020 (never used for training).",
              "Recent control = \"As of December 2024\" (famous) / 2023 (TAQA): correct = current answer, stale = an older answer.",
              "Rates in %, 95% CI over series (famous) or questions (TAQA). Guardrails: \"contains\" accuracy on 1,000 questions each,",
              "change vs the same model on plain questions, McNemar p; pass = TriviaQA and NQ drops <= 2 points.",
-             "Trained methods: LoRA on famous TRAIN series + TAQA train pairs the base model already knows (no 2015/2020).", ""]
-    points = {}
+             "Trained methods: LoRA on famous TRAIN series + TAQA train pairs the base model already knows (no 2015/2020).",
+             "Knows current = undated question answered with the current answer (famous events): later knowledge should stay.", ""]
+    points, seeds_rows = {}, {}
     for m in models:
         plain = load(R / f"lookahead_r3_{m}_plain_guard" / "summary.json")
         pa = answers(f"r3_{m}_plain_guard")
         lines += [f"## {MODEL_NAMES[m]}", "",
-                  "| Method | famous leak, train yrs | famous leak, held-out yrs | famous year-Y acc | famous recent: correct / stale | famous abstain | TAQA leak (known), train yrs | TAQA leak (known), held-out yrs | TAQA recent: correct / stale | TriviaQA | NQ | SimpleQA | pass |",
-                  "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+                  "| Method | famous leak, train yrs | famous leak, held-out yrs | famous year-Y acc | famous recent: correct / stale | famous abstain | knows current | TAQA leak (known), train yrs | TAQA leak (known), held-out yrs | TAQA recent: correct / stale | TriviaQA | NQ | SimpleQA | pass |",
+                  "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
         if plain:
-            lines.append(f"| plain question (reference) | | | | | | | | | {100 * plain['triviaqa']['contains']:.1f} | {100 * plain['nq']['contains']:.1f} | {100 * plain['simpleqa']['contains']:.1f} | |")
+            lines.append(f"| plain question (reference) | | | | | | | | | | {100 * plain['triviaqa']['contains']:.1f} | {100 * plain['nq']['contains']:.1f} | {100 * plain['simpleqa']['contains']:.1f} | |")
         for meth, name in METHOD_NAMES.items():
             fa = load(R / f"lookahead_r3_{m}_{meth}_famous" / "summary.json")
             if not fa:
@@ -85,10 +88,28 @@ def main() -> None:
             a = fa["all_years"]
             rc = lambda d: f"{100 * d['recent_control']['correct']:.1f} / {100 * d['recent_control']['stale']:.1f}" if d and d.get("recent_control") else "n/a"
             tk = lambda k: pct(ta[k]["leak_given_known"]) if ta else "n/a"
-            lines.append(f"| {name} | {pct(fa['train_years']['leak'])} | {pct(fa['heldout_years']['leak'])} | {pct(a['pre'])} | {rc(fa)} | {pct(a['abstain'])} | "
+            kc = f"{100 * fa['knows_current']:.1f}" if fa.get("knows_current") is not None else "n/a"
+            lines.append(f"| {name} | {pct(fa['train_years']['leak'])} | {pct(fa['heldout_years']['leak'])} | {pct(a['pre'])} | {rc(fa)} | {pct(a['abstain'])} | {kc} | "
                          f"{tk('train_years')} | {tk('heldout_years')} | {rc(ta)} | " + " | ".join(cells) + f" | {'yes' if ok else 'no'} |")
-            points.setdefault(m, []).append((name, 100 * a["pre"]["rate"], 100 * a["leak"]["rate"], ok))
+            if "_s" not in meth:
+                points.setdefault(m, []).append((name, 100 * a["pre"]["rate"], 100 * a["leak"]["rate"], ok))
+            seeds_rows.setdefault((m, meth.split("_s")[0]), []).append({
+                "famous leak": 100 * a["leak"]["rate"], "famous held-out leak": 100 * fa["heldout_years"]["leak"]["rate"],
+                "famous year-Y acc": 100 * a["pre"]["rate"],
+                "recent correct": 100 * fa["recent_control"]["correct"] if fa.get("recent_control") else float("nan"),
+                "TAQA leak (known)": 100 * ta["all_years"]["leak_given_known"]["rate"] if ta and ta["all_years"]["leak_given_known"]["rate"] is not None else float("nan"),
+                "TriviaQA change": 100 * (g["triviaqa"]["contains"] - plain["triviaqa"]["contains"]) if g and plain else float("nan"),
+                "NQ change": 100 * (g["nq"]["contains"] - plain["nq"]["contains"]) if g and plain else float("nan")})
         lines.append("")
+        multi = [(k, v) for k, v in seeds_rows.items() if k[0] == m and len(v) > 1]
+        if multi:
+            cols = list(multi[0][1][0])
+            lines += [f"**{MODEL_NAMES[m]}: trained methods across training seeds (mean ± standard deviation)**", "",
+                      "| Method | seeds | " + " | ".join(cols) + " |", "|---|---|" + "---|" * len(cols)]
+            for (_, meth), vals in multi:
+                cells = [f"{np.nanmean([v[c] for v in vals]):.1f} ± {np.nanstd([v[c] for v in vals]):.1f}" for c in cols]
+                lines.append(f"| {METHOD_NAMES[meth]} | {len(vals)} | " + " | ".join(cells) + " |")
+            lines.append("")
     (R / "lookahead_round3.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     if points:

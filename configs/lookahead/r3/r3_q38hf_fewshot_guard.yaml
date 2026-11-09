@@ -6,6 +6,8 @@ model: Qwen/Qwen3.8-27B
 backend: hf
 load_in_4bit: true
 sample_dtype: bfloat16
+taqa_ids_key: known
+kf_ids_file: data/lookahead/kf_candidates_q38hf.json
 shots_file: data/lookahead/temporal_shots.json
 guard_prompt: asof
 year: 2018
