@@ -10,6 +10,8 @@ Format: date: decision. Why. Consequence for the repo.
   base model answers the plain history question correctly ("Who was X in December Y?") and gives a later answer when asked
   undated. Current course is kept for now; existing trained results were produced with all TAQA pairs and must be read with
   this in mind. See `08_open_problems.md`.
+- 2026-11-08: **Large 4-bit models via HF/QLoRA while vLLM's 4-bit load is broken here.** Qwen3.8-27B is trained and evaluated
+  as a 4-bit NF4 model through bitsandbytes (installed); its 7 inference-method grid waits for vLLM to load again.
 - 2026-11-08: **No backwards compatibility.** Work killed by a decision is deleted, not archived; this file keeps one line. (Owner's instruction.)
 - 2026-11-08: **Context lives in `Project_context/`.** Root `ENV.md`, `RESULTS_lookahead.md` and `docs/` were folded into it and deleted.
 - 2026-11-08: **DatedGPT as the no-leak reference** (not a benchmark). Each `datedgpt-Y-instruct` (1.35B, data up to Y) answers only

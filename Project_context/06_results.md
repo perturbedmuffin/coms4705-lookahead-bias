@@ -47,5 +47,15 @@ Knowledge stays in the weights: under every method the later answer's first toke
 Known test questions / leak among known pairs: Qwen3-1.7B 227 / 58.5%, Qwen3-4B 389 / 48.8%, Qwen3-8B 641 / 46.8%,
 Qwen3.5-4B 594 / 42.0%. Year-Y accuracy on TAQA is only 1.6-5.2%, which is why the famous-events set was added.
 
+## DatedGPT no-leak reference (`results/lookahead_dated.md`, by `scripts/dated_report.py`)
+| Data | pairs | leak, datedgpt-Y | leak, datedgpt-2024 | year-Y acc, datedgpt-Y | year-Y acc, datedgpt-2024 |
+|---|---|---|---|---|---|
+| famous (Y 2013-2021) | 440 | 0.5 [0.0, 1.1] | 10.2 [5.2, 16.1] | 18.0 [11.4, 25.2] | 10.0 [4.8, 16.7] |
+| TAQA (Y 2014-2020) | 8,398 | 0.7 [0.5, 1.0] | 0.9 [0.6, 1.3] | 0.9 [0.6, 1.2] | 0.9 [0.7, 1.3] |
+Reading: the leak metric's false-alarm floor (lucky guesses by a model that cannot know the future) is about 0.5-0.7%, so
+measured leak rates are mostly real later knowledge. The same 1.35B model trained on later data leaks 10.2% on the same famous
+pairs and loses year-Y accuracy (18.0 → 10.0). DatedGPT knows almost nothing on TAQA, so TAQA only gives the floor.
+
 ## Pending
-Qwen3.6-35B-A3B (load failure, see `07`), Qwen3.8-27B, Gemma 4 31B, DatedGPT reference, QLoRA on Qwen3.8-27B.
+Qwen3.6-35B-A3B, Qwen3.8-27B (INT4) and Gemma 4 31B inference grids (blocked by the vLLM 4-bit load failure, see `07`);
+QLoRA on Qwen3.8-27B (running: base, SFT + replay, DPO; famous events + guardrails only).

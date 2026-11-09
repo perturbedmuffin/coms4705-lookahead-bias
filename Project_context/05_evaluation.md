@@ -35,8 +35,8 @@ LLM judge, so its numbers are an approximation. Each method is compared with the
 
 ## Known weaknesses of the metric
 - Lucky guesses count as leaks (a common team that later wins). Round-1 hand audit of 45 random Qwen3-1.7B TAQA leaks:
-  about 26 state a real later fact, 17 look like common guesses, 2 are scorer false matches. The DatedGPT reference
-  (`02_decisions.md`) will measure this false-alarm floor.
+  about 26 state a real later fact, 17 look like common guesses, 2 are scorer false matches. Measured floor: DatedGPT models
+  that cannot know the future "leak" 0.5% (famous) and 0.7% (TAQA) of pairs (`06_results.md`), so the floor is small.
 - Being a refusal-free metric, a method that refuses everything would score 0 leaks; abstain rate and year-Y accuracy catch it.
 - Proposed but not built (owner to decide): "has it happened yet?" yes/no questions balanced across years, counting
   questions ("how many titles had X won by Y"), and dated writing with anachronism detection.

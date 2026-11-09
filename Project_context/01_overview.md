@@ -19,8 +19,9 @@ the year-Y fact is in its training data.
 ## Status (2026-11-08)
 - Data: TAQA (obscure facts) and a famous-events timeline set from Wikidata (well-known facts); both built and split.
 - Methods: 7 inference-only methods on every model; trained methods on Qwen3-4B (round 1) and Qwen3-8B (round 3).
-- Models measured: Qwen3-4B, Qwen3-8B. Qwen3.6-35B-A3B (4-bit) fails to load in vLLM offline mode (see `07`).
-  Qwen3.8-27B (4-bit) and Gemma 4 31B (4-bit) are downloaded and queued. DatedGPT (no-leak reference) is downloading.
+- Models measured: Qwen3-4B, Qwen3-8B, DatedGPT (no-leak reference; leak floor 0.5-0.7%). Large 4-bit models
+  (Qwen3.6-35B-A3B, Qwen3.8-27B INT4, Gemma 4 31B) are blocked by an intermittent vLLM load failure on this machine (see `07`).
+  QLoRA on Qwen3.8-27B (4-bit via HF) is running.
 - Headline so far (Qwen3-8B, famous events, one seed): DPO + SFT term cuts leaks 12.3% → 7.7% and LoRA SFT + replay raises
   year-Y accuracy 53.9% → 59.0%; both pass all guardrails. Details in `06_results.md`.
 

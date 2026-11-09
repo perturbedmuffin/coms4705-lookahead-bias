@@ -14,9 +14,10 @@
 - TAQA stays useful for evaluation (leak among known pairs).
 
 ## Next steps (in order)
-1. Run the round-3 grid on Qwen3.8-27B and Gemma 4 31B; run Qwen3.6-35B-A3B through a local vLLM server (offline load fails).
-2. DatedGPT no-leak reference: matched-year models on year-Y questions, datedgpt-2024 on the same questions (configs ready).
-3. QLoRA (needs `bitsandbytes`) of the best trained recipe on Qwen3.8-27B, fallback Qwen3.5-9B; same benchmarks.
+1. Finish QLoRA on Qwen3.8-27B (running) and add its rows to the results.
+2. Clear the vLLM 4-bit load failure (try a WSL restart when no session needs to stay up), then run the inference grid on
+   Qwen3.8-27B INT4, Gemma 4 31B and Qwen3.6-35B-A3B (`scripts/run_round3b.sh q38 g4 q36`).
+3. Resolve the known-only pitfall (above) before final training runs.
 4. Regenerate the web page (`scripts/build_site.py`) from current results; it still shows round 1 only.
 
 ## Open questions for the team / TAs

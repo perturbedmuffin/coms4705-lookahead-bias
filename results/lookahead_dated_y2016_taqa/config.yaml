@@ -1,0 +1,12 @@
+run_id: lookahead_dated_y2016_taqa
+model: datedgpt/datedgpt-2016-instruct
+seed: 0
+max_tokens: 32
+backend: hf
+sample_dtype: bfloat16
+sample_batch: 64
+prompt: asof
+split: test
+ids_file: data/lookahead/eval_ids_test.json
+years:
+- 2016

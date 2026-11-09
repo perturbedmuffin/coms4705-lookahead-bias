@@ -23,7 +23,7 @@ import matplotlib.pyplot as plt
 from phase4_report import COLORS, INK, MARKERS, mcnemar, style
 
 R = ROOT / "results"
-MODEL_NAMES = {"q4": "Qwen3-4B", "q8": "Qwen3-8B", "q36": "Qwen3.6-35B-A3B (4-bit)", "q38": "Qwen3.8-27B (4-bit)", "g4": "Gemma 4 31B (4-bit)",
+MODEL_NAMES = {"q4": "Qwen3-4B", "q8": "Qwen3-8B", "q36": "Qwen3.6-35B-A3B (4-bit)", "q38": "Qwen3.8-27B (4-bit)", "g4": "Gemma 4 31B (4-bit)", "q38hf": "Qwen3.8-27B (QLoRA, 4-bit NF4 via HF)",
                "goss": "gpt-oss-20b"}
 METHOD_NAMES = {"base": "\"As of\" prompt", "strict": "strict instruction", "persona": "system persona", "fewshot": "3-shot temporal demos",
                 "selfcheck": "self-check (2 passes)", "persona_selfcheck": "persona + self-check", "m3lora": "LoRA SFT (M3)",

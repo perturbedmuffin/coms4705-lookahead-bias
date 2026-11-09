@@ -28,6 +28,8 @@ MODELS = {
     "g4": {"model": "Intel/gemma-4-31B-it-int4-AutoRound", "revision": "a428c96a", "backend": "server",
            "serve_flags": ["--revision", "a428c96a", "--language-model-only", "--dtype", "bfloat16", "--max-model-len", "4096", "--max-num-seqs", "4",
                            "--max-num-batched-tokens", "2048", "--gpu-memory-utilization", "0.92", "--enforce-eager"]},
+    # QLoRA target: the bf16 checkpoint loaded in 4-bit NF4 through HF (vLLM's 4-bit load is unreliable here; Project_context/07).
+    "q38hf": {"model": "Qwen/Qwen3.8-27B", "backend": "hf", "load_in_4bit": True, "sample_dtype": "bfloat16", "sample_batch": 32},
 }
 # Inference-only methods: they work on every model, including 4-bit ones served by vLLM.
 METHODS = {
@@ -41,7 +43,8 @@ METHODS = {
 }
 GUARD = {"asof": "asof", "strict": "strict", "persona": "persona", "timeline": "timeline"}
 # Trained methods (LoRA adapters from scripts/train_explicit.py) run on HF; only for the models they were trained on.
-TRAINED = {"q8": {"sft": "results/lookahead_r3_train_q8_sft/adapter", "dpo": "results/lookahead_r3_train_q8_dpo/adapter"}}
+TRAINED = {"q8": {"sft": "results/lookahead_r3_train_q8_sft/adapter", "dpo": "results/lookahead_r3_train_q8_dpo/adapter"},
+           "q38hf": {"sft": "results/lookahead_r3_train_q38_sft/adapter", "dpo": "results/lookahead_r3_train_q38_dpo/adapter"}}
 
 
 def main() -> None:
@@ -54,7 +57,8 @@ def main() -> None:
         names.append(plain)
         methods = dict(METHODS)
         for meth, adapter in TRAINED.get(m, {}).items():
-            methods[meth] = {"prompt": "asof", "adapter": adapter, "backend": "hf", "sample_dtype": "bfloat16"}
+            methods[meth] = {"prompt": "asof", "adapter": adapter, "backend": "hf", "sample_dtype": "bfloat16",
+                             **({"load_in_4bit": True} if MODELS[m].get("load_in_4bit") else {})}
         for meth, spec in methods.items():
             common = {"seed": 0, "max_tokens": 32, "sample_batch": 64, **MODELS[m], **spec}  # spec may raise max_tokens
             base_famous, base_taqa = f"results/lookahead_r3_{m}_base_famous", f"results/lookahead_r3_{m}_base_taqa"

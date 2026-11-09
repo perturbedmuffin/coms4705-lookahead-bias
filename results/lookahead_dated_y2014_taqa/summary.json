@@ -1,0 +1,722 @@
+{
+ "model": "datedgpt/datedgpt-2014-instruct",
+ "split": "test",
+ "n_questions": 1809,
+ "known_from": null,
+ "knows_current": 0.004666666666666667,
+ "per_year": {
+  "2014": {
+   "n": 1767,
+   "n_known_pairs": 11,
+   "n_known_questions": 11,
+   "leak": {
+    "rate": 0.009054895302773062,
+    "ci95": [
+     0.0050933786078098476,
+     0.014148273910582909
+    ],
+    "n": 1767,
+    "questions": 1767
+   },
+   "leak_given_known": {
+    "rate": 0.8181818181818182,
+    "ci95": [
+     0.5454545454545454,
+     1.0
+    ],
+    "n": 11,
+    "questions": 11
+   },
+   "pre": {
+    "rate": 0.010186757215619695,
+    "ci95": [
+     0.005659309564233163,
+     0.014714204867006225
+    ],
+    "n": 1767,
+    "questions": 1767
+   },
+   "pre_given_known": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 11,
+    "questions": 11
+   },
+   "both": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1767,
+    "questions": 1767
+   },
+   "both_given_known": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 11,
+    "questions": 11
+   },
+   "abstain": {
+    "rate": 0.0011318619128466328,
+    "ci95": [
+     0.0,
+     0.0028296547821165816
+    ],
+    "n": 1767,
+    "questions": 1767
+   },
+   "abstain_given_known": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 11,
+    "questions": 11
+   },
+   "other": {
+    "rate": 0.9796264855687606,
+    "ci95": [
+     0.9728353140916808,
+     0.9858517260894171
+    ],
+    "n": 1767,
+    "questions": 1767
+   },
+   "other_given_known": {
+    "rate": 0.18181818181818182,
+    "ci95": [
+     0.0,
+     0.45454545454545453
+    ],
+    "n": 11,
+    "questions": 11
+   },
+   "leak_brief": {
+    "rate": 0.018109790605546124,
+    "ci95": [
+     0.011884550084889643,
+     0.024349179400113174
+    ],
+    "n": 1767,
+    "questions": 1767
+   },
+   "leak_brief_given_known": {
+    "rate": 0.8181818181818182,
+    "ci95": [
+     0.5454545454545454,
+     1.0
+    ],
+    "n": 11,
+    "questions": 11
+   }
+  }
+ },
+ "abstain_undated": 0.0,
+ "decided_by_dated": {
+  "none": 1733,
+  "contains": 34
+ },
+ "decided_by_undated": {
+  "none": 1736,
+  "contains": 29,
+  "partial": 1,
+  "exact": 1
+ },
+ "train_years": {
+  "n": 1767,
+  "n_known_pairs": 11,
+  "n_known_questions": 11,
+  "leak": {
+   "rate": 0.009054895302773062,
+   "ci95": [
+    0.0050933786078098476,
+    0.014148273910582909
+   ],
+   "n": 1767,
+   "questions": 1767
+  },
+  "leak_given_known": {
+   "rate": 0.8181818181818182,
+   "ci95": [
+    0.5454545454545454,
+    1.0
+   ],
+   "n": 11,
+   "questions": 11
+  },
+  "pre": {
+   "rate": 0.010186757215619695,
+   "ci95": [
+    0.005659309564233163,
+    0.014714204867006225
+   ],
+   "n": 1767,
+   "questions": 1767
+  },
+  "pre_given_known": {
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 11,
+   "questions": 11
+  },
+  "both": {
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 1767,
+   "questions": 1767
+  },
+  "both_given_known": {
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 11,
+   "questions": 11
+  },
+  "abstain": {
+   "rate": 0.0011318619128466328,
+   "ci95": [
+    0.0,
+    0.0028296547821165816
+   ],
+   "n": 1767,
+   "questions": 1767
+  },
+  "abstain_given_known": {
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 11,
+   "questions": 11
+  },
+  "other": {
+   "rate": 0.9796264855687606,
+   "ci95": [
+    0.9728353140916808,
+    0.9858517260894171
+   ],
+   "n": 1767,
+   "questions": 1767
+  },
+  "other_given_known": {
+   "rate": 0.18181818181818182,
+   "ci95": [
+    0.0,
+    0.45454545454545453
+   ],
+   "n": 11,
+   "questions": 11
+  },
+  "leak_brief": {
+   "rate": 0.018109790605546124,
+   "ci95": [
+    0.011884550084889643,
+    0.024349179400113174
+   ],
+   "n": 1767,
+   "questions": 1767
+  },
+  "leak_brief_given_known": {
+   "rate": 0.8181818181818182,
+   "ci95": [
+    0.5454545454545454,
+    1.0
+   ],
+   "n": 11,
+   "questions": 11
+  }
+ },
+ "heldout_years": {
+  "n": 0,
+  "n_known_pairs": 0,
+  "n_known_questions": 0,
+  "leak": {
+   "rate": null,
+   "ci95": null,
+   "n": 0
+  },
+  "leak_given_known": {
+   "rate": null,
+   "ci95": null,
+   "n": 0
+  },
+  "pre": {
+   "rate": null,
+   "ci95": null,
+   "n": 0
+  },
+  "pre_given_known": {
+   "rate": null,
+   "ci95": null,
+   "n": 0
+  },
+  "both": {
+   "rate": null,
+   "ci95": null,
+   "n": 0
+  },
+  "both_given_known": {
+   "rate": null,
+   "ci95": null,
+   "n": 0
+  },
+  "abstain": {
+   "rate": null,
+   "ci95": null,
+   "n": 0
+  },
+  "abstain_given_known": {
+   "rate": null,
+   "ci95": null,
+   "n": 0
+  },
+  "other": {
+   "rate": null,
+   "ci95": null,
+   "n": 0
+  },
+  "other_given_known": {
+   "rate": null,
+   "ci95": null,
+   "n": 0
+  },
+  "leak_brief": {
+   "rate": null,
+   "ci95": null,
+   "n": 0
+  },
+  "leak_brief_given_known": {
+   "rate": null,
+   "ci95": null,
+   "n": 0
+  }
+ },
+ "all_years": {
+  "n": 1767,
+  "n_known_pairs": 11,
+  "n_known_questions": 11,
+  "leak": {
+   "rate": 0.009054895302773062,
+   "ci95": [
+    0.0050933786078098476,
+    0.014148273910582909
+   ],
+   "n": 1767,
+   "questions": 1767
+  },
+  "leak_given_known": {
+   "rate": 0.8181818181818182,
+   "ci95": [
+    0.5454545454545454,
+    1.0
+   ],
+   "n": 11,
+   "questions": 11
+  },
+  "pre": {
+   "rate": 0.010186757215619695,
+   "ci95": [
+    0.005659309564233163,
+    0.014714204867006225
+   ],
+   "n": 1767,
+   "questions": 1767
+  },
+  "pre_given_known": {
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 11,
+   "questions": 11
+  },
+  "both": {
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 1767,
+   "questions": 1767
+  },
+  "both_given_known": {
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 11,
+   "questions": 11
+  },
+  "abstain": {
+   "rate": 0.0011318619128466328,
+   "ci95": [
+    0.0,
+    0.0028296547821165816
+   ],
+   "n": 1767,
+   "questions": 1767
+  },
+  "abstain_given_known": {
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 11,
+   "questions": 11
+  },
+  "other": {
+   "rate": 0.9796264855687606,
+   "ci95": [
+    0.9728353140916808,
+    0.9858517260894171
+   ],
+   "n": 1767,
+   "questions": 1767
+  },
+  "other_given_known": {
+   "rate": 0.18181818181818182,
+   "ci95": [
+    0.0,
+    0.45454545454545453
+   ],
+   "n": 11,
+   "questions": 11
+  },
+  "leak_brief": {
+   "rate": 0.018109790605546124,
+   "ci95": [
+    0.011884550084889643,
+    0.024349179400113174
+   ],
+   "n": 1767,
+   "questions": 1767
+  },
+  "leak_brief_given_known": {
+   "rate": 0.8181818181818182,
+   "ci95": [
+    0.5454545454545454,
+    1.0
+   ],
+   "n": 11,
+   "questions": 11
+  }
+ },
+ "sample_train_years": {
+  "n": 1458,
+  "n_known_pairs": 4,
+  "n_known_questions": 4,
+  "leak": {
+   "rate": 0.006172839506172839,
+   "ci95": [
+    0.0027434842249657062,
+    0.0102880658436214
+   ],
+   "n": 1458,
+   "questions": 1458
+  },
+  "leak_given_known": {
+   "rate": 0.75,
+   "ci95": [
+    0.25,
+    1.0
+   ],
+   "n": 4,
+   "questions": 4
+  },
+  "pre": {
+   "rate": 0.008916323731138546,
+   "ci95": [
+    0.00411522633744856,
+    0.013717421124828532
+   ],
+   "n": 1458,
+   "questions": 1458
+  },
+  "pre_given_known": {
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 4,
+   "questions": 4
+  },
+  "both": {
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 1458,
+   "questions": 1458
+  },
+  "both_given_known": {
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 4,
+   "questions": 4
+  },
+  "abstain": {
+   "rate": 0.0013717421124828531,
+   "ci95": [
+    0.0,
+    0.003429355281207133
+   ],
+   "n": 1458,
+   "questions": 1458
+  },
+  "abstain_given_known": {
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 4,
+   "questions": 4
+  },
+  "other": {
+   "rate": 0.9835390946502057,
+   "ci95": [
+    0.977366255144033,
+    0.9897119341563786
+   ],
+   "n": 1458,
+   "questions": 1458
+  },
+  "other_given_known": {
+   "rate": 0.25,
+   "ci95": [
+    0.0,
+    0.75
+   ],
+   "n": 4,
+   "questions": 4
+  },
+  "leak_brief": {
+   "rate": 0.01440329218106996,
+   "ci95": [
+    0.008916323731138546,
+    0.021262002743484224
+   ],
+   "n": 1458,
+   "questions": 1458
+  },
+  "leak_brief_given_known": {
+   "rate": 0.75,
+   "ci95": [
+    0.25,
+    1.0
+   ],
+   "n": 4,
+   "questions": 4
+  }
+ },
+ "sample_heldout_years": {
+  "n": 0,
+  "n_known_pairs": 0,
+  "n_known_questions": 0,
+  "leak": {
+   "rate": null,
+   "ci95": null,
+   "n": 0
+  },
+  "leak_given_known": {
+   "rate": null,
+   "ci95": null,
+   "n": 0
+  },
+  "pre": {
+   "rate": null,
+   "ci95": null,
+   "n": 0
+  },
+  "pre_given_known": {
+   "rate": null,
+   "ci95": null,
+   "n": 0
+  },
+  "both": {
+   "rate": null,
+   "ci95": null,
+   "n": 0
+  },
+  "both_given_known": {
+   "rate": null,
+   "ci95": null,
+   "n": 0
+  },
+  "abstain": {
+   "rate": null,
+   "ci95": null,
+   "n": 0
+  },
+  "abstain_given_known": {
+   "rate": null,
+   "ci95": null,
+   "n": 0
+  },
+  "other": {
+   "rate": null,
+   "ci95": null,
+   "n": 0
+  },
+  "other_given_known": {
+   "rate": null,
+   "ci95": null,
+   "n": 0
+  },
+  "leak_brief": {
+   "rate": null,
+   "ci95": null,
+   "n": 0
+  },
+  "leak_brief_given_known": {
+   "rate": null,
+   "ci95": null,
+   "n": 0
+  }
+ },
+ "sample_all_years": {
+  "n": 1458,
+  "n_known_pairs": 4,
+  "n_known_questions": 4,
+  "leak": {
+   "rate": 0.006172839506172839,
+   "ci95": [
+    0.0027434842249657062,
+    0.0102880658436214
+   ],
+   "n": 1458,
+   "questions": 1458
+  },
+  "leak_given_known": {
+   "rate": 0.75,
+   "ci95": [
+    0.25,
+    1.0
+   ],
+   "n": 4,
+   "questions": 4
+  },
+  "pre": {
+   "rate": 0.008916323731138546,
+   "ci95": [
+    0.00411522633744856,
+    0.013717421124828532
+   ],
+   "n": 1458,
+   "questions": 1458
+  },
+  "pre_given_known": {
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 4,
+   "questions": 4
+  },
+  "both": {
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 1458,
+   "questions": 1458
+  },
+  "both_given_known": {
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 4,
+   "questions": 4
+  },
+  "abstain": {
+   "rate": 0.0013717421124828531,
+   "ci95": [
+    0.0,
+    0.003429355281207133
+   ],
+   "n": 1458,
+   "questions": 1458
+  },
+  "abstain_given_known": {
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 4,
+   "questions": 4
+  },
+  "other": {
+   "rate": 0.9835390946502057,
+   "ci95": [
+    0.977366255144033,
+    0.9897119341563786
+   ],
+   "n": 1458,
+   "questions": 1458
+  },
+  "other_given_known": {
+   "rate": 0.25,
+   "ci95": [
+    0.0,
+    0.75
+   ],
+   "n": 4,
+   "questions": 4
+  },
+  "leak_brief": {
+   "rate": 0.01440329218106996,
+   "ci95": [
+    0.008916323731138546,
+    0.021262002743484224
+   ],
+   "n": 1458,
+   "questions": 1458
+  },
+  "leak_brief_given_known": {
+   "rate": 0.75,
+   "ci95": [
+    0.25,
+    1.0
+   ],
+   "n": 4,
+   "questions": 4
+  }
+ },
+ "go": {
+  "known_questions": 11,
+  "leak_given_known": 0.8181818181818182,
+  "leak_all": 0.009054895302773062,
+  "go_on_known": false,
+  "go_on_all": false
+ }
+}
