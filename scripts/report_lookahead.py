@@ -56,6 +56,9 @@ def pool(rows: list[dict]) -> dict:
 def main() -> None:
     for run in sys.argv[1:]:
         run_dir = Path(run)
+        if not (run_dir / "outputs.jsonl.gz").exists():
+            print(run_dir.name, "skipped: no outputs yet")
+            continue
         cfg = yaml.safe_load(open(run_dir / "config.yaml"))
         with gzip.open(run_dir / "outputs.jsonl.gz", "rt", encoding="utf-8") as f:
             outs = [json.loads(line) for line in f]

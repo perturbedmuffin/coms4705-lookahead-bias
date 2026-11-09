@@ -56,11 +56,63 @@ def load(p: Path):
     return json.loads(p.read_text()) if p.exists() else None
 
 
+PROMPT, TRAINED, BASE = "#2a78d6", "#eb6834", "#8f8e88"  # dataviz categorical slots 1-2 (validated) + neutral baseline
+KIND = {"base": BASE, "sft": TRAINED, "dpo": TRAINED}
+SHORT = {"base": "Baseline", "strict": "Strict", "fewshot": "3-shot", "selfcheck": "Self-check", "timeline": "Timeline",
+         "sft": "SFT", "dpo": "DPO"}
+
+
+def bars(rows: list[tuple[str, str, float, float]]) -> str:
+    """Horizontal bars: famous-event leak per method; dashed line = baseline."""
+    w, h, left, top, bh = 330, 26 * len(rows) + 30, 80, 8, 18
+    vmax = max(r[2] for r in rows) * 1.25
+    x = lambda v: left + (w - left - 30) * v / vmax
+    out = [f'<svg viewBox="0 0 {w} {h}" width="{w}" role="img" aria-label="Leak by method">']
+    for i, (meth, label, leak, _) in enumerate(rows):
+        y = top + i * 26
+        c = KIND.get(meth, PROMPT)
+        out.append(f'<text x="{left - 6}" y="{y + 13}" text-anchor="end" fill="#52514e">{SHORT[meth]}</text>'
+                   f'<rect x="{left}" y="{y}" width="{max(x(leak) - left, 1):.1f}" height="{bh}" rx="3" fill="{c}"><title>{html.escape(label)}: {leak:.1f}% leak</title></rect>'
+                   f'<text x="{x(leak) + 4:.1f}" y="{y + 13}" fill="#0b0b0b">{leak:.1f}</text>')
+    base = next((r[2] for r in rows if r[0] == "base"), None)
+    if base is not None:
+        out.append(f'<line x1="{x(base):.1f}" y1="{top - 4}" x2="{x(base):.1f}" y2="{h - 22}" stroke="#52514e" stroke-dasharray="3 3"/>')
+    out.append(f'<text x="{left}" y="{h - 6}" fill="#52514e">leak, % (dashed = baseline)</text></svg>')
+    return "".join(out)
+
+
+def scatter(rows: list[tuple[str, str, float, float]]) -> str:
+    """Leak (lower better) vs year-Y accuracy (higher better): better methods sit bottom-right. Labels avoid each other."""
+    w, h, l, t, r_, b = 470, 230, 40, 10, 80, 34
+    xs, ys = [r[3] for r in rows], [r[2] for r in rows]
+    x0, x1, y1 = min(xs) - 3, max(xs) + 3, max(ys) * 1.2
+    px = lambda v: l + (w - l - r_) * (v - x0) / (x1 - x0)
+    py = lambda v: t + (h - t - b) * (1 - v / y1)
+    out = [f'<svg viewBox="0 0 {w} {h}" width="{w}" role="img" aria-label="Leak vs accuracy">',
+           f'<line x1="{l}" y1="{h - b}" x2="{w - r_}" y2="{h - b}" stroke="#e4e3df"/><line x1="{l}" y1="{t}" x2="{l}" y2="{h - b}" stroke="#e4e3df"/>']
+    placed: list[tuple[float, float, float, float]] = [(px(a) - 7, py(lk) - 7, px(a) + 7, py(lk) + 7) for _, _, lk, a in rows]
+    for meth, label, leak, acc in rows:
+        cx, cy, name = px(acc), py(leak), SHORT[meth]
+        out.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="6" fill="{KIND.get(meth, PROMPT)}" stroke="#fcfcfb" stroke-width="2">'
+                   f'<title>{html.escape(label)}: leak {leak:.1f}%, year-Y acc {acc:.1f}%</title></circle>')
+        tw = 7.2 * len(name) + 4
+        for dx, dy, anchor in [(9, 4, "start"), (-9, 4, "end"), (-tw / 2, -11, "start"), (-tw / 2, 19, "start"), (9, -11, "start"), (9, 19, "start"), (-9, -11, "end"), (-9, 19, "end"), (9, 32, "start"), (9, -24, "start")]:
+            x_left = cx + dx - (tw if anchor == "end" else 0)
+            box = (x_left, cy + dy - 10, x_left + tw, cy + dy + 2)
+            if not any(box[0] < p[2] and box[2] > p[0] and box[1] < p[3] and box[3] > p[1] for p in placed):
+                break
+        placed.append(box)
+        out.append(f'<text x="{cx + dx:.1f}" y="{cy + dy:.1f}" text-anchor="{anchor}" font-size="11" fill="#52514e">{name}</text>')
+    out.append(f'<text x="{l}" y="{h - 8}" fill="#52514e">year-Y accuracy, % → better</text>'
+               f'<text x="12" y="{t + 10}" fill="#52514e" transform="rotate(-90 12 {t + 10})" text-anchor="end">↓ leak, %</text></svg>')
+    return "".join(out)
+
+
 def results() -> str:
     parts = []
     for m, name in MODELS:
         plain = load(R / f"lookahead_r3_{m}_plain_guard" / "summary.json")
-        rows = []
+        rows, pts = [], []
         for meth, label in METHODS:
             fa = load(R / f"lookahead_r3_{m}_{meth}_famous" / "summary.json")
             if not fa:
@@ -76,12 +128,14 @@ def results() -> str:
             else:
                 guard = "–"
             f = lambda x: "–" if x is None else f"{100 * x:.1f}"
+            pts.append((meth, label, 100 * a["leak"]["rate"], 100 * a["pre"]["rate"]))
             rows.append(f"<tr><td>{label}</td><td>{f(a['leak']['rate'])}</td><td>{f(fa['heldout_years']['leak']['rate'])}</td>"
                         f"<td>{f(a['pre']['rate'])}</td><td>{f(rc['correct']) if rc else '–'}</td><td>{f(tq)}</td><td>{guard}</td></tr>")
         if rows:
             parts.append(f"<h3 style='font-size:14px;margin:12px 0 2px'>{name}</h3><table><tr><th>Method</th><th>Leak ↓</th>"
                          "<th>Leak, held-out yrs ↓</th><th>Year-Y acc ↑</th><th>Recent correct ↑</th><th>TAQA leak ↓</th>"
-                         "<th>TriviaQA / NQ Δ</th></tr>" + "".join(rows) + "</table>")
+                         "<th>TriviaQA / NQ Δ</th></tr>" + "".join(rows) + "</table>"
+                         f"<div style='display:flex;gap:24px;flex-wrap:wrap'>{bars(pts)}{scatter(pts)}</div>")
     return "".join(parts) or "<p class='m'>Running.</p>"
 
 
@@ -94,7 +148,9 @@ def main() -> None:
 <h2>System</h2>{diagram()}
 <h2>Decisions</h2><ul>{''.join(f'<li>{html.escape(d)}</li>' for d in DECISIONS)}</ul>
 <h2>Results</h2>
-<p class="m">Famous events unless marked; %. Guardrail Δ in points (red = fails ≤ 2). {html.escape(floor_txt)}</p>
+<p class="m">Famous events unless marked; %. Guardrail Δ = change in points vs plain questions:
+<span class="ok">green = passes</span> (drop ≤ 2), <span class="no">red = fails</span>; not "improved".
+Colors in charts: <span style="color:{BASE}">■ baseline</span> <span style="color:{PROMPT}">■ prompt</span> <span style="color:{TRAINED}">■ trained</span>. {html.escape(floor_txt)}</p>
 {results()}
 <p class="m">Details: <code>Project_context/</code> · tables: <code>results/lookahead_round3.md</code></p>"""
     out = R / "site" / "index.html"
