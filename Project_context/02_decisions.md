@@ -2,6 +2,14 @@
 
 Format: date: decision. Why. Consequence for the repo.
 
+- 2026-11-08: **IMPORTANT pitfall: training on facts the model does not know.** The trained methods (SFT + replay, DPO) use all
+  TAQA train pairs, but the base model knows the year-Y answer for only about 3% of TAQA questions. Most SFT targets are
+  therefore new facts, which mixes "answer as of the date" with "memorize unknown facts" and risks more made-up answers
+  (Gekhman et al. 2024, "Does Fine-Tuning LLMs on New Knowledge Encourage Hallucinations?", arXiv 2405.05904; verify before
+  citing). Preferred design (owner agrees, untested): **famous events + known-only TAQA**, i.e. train only on pairs where the
+  base model answers the plain history question correctly ("Who was X in December Y?") and gives a later answer when asked
+  undated. Current course is kept for now; existing trained results were produced with all TAQA pairs and must be read with
+  this in mind. See `08_open_problems.md`.
 - 2026-11-08: **No backwards compatibility.** Work killed by a decision is deleted, not archived; this file keeps one line. (Owner's instruction.)
 - 2026-11-08: **Context lives in `Project_context/`.** Root `ENV.md`, `RESULTS_lookahead.md` and `docs/` were folded into it and deleted.
 - 2026-11-08: **DatedGPT as the no-leak reference** (not a benchmark). Each `datedgpt-Y-instruct` (1.35B, data up to Y) answers only

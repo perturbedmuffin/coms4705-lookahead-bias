@@ -18,6 +18,12 @@ Defined in `src/defaults/lookahead.py`, selected by the `prompt` / `two_pass` / 
 | timeline first | Ask for the answers over the years with their years, then the year-Y answer on a final `Answer:` line (step-back prompting, arXiv 2310.06117); up to 256 tokens; scored on the parsed final answer |
 
 ## Trained (weights change; HF backend)
+**Pitfall:** these runs train on all TAQA train pairs, most of whose year-Y answers the model does not know (see
+`08_open_problems.md`, "known-only pitfall"). Preferred future data: famous events + known-only TAQA.
+**What training does and does not do:** a small LoRA adapter learns date-conditional answering ("As of Y" → the year-Y
+fact). It does not remove later knowledge or recreate an earlier-cutoff model (undated answers and the hidden-knowledge checks
+show later knowledge remains); DatedGPT is the earlier-cutoff reference.
+
 | Name | Model | Recipe | Code / config |
 |---|---|---|---|
 | LoRA SFT + replay | Qwen3-8B | LoRA r16 (all linear), 1 epoch, lr 1e-4. Data: all famous TRAIN pairs (631) + 6,000 TAQA train pairs, prompt "As of December Y", target = year-Y answer; plus 2,000 NQ-Open train questions answered by the base model itself (replay / context distillation, arXiv 2209.15189). 8,631 examples, 18 min. | `scripts/train_explicit.py`, `configs/lookahead/r3/train_q8_sft.yaml` |

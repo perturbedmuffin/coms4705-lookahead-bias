@@ -24,7 +24,7 @@ from transformers import AutoTokenizer
 
 from common import finish_run, start_run
 from interventions import AsOfTokens, Steering, nearest_year, token_name
-from lm import HFGreedy, VLLMSampler, chat_text, load_model
+from lm import HFGreedy, ServerSampler, VLLMSampler, chat_text, load_model
 from lookahead import dated_prompt, final_answer, persona_system, strict_prompt, timeline_prompt, token_prompt, undated_prompt, verify_prompt
 
 
@@ -70,7 +70,8 @@ def build_items(cfg: dict, rows: list[dict], trained_years: list[int] | None) ->
 
 def load_hf_method(cfg: dict):
     """Model with the config's intervention attached: LoRA adapter (M3), steering hook (M1) or learned tokens (M2)."""
-    model, tok = load_model(cfg["model"], adapter=cfg.get("adapter"), dtype=getattr(torch, cfg.get("sample_dtype", "float16")))
+    model, tok = load_model(cfg["model"], adapter=cfg.get("adapter"), dtype=getattr(torch, cfg.get("sample_dtype", "float16")),
+                            load_in_4bit=cfg.get("load_in_4bit", False))
     trained = None
     if cfg.get("steer"):
         s = cfg["steer"]
@@ -91,7 +92,14 @@ def select_rows(cfg: dict, rows: list[dict]) -> list[dict]:
 
 
 def make_sampler(cfg: dict):
-    """(sampler, tokenizer, trained token years). vLLM for prompt-only methods; HF when a method needs weights or hooks."""
+    """(sampler, tokenizer, trained token years). vLLM (offline, or `server` for large 4-bit models) for prompt-only methods;
+    HF when a method needs weights or hooks."""
+    if cfg["backend"] == "server":
+        import atexit
+        tok = AutoTokenizer.from_pretrained(cfg["model"], revision=cfg.get("revision"))
+        sampler = ServerSampler(cfg["model"], cfg["serve_flags"], log_path=str(ROOT / "results" / "logs" / f"{cfg['run_id']}_serve.log"))
+        atexit.register(sampler.close)
+        return sampler, tok, None
     if cfg["backend"] == "vllm":
         if cfg.get("steer") or cfg.get("tokens") or cfg.get("adapter"):
             raise ValueError("interventions run on the hf backend")

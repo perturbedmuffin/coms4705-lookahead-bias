@@ -17,13 +17,17 @@ VLLM_SMALL = {"backend": "vllm", "gpu_fraction": 0.6, "sample_dtype": "float16",
 MODELS = {
     "q4": {"model": "Qwen/Qwen3-4B", **VLLM_SMALL},
     "q8": {"model": "Qwen/Qwen3-8B", **VLLM_SMALL, "gpu_fraction": 0.85},
-    "q36": {"model": "hyperhuzaifa/Qwen3.6-35B-A3B-W4A16-AWQ", "backend": "vllm", "gpu_fraction": 0.92, "sample_dtype": "bfloat16", "enforce_eager": True,
-            "vllm_kwargs": {"max_num_batched_tokens": 2048, "max_num_seqs": 8, "language_model_only": True, "revision": "0cb4bb6c"}},
-    # Strongest fits per Project_context/research/models_explicit.md (estimated VRAM, not measured before first run).
-    "q38": {"model": "RedHatAI/Qwen3.8-27B-INT4", "backend": "vllm", "gpu_fraction": 0.92, "sample_dtype": "bfloat16", "enforce_eager": True,
-            "vllm_kwargs": {"max_num_batched_tokens": 2048, "max_num_seqs": 8, "language_model_only": True, "revision": "91bd022d"}},
-    "g4": {"model": "Intel/gemma-4-31B-it-int4-AutoRound", "backend": "vllm", "gpu_fraction": 0.92, "sample_dtype": "bfloat16", "enforce_eager": True,
-           "vllm_kwargs": {"max_num_batched_tokens": 2048, "max_num_seqs": 4, "language_model_only": True, "revision": "a428c96a"}},
+    # Large 4-bit models run through a local `vllm serve` (backend "server"): their offline load fails here (Project_context/07).
+    "q36": {"model": "hyperhuzaifa/Qwen3.6-35B-A3B-W4A16-AWQ", "revision": "0cb4bb6c", "backend": "server",
+            "serve_flags": ["--revision", "0cb4bb6c", "--language-model-only", "--dtype", "bfloat16", "--max-model-len", "4096", "--max-num-seqs", "8",
+                            "--max-num-batched-tokens", "2048", "--gpu-memory-utilization", "0.92", "--enforce-eager"]},
+    # Strongest fits per Project_context/research/models_explicit.md.
+    "q38": {"model": "RedHatAI/Qwen3.8-27B-INT4", "revision": "91bd022d", "backend": "server",
+            "serve_flags": ["--revision", "91bd022d", "--language-model-only", "--dtype", "bfloat16", "--max-model-len", "4096", "--max-num-seqs", "8",
+                            "--max-num-batched-tokens", "2048", "--gpu-memory-utilization", "0.92", "--enforce-eager"]},
+    "g4": {"model": "Intel/gemma-4-31B-it-int4-AutoRound", "revision": "a428c96a", "backend": "server",
+           "serve_flags": ["--revision", "a428c96a", "--language-model-only", "--dtype", "bfloat16", "--max-model-len", "4096", "--max-num-seqs", "4",
+                           "--max-num-batched-tokens", "2048", "--gpu-memory-utilization", "0.92", "--enforce-eager"]},
 }
 # Inference-only methods: they work on every model, including 4-bit ones served by vLLM.
 METHODS = {

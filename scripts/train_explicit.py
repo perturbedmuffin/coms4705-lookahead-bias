@@ -4,6 +4,7 @@ Data: train split only. Famous-event train pairs (all) plus `n_taqa` TAQA train 
 SFT target: the pre-Y answer. Replay (SFT): `n_replay` NQ-Open train questions answered by the base model itself (greedy),
 so general behaviour is anchored (context distillation, arXiv 2209.15189). DPO: chosen = pre-Y answer, rejected = a post-Y
 answer, beta and an SFT-term weight (sft_weight) from the config (KDPO 2406.09920 / FactTune 2311.08401 style).
+Config `load_in_4bit: true` trains QLoRA (4-bit NF4 base) for models too large for bf16 on one GPU.
 Usage: uv run python scripts/train_explicit.py CONFIG -> results/<run_id>/adapter, metrics.jsonl
 """
 from __future__ import annotations
@@ -43,7 +44,14 @@ def main() -> None:
     torch.manual_seed(cfg["seed"])
     tok = AutoTokenizer.from_pretrained(cfg["model"])
     data = pairs("famous_train", rng, None) + pairs("train", rng, cfg["n_taqa"])
-    model = AutoModelForCausalLM.from_pretrained(cfg["model"], dtype=torch.bfloat16, device_map={"": 0})
+    if cfg.get("load_in_4bit"):  # QLoRA: frozen 4-bit NF4 base, bf16 LoRA adapters (Dettmers et al. 2023, arXiv 2305.14314)
+        from peft import prepare_model_for_kbit_training
+
+        from lm import quant_4bit
+        model = AutoModelForCausalLM.from_pretrained(cfg["model"], dtype=torch.bfloat16, device_map={"": 0}, quantization_config=quant_4bit())
+        model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True)
+    else:
+        model = AutoModelForCausalLM.from_pretrained(cfg["model"], dtype=torch.bfloat16, device_map={"": 0})
     lora = LoraConfig(r=cfg["lora_r"], lora_alpha=2 * cfg["lora_r"], lora_dropout=0.05, target_modules="all-linear", task_type="CAUSAL_LM")
     common = dict(output_dir=str(run_dir / "checkpoints"), num_train_epochs=cfg["epochs"], per_device_train_batch_size=cfg["batch_size"],
                   gradient_accumulation_steps=cfg["grad_accum"], learning_rate=cfg["lr"], lr_scheduler_type="cosine", warmup_steps=20,

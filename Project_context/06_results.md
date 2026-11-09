@@ -27,6 +27,8 @@ Guardrail columns: change in TriviaQA / NQ "contains" accuracy vs the same model
 the strict instruction is best on famous events (leak 18.7 → 10.5, year-Y accuracy 37.4 → 39.6) and 3-shot demos are best on
 TAQA (48.7 → 36.8). Timeline-first ran after the table was last generated; regenerate to see it.
 
+Caveat: the trained methods were trained on all TAQA train pairs (mostly unknown facts); see the known-only pitfall in
+`08_open_problems.md`.
 Reading: prompts lower leaks but tend to lower year-Y accuracy too (the model says less, not more of the right thing).
 Trained methods lower leaks while keeping or raising year-Y accuracy and pass the guardrails. Trained-method data includes
 famous TRAIN series (disjoint from test series) and TAQA train questions.

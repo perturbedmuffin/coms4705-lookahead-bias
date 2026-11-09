@@ -14,6 +14,7 @@ All built files are in `data/lookahead/` (committed). Raw downloads are in `data
 - Evaluation subset `eval_ids_test.json`: 389 questions Qwen3-4B knows (undated answer matches a later answer) plus a seeded
   random 1,500 (unbiased overall rates). `scripts/make_eval_sets.py`.
 - Weakness: very obscure. Qwen3-4B knows the current answer for about 3% of questions; popularity filtering barely helps.
+  Consequence for training: most TAQA targets are unknown facts (see the known-only pitfall in `08_open_problems.md`).
 
 ## Famous events (well-known facts)
 - `famous_timelines.jsonl`: 124 series (60 events: sports championships, awards, prizes; 64 offices: heads of government,
