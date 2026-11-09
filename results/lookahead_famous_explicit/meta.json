@@ -1,7 +1,7 @@
 {
  "command": "uv run python scripts/build_famous_explicit.py configs/lookahead/famous_explicit.yaml",
- "commit": "2c3f24a",
- "started": "2026-11-08 17:21:12",
+ "commit": "f185d62",
+ "started": "2026-11-08 21:50:37",
  "config": "configs/lookahead/famous_explicit.yaml",
- "finished": "2026-11-08 17:21:14"
+ "finished": "2026-11-08 21:50:41"
 }

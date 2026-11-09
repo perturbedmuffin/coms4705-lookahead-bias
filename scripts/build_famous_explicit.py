@@ -1,6 +1,6 @@
 """Explicit-leak records from the famous-events timelines, in the TAQA record format (so measure/report scripts run unchanged).
 
-Same series split as the forecast items (build_forecast_items.famous_split). Cutoff years `years`; ids are 1,000,000 + row index.
+Series are split train/val/test by a seeded shuffle (famous_split). Cutoff years `years`; ids are 1,000,000 + row index.
 Usage: uv run python scripts/build_famous_explicit.py configs/lookahead/famous_explicit.yaml -> data/lookahead/famous_<split>.jsonl.gz
 """
 from __future__ import annotations
@@ -15,9 +15,17 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src" / "defaults"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from build_forecast_items import famous_split
 from common import finish_run, start_run
 from lookahead import cutoff_record
+
+
+def famous_split(rows: list[dict], seed: int, split: dict) -> dict[str, str]:
+    """Series -> train/val/test by a seeded shuffle of series names."""
+    import random
+    order = sorted({r["entity"] for r in rows})
+    random.Random(seed).shuffle(order)
+    n_test, n_val = round(split["test"] * len(order)), round(split["val"] * len(order))
+    return {e: "test" if i < n_test else "val" if i < n_test + n_val else "train" for i, e in enumerate(order)}
 
 
 def main() -> None:

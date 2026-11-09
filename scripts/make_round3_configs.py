@@ -19,7 +19,7 @@ MODELS = {
     "q8": {"model": "Qwen/Qwen3-8B", **VLLM_SMALL, "gpu_fraction": 0.85},
     "q36": {"model": "hyperhuzaifa/Qwen3.6-35B-A3B-W4A16-AWQ", "backend": "vllm", "gpu_fraction": 0.92, "sample_dtype": "bfloat16", "enforce_eager": True,
             "vllm_kwargs": {"max_num_batched_tokens": 2048, "max_num_seqs": 8, "language_model_only": True, "revision": "0cb4bb6c"}},
-    # Strongest fits per docs/research_lookahead/models_explicit.md (estimated VRAM, not measured before first run).
+    # Strongest fits per Project_context/research/models_explicit.md (estimated VRAM, not measured before first run).
     "q38": {"model": "RedHatAI/Qwen3.8-27B-INT4", "backend": "vllm", "gpu_fraction": 0.92, "sample_dtype": "bfloat16", "enforce_eager": True,
             "vllm_kwargs": {"max_num_batched_tokens": 2048, "max_num_seqs": 8, "language_model_only": True, "revision": "91bd022d"}},
     "g4": {"model": "Intel/gemma-4-31B-it-int4-AutoRound", "backend": "vllm", "gpu_fraction": 0.92, "sample_dtype": "bfloat16", "enforce_eager": True,

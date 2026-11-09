@@ -1,0 +1,189 @@
+W1108 20:36:02.054000 1303913 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1108 20:36:02.054000 1303913 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1108 20:36:02.055000 1303913 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+(MainProcess pid=1303913) INFO 11-08 20:36:05 [startup.py:96] non-default args: {'dtype': 'bfloat16', 'max_model_len': 2048, 'enable_prefix_caching': True, 'max_num_batched_tokens': 2048, 'max_num_seqs': 8, 'disable_log_stats': True, 'revision': '0cb4bb6c', 'enforce_eager': True, 'language_model_only': True, 'generation_config': 'vllm', 'model': 'hyperhuzaifa/Qwen3.6-35B-A3B-W4A16-AWQ'}
+(MainProcess pid=1303913) INFO 11-08 20:36:05 [model.py:744] Resolved architecture: Qwen3_5MoeForConditionalGeneration
+(MainProcess pid=1303913) INFO 11-08 20:36:05 [model.py:2170] Using max model len 2048
+(MainProcess pid=1303913) WARNING 11-08 20:36:05 [flashinfer.py:99] FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Fetching 13 files: 100%|██████████| 13/13 [00:00<00:00, 1331.20it/s]
+(MainProcess pid=1303913) INFO 11-08 20:36:08 [model.py:964] All limits of multimodal modalities supported by the model are set to 0, running in text-only mode.
+(MainProcess pid=1303913) INFO 11-08 20:36:08 [model.py:1021] Disabled mm_prefix attention mode because multimodal inputs are configuration-disabled. Attention backends without mm_prefix support may now be selected.
+(MainProcess pid=1303913) INFO 11-08 20:36:08 [scheduler.py:310] Chunked prefill is enabled with max_num_batched_tokens=2048.
+(MainProcess pid=1303913) INFO 11-08 20:36:08 [config.py:766] Mamba cache mode is set to 'align' for Qwen3_5MoeForConditionalGeneration by default when prefix caching is enabled
+(MainProcess pid=1303913) WARNING 11-08 20:36:08 [vllm.py:1778] Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False
+(MainProcess pid=1303913) WARNING 11-08 20:36:08 [vllm.py:1802] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(MainProcess pid=1303913) INFO 11-08 20:36:08 [kernel.py:480] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=1303913) INFO 11-08 20:36:08 [vllm.py:2005] Cudagraph is disabled under eager mode
+(MainProcess pid=1303913) INFO 11-08 20:36:08 [compilation.py:317] Enabled custom fusions: norm_quant, act_quant
+(MainProcess pid=1303913) WARNING 11-08 20:36:12 [system_utils.py:154] We must use the `spawn` multiprocessing start method. Overriding VLLM_WORKER_MULTIPROC_METHOD to 'spawn'. See https://docs.vllm.ai/en/latest/usage/troubleshooting.html#python-multiprocessing for more information. Reasons: CUDA is initialized; WSL is detected and NVML is not compatible with fork
+W1108 20:36:16.447000 1304121 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1108 20:36:16.448000 1304121 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1108 20:36:16.448000 1304121 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+(EngineCore pid=1304121) INFO 11-08 20:36:21 [core.py:139] Initializing a V1 LLM engine (v0.33.0) with config: model='hyperhuzaifa/Qwen3.6-35B-A3B-W4A16-AWQ', speculative_config=None, tokenizer='hyperhuzaifa/Qwen3.6-35B-A3B-W4A16-AWQ', skip_tokenizer_init=False, tokenizer_mode=auto, revision=0cb4bb6c, tokenizer_revision=0cb4bb6c, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=2048, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=compressed-tensors, quantization_config=None, enforce_eager=True, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=hyperhuzaifa/Qwen3.6-35B-A3B-W4A16-AWQ, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [2048], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_cutedsl_warmup=True, enable_jit_warmup=False, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)
+(EngineCore pid=1304121) INFO 11-08 20:36:22 [parallel_state.py:1929] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_43a36419942d4572899d4de7214f3a18 backend=nccl
+(EngineCore pid=1304121) INFO 11-08 20:36:22 [parallel_state.py:2385] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank 0, EPLB rank N/A
+(EngineCore pid=1304121) INFO 11-08 20:36:22 [gpu_worker.py:513] Using V2 Model Runner
+(EngineCore pid=1304121) WARNING 11-08 20:36:23 [buffer_utils.py:50] Pinned memory is not available on this platform; falling back to device memory for UVA buffers.
+(EngineCore pid=1304121) INFO 11-08 20:36:23 [model_runner.py:399] Loading model from scratch...
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Fetching 13 files: 100%|██████████| 13/13 [00:00<00:00, 1251.17it/s]
+(EngineCore pid=1304121) INFO 11-08 20:36:24 [cuda.py:567] Using backend AttentionBackendEnum.FLASH_ATTN for vit attention
+(EngineCore pid=1304121) INFO 11-08 20:36:24 [mm_encoder_attention.py:372] Using AttentionBackendEnum.FLASH_ATTN for MMEncoderAttention.
+(EngineCore pid=1304121) INFO 11-08 20:36:25 [__init__.py:945] Using MarlinLinearKernel for mixed-precision linear
+(EngineCore pid=1304121) INFO 11-08 20:36:25 [compressed_tensors_wNa16.py:153] Using MarlinLinearKernel for CompressedTensorsWNA16
+(EngineCore pid=1304121) INFO 11-08 20:36:25 [qwen_gdn_linear_attn.py:300] Using Triton/FLA GDN prefill kernel (requested=auto, head_k_dim=128).
+(EngineCore pid=1304121) INFO 11-08 20:36:25 [compressed_tensors_moe.py:139] Using CompressedTensorsWNA16MoEMethod
+(EngineCore pid=1304121) INFO 11-08 20:36:25 [int_wna16.py:356] Using 'MARLIN' WNA16 MoE backend.
+(EngineCore pid=1304121) INFO 11-08 20:36:26 [cuda.py:508] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(EngineCore pid=1304121) INFO 11-08 20:36:26 [flash_attn.py:1122] Using FlashAttention version 2
+(EngineCore pid=1304121) INFO 11-08 20:36:27 [base_loader.py:82] Initializing model took 4.109186 seconds
+(EngineCore pid=1304121) INFO 11-08 20:36:28 [weight_utils.py:1144] Filesystem type for checkpoints: EXT4. Checkpoint size: 20.50 GiB. Available RAM: 19.28 GiB.
+(EngineCore pid=1304121) INFO 11-08 20:36:28 [weight_utils.py:1174] Auto-prefetch is disabled because the filesystem (EXT4) is not a recognized network FS (NFS/Lustre) and the checkpoint size (20.50 GiB) exceeds 90% of available RAM (19.28 GiB).
+Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:37<00:00, 37.42s/it]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:37<00:00, 37.42s/it]
+
+(EngineCore pid=1304121) INFO 11-08 20:37:08 [default_loader.py:506] Loading weights took 38.23 seconds
+(EngineCore pid=1304121) INFO 11-08 20:37:08 [int_wna16.py:471] Using MoEPrepareAndFinalizeNoDPEPModular
+(EngineCore pid=1304121) INFO 11-08 20:37:08 [int_wna16.py:472] Using MarlinExperts
+(EngineCore pid=1304121) ERROR 11-08 20:37:11 [core.py:1584] EngineCore failed to start.
+(EngineCore pid=1304121) ERROR 11-08 20:37:11 [core.py:1584] Traceback (most recent call last):
+(EngineCore pid=1304121) ERROR 11-08 20:37:11 [core.py:1584]   File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/v1/engine/core.py", line 1555, in run_engine_core
+(EngineCore pid=1304121) ERROR 11-08 20:37:11 [core.py:1584]     engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+(EngineCore pid=1304121) ERROR 11-08 20:37:11 [core.py:1584]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1304121) ERROR 11-08 20:37:11 [core.py:1584]   File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+(EngineCore pid=1304121) ERROR 11-08 20:37:11 [core.py:1584]     return func(*args, **kwargs)
+(EngineCore pid=1304121) ERROR 11-08 20:37:11 [core.py:1584]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1304121) ERROR 11-08 20:37:11 [core.py:1584]   File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/v1/engine/core.py", line 1232, in __init__
+(EngineCore pid=1304121) ERROR 11-08 20:37:11 [core.py:1584]     super().__init__(
+(EngineCore pid=1304121) ERROR 11-08 20:37:11 [core.py:1584]   File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/v1/engine/core.py", line 150, in __init__
+(EngineCore pid=1304121) ERROR 11-08 20:37:11 [core.py:1584]     self.model_executor = executor_class(vllm_config)
+(EngineCore pid=1304121) ERROR 11-08 20:37:11 [core.py:1584]                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1304121) ERROR 11-08 20:37:11 [core.py:1584]   File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+(EngineCore pid=1304121) ERROR 11-08 20:37:11 [core.py:1584]     return func(*args, **kwargs)
+(EngineCore pid=1304121) ERROR 11-08 20:37:11 [core.py:1584]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1304121) ERROR 11-08 20:37:11 [core.py:1584]   File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/v1/executor/abstract.py", line 120, in __init__
+(EngineCore pid=1304121) ERROR 11-08 20:37:11 [core.py:1584]     self._init_executor()
+(EngineCore pid=1304121) ERROR 11-08 20:37:11 [core.py:1584]   File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/v1/executor/uniproc_executor.py", line 74, in _init_executor
+(EngineCore pid=1304121) ERROR 11-08 20:37:11 [core.py:1584]     self.driver_worker.load_model()
+(EngineCore pid=1304121) ERROR 11-08 20:37:11 [core.py:1584]   File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/v1/worker/gpu_worker.py", line 601, in load_model
+(EngineCore pid=1304121) ERROR 11-08 20:37:11 [core.py:1584]     self.model_runner.load_model(load_dummy_weights=load_dummy_weights)
+(EngineCore pid=1304121) ERROR 11-08 20:37:11 [core.py:1584]   File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/v1/worker/gpu/model_runner.py", line 403, in load_model
+(EngineCore pid=1304121) ERROR 11-08 20:37:11 [core.py:1584]     self.model = model or model_loader.load_model(
+(EngineCore pid=1304121) ERROR 11-08 20:37:11 [core.py:1584]                           ^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1304121) ERROR 11-08 20:37:11 [core.py:1584]   File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+(EngineCore pid=1304121) ERROR 11-08 20:37:11 [core.py:1584]     return func(*args, **kwargs)
+(EngineCore pid=1304121) ERROR 11-08 20:37:11 [core.py:1584]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1304121) ERROR 11-08 20:37:11 [core.py:1584]   File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/model_executor/model_loader/base_loader.py", line 109, in load_model
+(EngineCore pid=1304121) ERROR 11-08 20:37:11 [core.py:1584]     process_weights_after_loading(model, model_config, target_device)
+(EngineCore pid=1304121) ERROR 11-08 20:37:11 [core.py:1584]   File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/model_executor/model_loader/utils.py", line 186, in process_weights_after_loading
+(EngineCore pid=1304121) ERROR 11-08 20:37:11 [core.py:1584]     quant_method.process_weights_after_loading(module)
+(EngineCore pid=1304121) ERROR 11-08 20:37:11 [core.py:1584]   File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/model_executor/layers/quantization/compressed_tensors/compressed_tensors_moe/compressed_tensors_moe_wna16.py", line 410, in process_weights_after_loading
+(EngineCore pid=1304121) ERROR 11-08 20:37:11 [core.py:1584]     converted = convert_to_wna16_moe_kernel_format(
+(EngineCore pid=1304121) ERROR 11-08 20:37:11 [core.py:1584]                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1304121) ERROR 11-08 20:37:11 [core.py:1584]   File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/model_executor/layers/fused_moe/oracle/int_wna16.py", line 1648, in convert_to_wna16_moe_kernel_format
+(EngineCore pid=1304121) ERROR 11-08 20:37:11 [core.py:1584]     return _process_weights_marlin(
+(EngineCore pid=1304121) ERROR 11-08 20:37:11 [core.py:1584]            ^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1304121) ERROR 11-08 20:37:11 [core.py:1584]   File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/model_executor/layers/fused_moe/oracle/int_wna16.py", line 677, in _process_weights_marlin
+(EngineCore pid=1304121) ERROR 11-08 20:37:11 [core.py:1584]     marlin_w2_qweight = ops.gptq_marlin_moe_repack(
+(EngineCore pid=1304121) ERROR 11-08 20:37:11 [core.py:1584]                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1304121) ERROR 11-08 20:37:11 [core.py:1584]   File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/_custom_ops.py", line 1176, in gptq_marlin_moe_repack
+(EngineCore pid=1304121) ERROR 11-08 20:37:11 [core.py:1584]     output = torch.empty(
+(EngineCore pid=1304121) ERROR 11-08 20:37:11 [core.py:1584]              ^^^^^^^^^^^^
+(EngineCore pid=1304121) ERROR 11-08 20:37:11 [core.py:1584] RuntimeError: CUDA driver error: device not ready
+(EngineCore pid=1304121) ERROR 11-08 20:37:11 [core.py:1584] The CUDA driver logged these messages, which may provide useful details:
+(EngineCore pid=1304121) ERROR 11-08 20:37:11 [core.py:1584] Failed to create GPU mapping
+(EngineCore pid=1304121) ERROR 11-08 20:37:11 [core.py:1584] 
+Process EngineCore:
+Traceback (most recent call last):
+  File "/home/ebarrera/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/home/ebarrera/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/v1/engine/core.py", line 1588, in run_engine_core
+    raise e
+  File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/v1/engine/core.py", line 1555, in run_engine_core
+    engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/v1/engine/core.py", line 1232, in __init__
+    super().__init__(
+  File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/v1/engine/core.py", line 150, in __init__
+    self.model_executor = executor_class(vllm_config)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/v1/executor/abstract.py", line 120, in __init__
+    self._init_executor()
+  File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/v1/executor/uniproc_executor.py", line 74, in _init_executor
+    self.driver_worker.load_model()
+  File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/v1/worker/gpu_worker.py", line 601, in load_model
+    self.model_runner.load_model(load_dummy_weights=load_dummy_weights)
+  File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/v1/worker/gpu/model_runner.py", line 403, in load_model
+    self.model = model or model_loader.load_model(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/model_executor/model_loader/base_loader.py", line 109, in load_model
+    process_weights_after_loading(model, model_config, target_device)
+  File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/model_executor/model_loader/utils.py", line 186, in process_weights_after_loading
+    quant_method.process_weights_after_loading(module)
+  File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/model_executor/layers/quantization/compressed_tensors/compressed_tensors_moe/compressed_tensors_moe_wna16.py", line 410, in process_weights_after_loading
+    converted = convert_to_wna16_moe_kernel_format(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/model_executor/layers/fused_moe/oracle/int_wna16.py", line 1648, in convert_to_wna16_moe_kernel_format
+    return _process_weights_marlin(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/model_executor/layers/fused_moe/oracle/int_wna16.py", line 677, in _process_weights_marlin
+    marlin_w2_qweight = ops.gptq_marlin_moe_repack(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/_custom_ops.py", line 1176, in gptq_marlin_moe_repack
+    output = torch.empty(
+             ^^^^^^^^^^^^
+RuntimeError: CUDA driver error: device not ready
+The CUDA driver logged these messages, which may provide useful details:
+Failed to create GPU mapping
+
+(MainProcess pid=1303913) INFO 11-08 20:37:12 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore
+Traceback (most recent call last):
+  File "/home/ebarrera/Columbia/COMS4705/Project/scripts/measure_lookahead.py", line 148, in <module>
+    main()
+  File "/home/ebarrera/Columbia/COMS4705/Project/scripts/measure_lookahead.py", line 128, in main
+    sampler, tok, trained = make_sampler(cfg)
+                            ^^^^^^^^^^^^^^^^^
+  File "/home/ebarrera/Columbia/COMS4705/Project/scripts/measure_lookahead.py", line 99, in make_sampler
+    return VLLMSampler(cfg["model"], seed=cfg["seed"], gpu_fraction=cfg["gpu_fraction"], dtype=cfg["sample_dtype"],
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ebarrera/Columbia/COMS4705/Project/src/defaults/lm.py", line 67, in __init__
+    self.llm = LLM(model=model_path, dtype=dtype, gpu_memory_utilization=gpu_fraction, max_model_len=2048,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/entrypoints/llm.py", line 341, in __init__
+    self.llm_engine = LLMEngine.from_engine_args(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/v1/engine/llm_engine.py", line 191, in from_engine_args
+    return cls(
+           ^^^^
+  File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/v1/engine/llm_engine.py", line 116, in __init__
+    self.engine_core = EngineCoreClient.make_client(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/v1/engine/core_client.py", line 129, in make_client
+    return SyncMPClient(
+           ^^^^^^^^^^^^^
+  File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/v1/engine/core_client.py", line 966, in __init__
+    super().__init__(
+  File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/v1/engine/core_client.py", line 699, in __init__
+    with launch_core_engines(
+  File "/home/ebarrera/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/v1/engine/utils.py", line 1393, in launch_core_engines
+    wait_for_engine_startup(
+  File "/home/ebarrera/Columbia/COMS4705/Project/.venv/lib/python3.11/site-packages/vllm/v1/engine/utils.py", line 1473, in wait_for_engine_startup
+    raise RuntimeError(
+RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}

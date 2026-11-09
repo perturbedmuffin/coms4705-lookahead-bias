@@ -1,0 +1,31 @@
+# 01 Overview
+
+## Research question
+Do cheap interventions reduce **explicit temporal leakage** in language models without damaging general knowledge?
+
+Explicit leak: asked "As of December Y, <present-tense question>?", the model gives an answer that only became true
+after Y. Example: "As of December 2014, who is the head coach of the Oklahoma City Thunder?" → "Billy Donovan" (hired 2015)
+instead of "Scott Brooks". The ideal model answers with the year-Y fact; refusing ("I don't know") is not the goal, because
+the year-Y fact is in its training data.
+
+## Scope (current)
+- **In scope:** explicit leaks only. Methods that reduce them (prompting, decoding, training), on several models up to the
+  largest that fit one RTX 3090 Ti (24 GB). Guardrails on general knowledge for every method.
+- **Out of scope until the team talks to the TAs:** implicit hindsight (the model uses later knowledge in a decision without
+  stating a later fact). That work was built, measured once and deleted; see `02_decisions.md`.
+- Course requirement (COMS 4705 template): the project must include a learned model the team implements; prompting alone
+  does not count. Our trained methods (LoRA SFT + replay, DPO, learned tokens, steering) satisfy this.
+
+## Status (2026-11-08)
+- Data: TAQA (obscure facts) and a famous-events timeline set from Wikidata (well-known facts); both built and split.
+- Methods: 7 inference-only methods on every model; trained methods on Qwen3-4B (round 1) and Qwen3-8B (round 3).
+- Models measured: Qwen3-4B, Qwen3-8B. Qwen3.6-35B-A3B (4-bit) fails to load in vLLM offline mode (see `07`).
+  Qwen3.8-27B (4-bit) and Gemma 4 31B (4-bit) are downloaded and queued. DatedGPT (no-leak reference) is downloading.
+- Headline so far (Qwen3-8B, famous events, one seed): DPO + SFT term cuts leaks 12.3% → 7.7% and LoRA SFT + replay raises
+  year-Y accuracy 53.9% → 59.0%; both pass all guardrails. Details in `06_results.md`.
+
+## Constraints and people
+- Team project (COMS 4705, Columbia); proposal due Nov 11. The owner works with Claude Code (this repo) and a separate
+  browser agent that writes the proposal in Overleaf.
+- Hardware: one RTX 3090 Ti 24 GB, 23 GB RAM, WSL2. No paid APIs, no gated models, no HF token.
+- Code is on GitHub (private): https://github.com/perturbedmuffin/coms4705-lookahead-bias (snapshot pushes; see `07`).

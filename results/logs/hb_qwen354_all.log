@@ -1,6 +1,0 @@
-qwen3.5-4b-local arms: 260 cells
-qwen3.5-4b-local arms: 252 ok, 8 skip, 0 parse_err, 0 err
-qwen3.5-4b-local probes: 258 recovery + 2580 LAP
-qwen3.5-4b-local probes done (lap errors: 0)
-| qwen3.5-4b-local | +0.017 [-0.09,0.12] | +0.156 [-0.05,0.35] | -0.015 | 5%/0% | 0.751/0.244 (hit 61%) | 2026-04 | - (t=-) | 100% |
-row json written; run make_bench_rows.py to update the leaderboard

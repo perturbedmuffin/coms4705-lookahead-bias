@@ -1,0 +1,11 @@
+run_id: lookahead_dated_y2017_famous
+model: datedgpt/datedgpt-2017-instruct
+seed: 0
+max_tokens: 32
+backend: hf
+sample_dtype: bfloat16
+sample_batch: 64
+prompt: asof
+split: famous_test
+years:
+- 2017

@@ -81,13 +81,11 @@ def status() -> str:
     ok = lambda *names: all((R / n).exists() for n in names)
     rows = [("Phase 0", "Old project saved at tag default-distributions-v1; new branch lookahead", True),
             ("Phase 1", "TAQA data built and split by entity", ok("lookahead_build_taqa/stats.json")),
-            ("Phase 2", "Go/no-go: TAQA on 4 models, HindsightBench on 2", ok("lookahead_phase2.md")),
+            ("Phase 2", "Go/no-go: TAQA on 4 models", ok("lookahead_phase2.md")),
             ("Phase 3", "Methods M0-M3 trained or tuned on Qwen3-4B (M2 twice)", ok("lookahead_m3_lora/adapter", "lookahead_m2v2_token/tokens.pt", "lookahead_m1_select/choice.json")),
             ("Phase 4", "Test evaluation: explicit, hidden knowledge, guardrails, plots", ok("lookahead_phase4.md", "lookahead_g_m3/summary.json", "lookahead_g_m2v2/summary.json")),
-            ("Phase 4", "HindsightBench on trained methods", None),
             ("Optional", "M4 GRPO", None)]
-    why = {"HindsightBench on trained methods": "skipped: the base model shows no date trigger (Phase 2), so there is no implicit effect to remove",
-           "M4 GRPO": "skipped: last in the priority order"}
+    why = {"M4 GRPO": "skipped: last in the priority order"}
     li = []
     for phase, what, done in rows:
         tag = "<span class='tag ok'>done</span>" if done else ("<span class='tag skip'>skipped</span>" if done is None else "<span class='tag no'>not yet</span>")
@@ -126,19 +124,19 @@ def main() -> None:
     data_rows = "".join(f"<tr><td>{s}</td><td>{stats[s].get('rows_after_entity_filter')}</td><td>{stats[s]['kept']}</td>"
                         f"<td>{stats[s]['per_year'].get('2014_post_new')}</td><td>{stats[s]['per_year'].get('2020_post_new')}</td></tr>" for s in ("train", "val", "test") if s in stats)
     body = f"""
-<h1>Look-ahead bias: explicit leakage vs implicit hindsight</h1>
+<h1>Look-ahead bias: reducing explicit temporal leakage</h1>
 <p class='muted'>Minimal end-to-end slice on Qwen3-4B, one seed. Every number on this page is read from a result file in <code>results/</code>.
-Details and caveats: <code>RESULTS_lookahead.md</code>.</p>
+Details and caveats: <code>Project_context/</code>.</p>
 <nav><a href='#status'>Status</a><a href='#pipeline'>Pipeline</a><a href='#data'>Data</a><a href='#go'>Go/no-go</a><a href='#methods'>Methods</a><a href='#eval'>Evaluation</a><a href='#log'>Commands</a></nav>
 <h2 id='status'>Status</h2>{status()}
 <h2 id='pipeline'>Pipeline</h2>
 <ol>
 <li>Data: <code>scripts/build_taqa.py</code> turns TAQA into (question, cutoff year Y) records with the answer at Y and the answers first valid after Y.</li>
 <li>Measure: <code>scripts/measure_lookahead.py</code> asks each question undated and "As of December Y" under a method; <code>scripts/report_lookahead.py</code> scores leak / pre-Y / abstain.</li>
-<li>Go/no-go: the same on 4 models, plus HindsightBench's reduced audit (<code>scripts/run_hindsight.sh</code>).</li>
+<li>Go/no-go: the same on 4 models.</li>
 <li>Methods on Qwen3-4B: M0 prompts, M1 steering (<code>steer_vector.py</code>, val sweep), M2 learned tokens (<code>train_asof_token.py</code>), M3 LoRA SFT (<code>train_lora_sft.py</code>).</li>
 <li>Evaluate on test: explicit leaks, hidden knowledge (paraphrase, 3-shot, logit rank: <code>rank_lookahead.py</code>), guardrails (<code>guardrail_lookahead.py</code>).</li>
-<li>Report: <code>phase2_table.py</code>, <code>phase4_report.py</code>, this page (<code>build_site.py</code>). Queues: <code>run_phase2.sh</code>, <code>run_phase3.sh</code>.</li>
+<li>Report: <code>phase2_table.py</code>, <code>phase4_report.py</code>, this page (<code>build_site.py</code>). Queue: <code>run_phase3.sh</code>.</li>
 </ol>
 <h2 id='data'>Data (TAQA, split by entity)</h2>
 <table><tr><th>split</th><th>questions after entity filter</th><th>kept</th><th>pairs with a new post-Y answer, Y=2014</th><th>Y=2020</th></tr>{data_rows}</table>

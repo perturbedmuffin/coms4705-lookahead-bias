@@ -14,3 +14,7 @@ data/external/
 .cache/
 results/bench/**/cache/
 .archive/
+
+# Course materials stay local
+Project_context/course/
+*:Zone.Identifier

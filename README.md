@@ -1,8 +1,9 @@
-# Look-ahead bias: explicit leakage vs implicit hindsight
+# Look-ahead bias: reducing explicit temporal leakage in language models
 
-Do cheap interventions (prompt, steering vector, learned `<as-of-Y>` token, LoRA) remove hindsight from an LM, or only hide explicit leaks?
-Run log: `RESULTS_lookahead.md`. Page: `results/site/index.html` (built by `scripts/build_site.py`). Versions: `ENV.md`.
-The earlier default-distributions project is at git tag `default-distributions-v1`.
+Asked "As of December 2014, who is ...?", language models often answer with facts that only became true later. This repo
+measures that explicit temporal leakage and tests methods that reduce it while keeping general knowledge.
 
-Layout: `src/defaults/` library code, `data/lookahead/` built TAQA splits, `configs/lookahead/` one YAML per run,
-`scripts/` entry points, `results/<run_id>/` config, command and output per run, `tests/` tests. Use `uv run`.
+**Start at `Project_context/README.md`**: overview, decisions, data, methods, evaluation, results, infrastructure, open problems.
+
+Layout: `src/defaults/` library code, `scripts/` entry points, `configs/lookahead/` one YAML per run, `data/lookahead/` built
+datasets, `results/<run_id>/` config, command and outputs per run, `tests/`. Use `uv run`.

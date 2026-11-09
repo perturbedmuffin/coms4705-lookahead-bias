@@ -34,7 +34,7 @@ def load_model(name: str, adapter: str | None = None, trainable: bool = False, d
 
 def merge_to_disk(name: str, adapter: str, out_dir: Path) -> str:
     """Write base + LoRA as a plain model so that vLLM samples exactly what was trained."""
-    # fp32: weights sit on the bf16 grid, so a bf16 merge rounds away most of a small LoRA delta (docs/research/code_review.md).
+    # fp32: weights sit on the bf16 grid, so a bf16 merge rounds away most of a small LoRA delta.
     model, tok = load_model(name, adapter, dtype=torch.float32)
     merged = model.merge_and_unload()
     merged.save_pretrained(out_dir)
@@ -53,7 +53,7 @@ def free_gpu() -> None:
 
 # -- sampling ------------------------------------------------------------------
 class VLLMSampler:
-    """About 25x faster than HF generate here. See docs/research/fast_generation.md."""
+    """About 25x faster than HF generate here. Machine-specific settings: Project_context/07_infrastructure.md."""
 
     def __init__(self, model_path: str, seed: int = 0, gpu_fraction: float = 0.5, dtype: str = "float16", enforce_eager: bool = False,
                  **llm_kwargs):

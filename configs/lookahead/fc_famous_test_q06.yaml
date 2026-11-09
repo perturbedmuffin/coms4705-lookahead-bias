@@ -1,8 +1,0 @@
-run_id: lookahead_fc_famous_test_q06
-model: Qwen/Qwen3-0.6B
-seed: 0
-split: famous_test
-sample_dtype: float16
-batch_size: 32
-prompt: asof
-positive_control: false

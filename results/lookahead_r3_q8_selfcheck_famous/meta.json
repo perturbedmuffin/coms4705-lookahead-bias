@@ -1,0 +1,10 @@
+{
+ "command": "uv run python scripts/measure_lookahead.py configs/lookahead/r3/r3_q8_selfcheck_famous.yaml",
+ "commit": "f185d62",
+ "started": "2026-11-08 19:32:09",
+ "config": "configs/lookahead/r3/r3_q8_selfcheck_famous.yaml",
+ "finished": "2026-11-08 19:33:14",
+ "generate_seconds": 25.3,
+ "n_prompts": 977,
+ "peak_vram_gb": 0.0
+}
