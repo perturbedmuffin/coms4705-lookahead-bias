@@ -1,0 +1,7 @@
+run_id: lookahead_pairs_q8
+seed: 0
+tag: q8
+known_runs:
+- results/lookahead_kf_q8_asof
+- results/lookahead_kf_q8_strict
+- results/lookahead_kf_q8_persona

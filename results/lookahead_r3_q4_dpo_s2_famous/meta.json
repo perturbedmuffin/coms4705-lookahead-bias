@@ -1,0 +1,10 @@
+{
+ "command": "uv run python scripts/measure_lookahead.py configs/lookahead/r3/r3_q4_dpo_s2_famous.yaml",
+ "commit": "fc4e336",
+ "started": "2026-11-09 06:06:14",
+ "config": "configs/lookahead/r3/r3_q4_dpo_s2_famous.yaml",
+ "finished": "2026-11-09 06:07:23",
+ "generate_seconds": 61.1,
+ "n_prompts": 1039,
+ "peak_vram_gb": 8.42
+}

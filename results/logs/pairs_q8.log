@@ -1,1 +1,1 @@
-{"famous": {"candidate_pairs": 567, "sft_pairs": 567, "dpo_pairs": 806}, "taqa": {"candidate_pairs": 28122, "sft_pairs": 1721, "dpo_pairs": 226}}
+{"famous": {"candidate_pairs": 567, "sft_pairs": 567, "dpo_pairs": 5324}, "taqa": {"candidate_pairs": 28122, "sft_pairs": 1721, "dpo_pairs": 274}}

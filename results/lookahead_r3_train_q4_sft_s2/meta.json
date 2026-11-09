@@ -1,0 +1,9 @@
+{
+ "command": "uv run python scripts/train_explicit.py configs/lookahead/r3/train_q4_sft_s2.yaml",
+ "commit": "fc4e336",
+ "started": "2026-11-09 04:49:06",
+ "config": "configs/lookahead/r3/train_q4_sft_s2.yaml",
+ "finished": "2026-11-09 04:58:48",
+ "seconds": 467.9,
+ "n_examples": 3793
+}
