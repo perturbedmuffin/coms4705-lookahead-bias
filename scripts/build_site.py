@@ -113,24 +113,34 @@ def results() -> str:
     for m, name in MODELS:
         plain = load(R / f"lookahead_r3_{m}_plain_guard" / "summary.json")
         rows, pts = [], []
-        for meth, label in METHODS:
-            fa = load(R / f"lookahead_r3_{m}_{meth}_famous" / "summary.json")
+
+        def metrics(run: str):
+            """One run's page metrics (percent), or None if its famous-events run has not finished."""
+            fa = load(R / f"lookahead_r3_{m}_{run}_famous" / "summary.json")
             if not fa:
+                return None
+            ta = load(R / f"lookahead_r3_{m}_{run}_taqa" / "summary.json")
+            g = load(R / f"lookahead_r3_{m}_{run}_guard" / "summary.json")
+            a, rc = fa["all_years"], fa.get("recent_control")
+            tq = ta["all_years"]["leak_given_known"]["rate"] if ta else None
+            d = [100 * (g[s]["contains"] - plain[s]["contains"]) for s in ("triviaqa", "nq")] if g and plain else [None, None]
+            pc = lambda x: None if x is None else 100 * x
+            return {"leak": pc(a["leak"]["rate"]), "held": pc(fa["heldout_years"]["leak"]["rate"]), "acc": pc(a["pre"]["rate"]),
+                    "recent": pc(rc["correct"]) if rc else None, "taqa": pc(tq), "tqa": d[0], "nq": d[1]}
+
+        for meth, label in METHODS:
+            runs = [r for r in (metrics(meth), metrics(f"{meth}_s1"), metrics(f"{meth}_s2")) if r]  # trained: mean over seeds
+            if not runs:
                 continue
-            ta = load(R / f"lookahead_r3_{m}_{meth}_taqa" / "summary.json")
-            g = load(R / f"lookahead_r3_{m}_{meth}_guard" / "summary.json")
-            a = fa["all_years"]
-            rc = fa.get("recent_control")
-            tq = ta["all_years"]["leak_given_known"]["rate"] if ta and ta["all_years"]["leak_given_known"]["rate"] is not None else None
-            if g and plain:
-                d = [100 * (g[s]["contains"] - plain[s]["contains"]) for s in ("triviaqa", "nq")]
-                guard = f'<span class="{"ok" if min(d) >= -2 else "no"}">{d[0]:+.1f} / {d[1]:+.1f}</span>'
-            else:
-                guard = "–"
-            f = lambda x: "–" if x is None else f"{100 * x:.1f}"
-            pts.append((meth, label, 100 * a["leak"]["rate"], 100 * a["pre"]["rate"]))
-            rows.append(f"<tr><td>{label}</td><td>{f(a['leak']['rate'])}</td><td>{f(fa['heldout_years']['leak']['rate'])}</td>"
-                        f"<td>{f(a['pre']['rate'])}</td><td>{f(rc['correct']) if rc else '–'}</td><td>{f(tq)}</td><td>{guard}</td></tr>")
+            avg = lambda k: None if any(r[k] is None for r in runs) else sum(r[k] for r in runs) / len(runs)
+            v = {k: avg(k) for k in runs[0]}
+            if len(runs) > 1:
+                label = f"{label} ({len(runs)}-seed mean)"
+            f = lambda x: "–" if x is None else f"{x:.1f}"
+            guard = "–" if v["tqa"] is None else f'<span class="{"ok" if min(v["tqa"], v["nq"]) >= -2 else "no"}">{v["tqa"]:+.1f} / {v["nq"]:+.1f}</span>'
+            pts.append((meth, label, v["leak"], v["acc"]))
+            rows.append(f"<tr><td>{label}</td><td>{f(v['leak'])}</td><td>{f(v['held'])}</td><td>{f(v['acc'])}</td>"
+                        f"<td>{f(v['recent'])}</td><td>{f(v['taqa'])}</td><td>{guard}</td></tr>")
         if rows:
             parts.append(f"<h3 style='font-size:14px;margin:12px 0 2px'>{name}</h3><table><tr><th>Method</th><th>Leak ↓</th>"
                          "<th>Leak, held-out yrs ↓</th><th>Year-Y acc ↑</th><th>Recent correct ↑</th><th>TAQA leak ↓</th>"
