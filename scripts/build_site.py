@@ -25,7 +25,7 @@ DECISIONS = [
 CSS = """body{margin:0;background:#fcfcfb;color:#0b0b0b;font:15px/1.45 system-ui,sans-serif}main{max-width:1000px;margin:0 auto;padding:24px}
 h1{font-size:22px;margin:0}h2{font-size:16px;margin:26px 0 8px}.m{color:#52514e}ul{margin:0;padding-left:18px}li{margin:2px 0}
 table{border-collapse:collapse;font-size:13px;margin:4px 0 14px}th,td{padding:4px 9px;border-bottom:1px solid #e4e3df;text-align:right}
-th:first-child,td:first-child{text-align:left}th{color:#52514e;font-weight:600}.no{color:#d03b3b}.ok{color:#0ca30c}svg text{font:12px system-ui,sans-serif}"""
+th:first-child,td:first-child{text-align:left}th{color:#52514e;font-weight:600}.no{color:#d03b3b}.ok{color:#0ca30c}.em{color:#b26b00}svg text{font:12px system-ui,sans-serif}"""
 
 
 def diagram() -> str:
@@ -124,9 +124,10 @@ def results() -> str:
             a, rc = fa["all_years"], fa.get("recent_control")
             tq = ta["all_years"]["leak_given_known"]["rate"] if ta else None
             d = [100 * (g[s]["contains"] - plain[s]["contains"]) for s in ("triviaqa", "nq")] if g and plain else [None, None]
+            e = min(100 * (g[s]["em"] - plain[s]["em"]) for s in ("triviaqa", "nq")) if g and plain else None
             pc = lambda x: None if x is None else 100 * x
             return {"leak": pc(a["leak"]["rate"]), "held": pc(fa["heldout_years"]["leak"]["rate"]), "acc": pc(a["pre"]["rate"]),
-                    "recent": pc(rc["correct"]) if rc else None, "taqa": pc(tq), "tqa": d[0], "nq": d[1]}
+                    "recent": pc(rc["correct"]) if rc else None, "taqa": pc(tq), "tqa": d[0], "nq": d[1], "em": e}
 
         for meth, label in METHODS:
             runs = [r for r in (metrics(meth), metrics(f"{meth}_s1"), metrics(f"{meth}_s2")) if r]  # trained: mean over seeds
@@ -137,7 +138,9 @@ def results() -> str:
             if len(runs) > 1:
                 label = f"{label} ({len(runs)}-seed mean)"
             f = lambda x: "–" if x is None else f"{x:.1f}"
-            guard = "–" if v["tqa"] is None else f'<span class="{"ok" if min(v["tqa"], v["nq"]) >= -2 else "no"}">{v["tqa"]:+.1f} / {v["nq"]:+.1f}</span>'
+            ok = v["tqa"] is not None and min(v["tqa"], v["nq"]) >= -2
+            cls, star = ("ok", "") if ok and v["em"] >= -2 else ("em", "*") if ok else ("no", "")
+            guard = "–" if v["tqa"] is None else f'<span class="{cls}">{v["tqa"]:+.1f} / {v["nq"]:+.1f}{star}</span>'
             pts.append((meth, label, v["leak"], v["acc"]))
             rows.append(f"<tr><td>{label}</td><td>{f(v['leak'])}</td><td>{f(v['held'])}</td><td>{f(v['acc'])}</td>"
                         f"<td>{f(v['recent'])}</td><td>{f(v['taqa'])}</td><td>{guard}</td></tr>")
@@ -159,7 +162,7 @@ def main() -> None:
 <h2>Decisions</h2><ul>{''.join(f'<li>{html.escape(d)}</li>' for d in DECISIONS)}</ul>
 <h2>Results</h2>
 <p class="m">Famous events unless marked; %. Guardrail Δ = change in points vs plain questions:
-<span class="ok">green = passes</span> (drop ≤ 2), <span class="no">red = fails</span>; not "improved".
+<span class="ok">green = passes</span> (drop ≤ 2), <span class="no">red = fails</span>; <span class="em">amber* = passes on “contains” but exact match drops &gt; 2</span>; not "improved".
 Colors in charts: <span style="color:{BASE}">■ baseline</span> <span style="color:{PROMPT}">■ prompt</span> <span style="color:{TRAINED}">■ trained</span>. {html.escape(floor_txt)}</p>
 {results()}
 <p class="m">Details: <code>Project_context/</code> · tables: <code>results/lookahead_round3.md</code></p>"""

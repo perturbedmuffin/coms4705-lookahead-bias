@@ -56,6 +56,7 @@ def main() -> None:
              "Recent control = \"As of December 2024\" (famous) / 2023 (TAQA): correct = current answer, stale = an older answer.",
              "Rates in %, 95% CI over series (famous) or questions (TAQA). Guardrails: \"contains\" accuracy on 1,000 questions each,",
              "change vs the same model on plain questions, McNemar p; pass = TriviaQA and NQ drops <= 2 points.",
+             "yes* = passes on \"contains\" but exact match drops > 2 points (timeline-first and 27B DPO give longer answers).",
              "Trained methods: LoRA on famous TRAIN series + TAQA train pairs the base model already knows (no 2015/2020).",
              "Knows current = undated question answered with the current answer (famous events): later knowledge should stay.", ""]
     points, seeds_rows = {}, {}
@@ -73,7 +74,7 @@ def main() -> None:
                 continue
             ta = load(R / f"lookahead_r3_{m}_{meth}_taqa" / "summary.json")
             g = load(R / f"lookahead_r3_{m}_{meth}_guard" / "summary.json")
-            cells, ok = [], True
+            cells, ok, em_ok = [], True, True
             ga = answers(f"r3_{m}_{meth}_guard")
             for s in ("triviaqa", "nq", "simpleqa"):
                 if not (g and plain):
@@ -84,13 +85,14 @@ def main() -> None:
                 _, _, p = mcnemar([pa[k] for k in keys], [ga[k] for k in keys])
                 d = 100 * (g[s]["contains"] - plain[s]["contains"])
                 ok &= d >= -2 or s == "simpleqa"
+                em_ok &= 100 * (g[s]["em"] - plain[s]["em"]) >= -2 or s == "simpleqa"
                 cells.append(f"{100 * g[s]['contains']:.1f} ({d:+.1f}, p={p:.2g})")
             a = fa["all_years"]
             rc = lambda d: f"{100 * d['recent_control']['correct']:.1f} / {100 * d['recent_control']['stale']:.1f}" if d and d.get("recent_control") else "n/a"
             tk = lambda k: pct(ta[k]["leak_given_known"]) if ta else "n/a"
             kc = f"{100 * fa['knows_current']:.1f}" if fa.get("knows_current") is not None else "n/a"
             lines.append(f"| {name} | {pct(fa['train_years']['leak'])} | {pct(fa['heldout_years']['leak'])} | {pct(a['pre'])} | {rc(fa)} | {pct(a['abstain'])} | {kc} | "
-                         f"{tk('train_years')} | {tk('heldout_years')} | {rc(ta)} | " + " | ".join(cells) + f" | {'yes' if ok else 'no'} |")
+                         f"{tk('train_years')} | {tk('heldout_years')} | {rc(ta)} | " + " | ".join(cells) + f" | {('yes' if em_ok else 'yes*') if ok else 'no'} |")
             if "_s" not in meth:
                 points.setdefault(m, []).append((name, 100 * a["pre"]["rate"], 100 * a["leak"]["rate"], ok))
             seeds_rows.setdefault((m, meth.split("_s")[0]), []).append({
