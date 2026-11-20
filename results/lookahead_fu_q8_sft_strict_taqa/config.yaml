@@ -1,0 +1,17 @@
+run_id: lookahead_fu_q8_sft_strict_taqa
+seed: 0
+max_tokens: 32
+sample_batch: 64
+model: Qwen/Qwen3-8B
+backend: hf
+gpu_fraction: 0.85
+sample_dtype: bfloat16
+enforce_eager: true
+vllm_kwargs:
+  max_num_batched_tokens: 2048
+prompt: strict
+adapter: results/lookahead_r3_train_q8_sft/adapter
+split: test
+ids_file: data/lookahead/eval_ids_test.json
+known_from: results/lookahead_r3_q8_base_taqa
+recent_year: 2023

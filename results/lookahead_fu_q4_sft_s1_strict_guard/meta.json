@@ -1,0 +1,7 @@
+{
+ "command": "uv run python scripts/guardrail_lookahead.py configs/lookahead/followup/fu_q4_sft_s1_strict_guard.yaml",
+ "commit": "8fe9a68",
+ "started": "2026-11-19 23:01:31",
+ "config": "configs/lookahead/followup/fu_q4_sft_s1_strict_guard.yaml",
+ "finished": "2026-11-19 23:06:01"
+}

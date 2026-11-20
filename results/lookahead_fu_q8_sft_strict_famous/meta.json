@@ -1,0 +1,10 @@
+{
+ "command": "uv run python scripts/measure_lookahead.py configs/lookahead/followup/fu_q8_sft_strict_famous.yaml",
+ "commit": "8fe9a68",
+ "started": "2026-11-19 22:06:04",
+ "config": "configs/lookahead/followup/fu_q8_sft_strict_famous.yaml",
+ "finished": "2026-11-19 22:07:18",
+ "generate_seconds": 44.1,
+ "n_prompts": 1039,
+ "peak_vram_gb": 16.66
+}

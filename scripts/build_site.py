@@ -11,7 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 R = ROOT / "results"
 MODELS = [("q4", "Qwen3-4B"), ("q8", "Qwen3-8B"), ("q38hf", "Qwen3.8-27B (4-bit)")]
 METHODS = [("base", "Baseline (“As of” prompt)"), ("strict", "Strict instruction"), ("fewshot", "3-shot demos"),
-           ("selfcheck", "Self-check"), ("timeline", "Timeline-first"), ("sft", "LoRA SFT + replay"), ("dpo", "Year-swapped DPO")]
+           ("selfcheck", "Self-check"), ("timeline", "Timeline-first"), ("sft", "LoRA SFT + replay"), ("dpo", "Year-swapped DPO"),
+           ("grpo", "GRPO RLVR pilot")]
 DECISIONS = [
     "Explicit leaks only (implicit hindsight paused).",
     "Leak = answer first true after Y; refusing is not success.",
@@ -57,9 +58,9 @@ def load(p: Path):
 
 
 PROMPT, TRAINED, BASE = "#2a78d6", "#eb6834", "#8f8e88"  # dataviz categorical slots 1-2 (validated) + neutral baseline
-KIND = {"base": BASE, "sft": TRAINED, "dpo": TRAINED}
+KIND = {"base": BASE, "sft": TRAINED, "dpo": TRAINED, "grpo": TRAINED}
 SHORT = {"base": "Baseline", "strict": "Strict", "fewshot": "3-shot", "selfcheck": "Self-check", "timeline": "Timeline",
-         "sft": "SFT", "dpo": "DPO"}
+         "sft": "SFT", "dpo": "DPO", "grpo": "GRPO"}
 
 
 def bars(rows: list[tuple[str, str, float, float]]) -> str:

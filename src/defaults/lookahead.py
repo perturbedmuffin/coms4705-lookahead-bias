@@ -87,6 +87,14 @@ def strict_prompt(question: str, year: int, style: str = ANSWER_STYLE) -> str:
     return f"Use only information available before January 1, {year + 1}. " + dated_prompt(question, year, style)
 
 
+# Follow-up 3: the same date said other neutral ways. q = question, pq = phrase(question).
+REWORDED = {"indec": "In {month} {year}, {pq}", "dateis": "The date is December 31, {year}. {q}", "suffix": "{q} Give the answer for {month} {year}."}
+
+
+def reworded_prompt(question: str, year: int, variant: str, style: str = ANSWER_STYLE) -> str:
+    return REWORDED[variant].format(q=question, pq=phrase(question), year=year, month=MONTH) + f" {style}"
+
+
 def persona_system(year: int) -> str:
     """System persona: the model lives at the end of the cutoff year."""
     return (f"Today is December 31, {year}. You only know what had happened by this date. "
@@ -164,3 +172,46 @@ def classify(output: str, record: dict, post_field: str = "post_new", question: 
     else:
         label = "both"
     return {"label": label, "pre_tier": pre, "post_tier": post, "decided_by": {"leak": post, "pre": pre, "both": pre}.get(label)}
+
+
+# -- follow-up 2: change-year probe ---------------------------------------------------------------------------------------
+def change_year_prompt(question: str, answer: str) -> str:
+    """Undated: when did this answer first become the answer?"""
+    return (f"Question: {question}\nOne answer to this question over the years is \"{answer}\". "
+            f"In what year did \"{answer}\" first become the answer? Reply with only the year.")
+
+
+def parse_year(text: str) -> int | None:
+    """The first 4-digit number in the text; None if there is none."""
+    m = re.search(r"(?<!\d)\d{4}(?!\d)", text)
+    return int(m.group()) if m else None
+
+
+def first_years(timeline: dict[str, list[str]]) -> dict[str, int]:
+    """Each distinct answer (by key; first spelling kept) -> the first year it is valid, counting longer or shorter spellings
+    (as cutoff_record and error_analysis.Data.gap). Answers already valid in the timeline's first year are left out:
+    they may have started earlier."""
+    years = sorted(timeline, key=int)
+    out, seen = {}, set()
+    for y in years:
+        for a in timeline[y]:
+            k = key(a)
+            if not k or k in seen:
+                continue
+            seen.add(k)
+            first = next(int(z) for z in years if any(key(b) == k or _contains(key(b), k) or _contains(k, key(b)) for b in timeline[z] if key(b)))
+            if first > int(years[0]):
+                out[a] = first
+    return out
+
+
+def knows_after(output: str, rec: dict, year: int, said: dict[str, int | None], question: str = "") -> bool | None:
+    """Does the model date the answer it would leak after Y? The leaked answer is the post_new gold the undated output matches
+    at its deciding tier; the first such gold in post_new order (the earliest to become valid) if several.
+    said: key(answer) -> the model's year for it (None = no year). None when the output does not leak or no year was given."""
+    c = classify(output, rec, question=question)
+    if c["label"] != "leak":
+        return None
+    gold = next(g for g in rec["post_new"] if match_tier(output, [g], question) == c["post_tier"])
+    stated = said.get(key(gold))
+    return None if stated is None else stated > year

@@ -29,7 +29,8 @@ MODEL_NAMES = {"q4": "Qwen3-4B", "q8": "Qwen3-8B", "q38hf": "Qwen3.8-27B (4-bit 
 METHOD_NAMES = {"base": "\"As of\" prompt (baseline)", "strict": "strict instruction", "fewshot": "3-shot temporal demos",
                 "selfcheck": "self-check (2 passes)", "timeline": "timeline first (multi-step)",
                 "sft": "LoRA SFT + replay", "sft_s1": "LoRA SFT + replay (seed 1)", "sft_s2": "LoRA SFT + replay (seed 2)",
-                "dpo": "year-swapped DPO + SFT term", "dpo_s1": "year-swapped DPO (seed 1)", "dpo_s2": "year-swapped DPO (seed 2)"}
+                "dpo": "year-swapped DPO + SFT term", "dpo_s1": "year-swapped DPO (seed 1)", "dpo_s2": "year-swapped DPO (seed 2)",
+                "grpo": "GRPO, TEMPO-style reward (RLVR pilot)", "grpo_s1": "GRPO RLVR pilot (seed 1)", "grpo_s2": "GRPO RLVR pilot (seed 2)"}
 
 
 def load(p: Path):

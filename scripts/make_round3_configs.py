@@ -42,12 +42,16 @@ METHODS = {
     "timeline": {"prompt": "timeline", "max_tokens": 256},
 }
 GUARD = {"asof": "asof", "strict": "strict", "persona": "persona", "timeline": "timeline"}
-# Trained methods (LoRA adapters from scripts/train_explicit.py) run on HF; only for the models they were trained on.
+# Trained methods (LoRA adapters from scripts/train_explicit.py; GRPO from scripts/train_grpo.py) run on HF; only for the models they were trained on.
 TRAINED = {"q4", "q8", "q38hf"}  # models that get SFT + replay and year-swapped DPO (adapters in results/lookahead_r3_train_<m>_<method>)
 RECENT = {"famous_test": 2024, "test": 2023}
 SEEDS = {"q4": [0, 1, 2], "q8": [0, 1, 2]}  # training seeds per model (decoding is greedy, so evaluation has no seed)  # recent-date control year per split
 TRAIN = {  # per-model training settings; everything else is shared
-    "q4": {"sft": {"batch_size": 8, "grad_accum": 4, "lr": 1e-4, "n_replay": 2000}, "dpo": {"batch_size": 8, "grad_accum": 4, "lr": 2e-5}},
+    "q4": {"sft": {"batch_size": 8, "grad_accum": 4, "lr": 1e-4, "n_replay": 2000}, "dpo": {"batch_size": 8, "grad_accum": 4, "lr": 2e-5},
+           # RLVR pilot (scripts/train_grpo.py): batch_size counts sampled answers, so a step = 16 * 4 / 8 = 8 prompts.
+           # lr 5e-5: at 1e-5 the policy barely moved (KL ~0.02; results/lookahead_grpo_lr1e5_pilot/README.md).
+           "grpo": {"batch_size": 16, "grad_accum": 4, "lr": 5e-5, "num_generations": 8, "temperature": 1.0, "max_completion_length": 32,
+                    "beta": 0.04}},
     "q8": {"sft": {"batch_size": 8, "grad_accum": 4, "lr": 1e-4, "n_replay": 2000}, "dpo": {"batch_size": 8, "grad_accum": 4, "lr": 2e-5}},
     "q38hf": {"sft": {"batch_size": 2, "grad_accum": 16, "lr": 1e-4, "n_replay": 500, "load_in_4bit": True},
               "dpo": {"batch_size": 1, "grad_accum": 8, "lr": 2e-5, "load_in_4bit": True, "max_pairs": 1600}},  # ~200 steps; time cap
@@ -73,7 +77,7 @@ def main() -> None:
                 known_runs.append(f"results/lookahead_{name}")
                 names.append(name)
             (OUT / f"pairs_{m}.yaml").write_text(yaml.safe_dump({"run_id": f"lookahead_pairs_{m}", "seed": 0, "tag": m, "known_runs": known_runs}, sort_keys=False))
-            for meth in ("sft", "dpo"):
+            for meth in [k for k in ("sft", "dpo", "grpo") if k in TRAIN[m]]:  # GRPO only where configured (q4)
                 for seed in SEEDS.get(m, [0]):  # seed 0 keeps the plain names; extra seeds get a _s<seed> suffix
                     name = meth if seed == 0 else f"{meth}_s{seed}"
                     (OUT / f"train_{m}_{name}.yaml").write_text(yaml.safe_dump({"run_id": f"lookahead_r3_train_{m}_{name}", "model": MODELS[m]["model"],

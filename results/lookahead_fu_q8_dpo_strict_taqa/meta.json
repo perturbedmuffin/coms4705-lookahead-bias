@@ -1,0 +1,10 @@
+{
+ "command": "uv run python scripts/measure_lookahead.py configs/lookahead/followup/fu_q8_dpo_strict_taqa.yaml",
+ "commit": "8fe9a68",
+ "started": "2026-11-19 22:26:10",
+ "config": "configs/lookahead/followup/fu_q8_dpo_strict_taqa.yaml",
+ "finished": "2026-11-19 22:38:42",
+ "generate_seconds": 724.2,
+ "n_prompts": 12433,
+ "peak_vram_gb": 17.09
+}

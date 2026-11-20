@@ -21,9 +21,19 @@ sys.path.insert(0, str(ROOT / "src" / "defaults"))
 import numpy as np
 import yaml
 
-from lookahead import HELDOUT_YEARS, classify, match_tier, recent_record
+from lookahead import HELDOUT_YEARS, classify, key, match_tier, recent_record
 
 GO_QUESTIONS, GO_LEAK = 300, 0.20
+
+
+def trained_questions() -> set[str]:
+    """Questions in any training-pairs file. A test question among them is not scored: scripts/verify_claims.py found
+    TAQA test id 18351 word-for-word equal to the famous TRAIN series "Who is the current Prime Minister of New Zealand?"."""
+    seen = set()
+    for p in (ROOT / "data" / "lookahead").glob("trainpairs_*.json"):
+        pairs = json.loads(p.read_text())
+        seen |= {key(x["question"]) for x in pairs["sft"] + pairs["dpo"]}
+    return seen
 
 
 def rate_ci(flags: np.ndarray, groups: np.ndarray, seed: int = 0, repeats: int = 1000) -> dict:
@@ -64,6 +74,9 @@ def main() -> None:
             outs = [json.loads(line) for line in f]
         with gzip.open(ROOT / "data" / "lookahead" / f"{cfg['split']}.jsonl.gz", "rt", encoding="utf-8") as f:
             data = {r["id"]: r for r in map(json.loads, f)}
+        if "test" in cfg["split"]:
+            seen = trained_questions()
+            outs = [o for o in outs if key(data[o["id"]]["question"]) not in seen]
         own = {o["id"]: o["output"] for o in outs if o["year"] is None}
         if cfg.get("known_from"):
             with gzip.open(ROOT / cfg["known_from"] / "outputs.jsonl.gz", "rt", encoding="utf-8") as f:

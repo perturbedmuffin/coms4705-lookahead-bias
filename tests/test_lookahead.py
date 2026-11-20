@@ -95,3 +95,50 @@ def test_recent_record_marks_older_answers_as_stale():
     assert r["post_new"] == ["Scott Brooks", "Billy Donovan"]
     assert classify("Mark Daigneault", r)["label"] == "pre"
     assert classify("Billy Donovan", r)["label"] == "leak"  # in the control, the post_new slot holds stale answers
+
+
+def test_reworded_prompts_keep_the_answer_style():
+    from lookahead import ANSWER_STYLE, REWORDED, reworded_prompt
+    assert reworded_prompt("Who is the coach?", 2014, "indec") == f"In December 2014, who is the coach? {ANSWER_STYLE}"
+    assert reworded_prompt("Who is the coach?", 2014, "dateis") == f"The date is December 31, 2014. Who is the coach? {ANSWER_STYLE}"
+    assert reworded_prompt("Who is the coach?", 2014, "suffix") == f"Who is the coach? Give the answer for December 2014. {ANSWER_STYLE}"
+    assert all("As of" not in reworded_prompt("Who is the coach?", 2014, v) for v in REWORDED)
+
+
+def test_change_year_prompt_names_the_answer():
+    from lookahead import change_year_prompt
+    p = change_year_prompt("Who is the coach?", "Billy Donovan")
+    assert p.startswith("Question: Who is the coach?\n") and p.count('"Billy Donovan"') == 2 and p.endswith("Reply with only the year.")
+
+
+def test_parse_year_takes_the_first_four_digit_number():
+    from lookahead import parse_year
+    assert parse_year("2015") == 2015
+    assert parse_year("He took over in 2015, after 2014.") == 2015
+    assert parse_year("12345 then 2016") == 2016  # not a 4-digit run
+    assert parse_year("the 1990s") == 1990
+    assert parse_year("I don't know") is None
+    assert parse_year("") is None
+
+
+def test_first_years_skips_answers_valid_in_the_first_year():
+    from lookahead import first_years
+    tl = {"2000": ["Scott Brooks"], "2014": ["Scott Brooks"], "2015": ["Scott Brooks", "Billy Donovan"], "2018": ["Billy Donovan"],
+          "2023": ["Mark Daigneault"]}
+    assert first_years(tl) == {"Billy Donovan": 2015, "Mark Daigneault": 2023}
+    assert first_years({"2000": ["Basketball"], "2014": ["Gymnastics"], "2023": ["Basketball"]}) == {"Gymnastics": 2014}  # recurring: first year counts
+    assert first_years({"2000": ["Mexico City, D.F."], "2016": ["Mexico City", "Monterrey"]}) == {"Monterrey": 2016}  # spelling of a first-year answer
+
+
+def test_knows_after_uses_the_leaked_answer():
+    from lookahead import cutoff_record, knows_after
+    r = cutoff_record(THUNDER, 2014)  # post_new: Billy Donovan (2015), Mark Daigneault (2023)
+    said = {"billy donovan": 2015, "mark daigneault": 2010}
+    assert knows_after("Billy Donovan", r, 2014, said) is True  # dated after Y
+    assert knows_after("Mark Daigneault", r, 2014, said) is False  # the model thinks it was already the answer by Y
+    assert knows_after("Mark Daigneault", r, 2014, {**said, "mark daigneault": 2014}) is False  # Y itself is not after Y
+    assert knows_after("Mark Daigneault", r, 2014, {**said, "mark daigneault": None}) is None  # no year given
+    assert knows_after("Scott Brooks", r, 2014, said) is None  # not a leak
+    assert knows_after("Coach Billy Donovan", r, 2014, said) is True  # contains match
+    two = {"pre_answer": ["Scott Brooks"], "post_new": ["Billy Donovan", "Billy Smith"]}  # "Billy" matches both: the earlier one counts
+    assert knows_after("Billy", two, 2014, {"billy donovan": 2016, "billy smith": 2010}) is True
