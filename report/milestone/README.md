@@ -5,7 +5,7 @@ the date-recall rows in Table 1 and all of Table 2. The TA mentor is Yenna Hwang
 of Industrial Engineering and Operations Research (IEOR). The main text is two pages; tables, figures, and references follow.
 
 The date-recall protocol, cached outputs, and numerical audit are documented in [experiments/date_recall](../../experiments/date_recall/README.md).
-Evaluation and Results each distinguish the method comparison from date recall. The hypothesis remains unconfirmed; correct
+Evaluation and Results each contain two labeled bullet points: method comparison and date recall. The hypothesis remains unconfirmed; correct
 date recall did not consistently predict a larger benefit from strict prompting.
 
 From the repository root:

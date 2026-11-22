@@ -16,6 +16,19 @@
 \usepackage{xcolor}
 \usepackage{xparse}
 \newcommand{\added}[1]{\textcolor{red}{#1}}
+\newenvironment{experimentitems}{%
+  \setlength{\parskip}{0pt}%
+  \begin{list}{\textcolor{red}{\textbullet}}{%
+    \setlength{\leftmargin}{0.9em}%
+    \setlength{\labelwidth}{0.55em}%
+    \setlength{\labelsep}{0.35em}%
+    \setlength{\topsep}{0pt}%
+    \setlength{\partopsep}{0pt}%
+    \setlength{\itemsep}{0pt}%
+    \setlength{\parsep}{0pt}%
+  }%
+}{\end{list}}
+
 
 \newif\ifshowinstructions
 \showinstructionstrue
@@ -110,15 +123,21 @@ Asked ``As of December 2014, who is the US President?'', a model should say Bara
 
 \paragraph{Data.} \textbf{TAQA} \cite{zhao2024setclock}: dropping questions with a year, another split's page title or no answer change leaves 9,862/918/8,750 train/dev/test questions, disjoint by page; we test on 1,808. \textbf{Famous events} (ours): 124 office-holder and event series from Wikidata \cite{vrandecic2014wikidata}, checked against Wikipedia; 62 test series give 915 question--year pairs ($Y$ = 2005--2021), 94 in the never-trained held-out years 2015 and 2020. \textbf{Training pairs} (4B/8B/27B): 1,793/2,288/1,763 for SFT (4B: 567 famous, 1,226 of 28,122 TAQA candidates) and 5,510/5,598/5,624 for DPO. \textbf{Guardrails}: 1,000 TriviaQA \cite{joshi2017triviaqa}, NQ-Open \cite{kwiatkowski2019nq,lee2019latent} and SimpleQA \cite{wei2024simpleqa} questions each. \added{We sampled 62 famous and 200 TAQA questions before generation for the date-recall analysis, giving 186 and 594 dated pairs.}
 
-\paragraph{\added{Evaluation: method comparison.}} We report leak rate and year-$Y$ accuracy (95\% bootstrap CIs) over famous test pairs and TAQA \emph{known pairs}, where the base model's undated answer is the later fact. \added{SFT, DPO, and GRPO are evaluated with the baseline ``As of'' prompt. Recent-date controls and undated questions check whether a method simply prefers older answers; abstentions remain in all rates.} Exact McNemar tests \cite{mcnemar1947} compare methods with the baseline. Guardrails pass if TriviaQA and NQ accuracy (vs.\ plain questions) each drop $\le$ 2 points. Spot-checks found 0/40 famous and 3/19 decidable TAQA label errors.
+\noindent\added{\textbf{Evaluation.}}
+\begin{experimentitems}
+\item \added{\textbf{Method comparison.}} We report leak rate and year-$Y$ accuracy (95\% bootstrap CIs) over famous test pairs and TAQA \emph{known pairs}, where the base model's undated answer is the later fact. \added{SFT, DPO, and GRPO are evaluated with the baseline ``As of'' prompt. Recent-date controls and undated questions check whether a method simply prefers older answers; abstentions remain in all rates.} Exact McNemar tests \cite{mcnemar1947} compare methods with the baseline. Guardrails pass if TriviaQA and NQ accuracy (vs.\ plain questions) each drop $\le$ 2 points. Spot-checks found 0/40 famous and 3/19 decidable TAQA label errors.
 
-\added{\textbf{Evaluation: date recall.} For 4B/8B, strict removed a larger share of held-out famous-event leaks than of known TAQA leaks (Table~\ref{tab:main}), perhaps because models recall famous-event dates more often. Answering ``2015'' to ``When did Pichai become Google CEO?'' should rule him out for 2014. A cutoff reminder may help apply that date, but does not name the 2014 CEO. We hypothesized that prompting helps models apply existing temporal knowledge, but cannot reliably supply missing facts. We compared strict's leak reduction when two differently worded start-year probes were both correct versus both wrong. Every question received both historical prompts in fresh contexts without probe replies.}
+\item \added{\textbf{Date recall.} For 4B/8B, strict removed a larger share of held-out famous-event leaks than of known TAQA leaks (Table~\ref{tab:main}), perhaps because models recall famous-event dates more often. Answering ``2015'' to ``When did Pichai become Google CEO?'' should rule him out for 2014. A cutoff reminder may help apply that date, but does not name the 2014 CEO. We hypothesized that prompting helps models apply existing temporal knowledge, but cannot reliably supply missing facts. We compared strict's leak reduction when two differently worded start-year probes were both correct versus both wrong. Every question received both historical prompts in fresh contexts without probe replies.}
+\end{experimentitems}
 
 \paragraph{Experimental details.} Qwen3-4B/8B \cite{qwen3} run in bf16, Qwen3.8-27B \cite{qwen38} in 4-bit NF4; greedy decoding, thinking off, $\le$ 32 new tokens (256 for timeline-first). \added{Training settings and runtimes follow Table~\ref{tab:main}. Date recall uses FP16 for 4B/8B, with 64 answer and 12 probe tokens.}
 
-\paragraph{\added{Results: method comparison}} (Table~\ref{tab:main}, Figure~\ref{fig:ci}). \added{Baseline TAQA leakage is 49.0\% for 4B and 51.7\% for 8B; DatedGPT's pre-cutoff-only training keeps leakage below 1\% \cite{yan2026datedgpt}. Strict more than halves held-out famous-event leaks for 4B and 8B ($p=0.008,0.031$), but 8B loses accuracy. SFT and DPO reduce TAQA leakage in every 4B/8B seed, including held-out years ($p<0.001$). SFT preserves accuracy and guardrails. DPO reduces leakage more, but lowers famous-event accuracy for 4B/8B. Its drop in 4B recent-date accuracy (41.9\% to 36.6\%) suggests a preference for older answers. GRPO, our 4B RLVR pilot, cuts famous training-year leakage by 3.5 points ($p\leq0.03$, all seeds) and TAQA leakage by 4.3 points (significant in two of three seeds). It preserves accuracy, recent-date accuracy, and guardrails; training leakage also falls (Figure~\ref{fig:train}c). Timeline-first trades accuracy for lower leakage. Only 38.5\% of avoided famous-event leaks and 13.4\% of TAQA leaks become correct answers; most become other errors. These prompting and DPO results agree with prior work \cite{gao2025rewind,ding2026tcft}.}
+\noindent\added{\textbf{Results.}}
+\begin{experimentitems}
+\item \added{\textbf{Method comparison}} (Table~\ref{tab:main}, Figure~\ref{fig:ci}). \added{Baseline TAQA leakage is 49.0\% for 4B and 51.7\% for 8B; DatedGPT's pre-cutoff-only training keeps leakage below 1\% \cite{yan2026datedgpt}. Strict more than halves held-out famous-event leaks for 4B and 8B ($p=0.008,0.031$), but 8B loses accuracy. SFT and DPO reduce TAQA leakage in every 4B/8B seed, including held-out years ($p<0.001$). SFT preserves accuracy and guardrails. DPO reduces leakage more, but lowers famous-event accuracy for 4B/8B. Its drop in 4B recent-date accuracy (41.9\% to 36.6\%) suggests a preference for older answers. GRPO, our 4B RLVR pilot, cuts famous training-year leakage by 3.5 points ($p\leq0.03$, all seeds) and TAQA leakage by 4.3 points (significant in two of three seeds). It preserves accuracy, recent-date accuracy, and guardrails; training leakage also falls (Figure~\ref{fig:train}c). Timeline-first trades accuracy for lower leakage. Only 38.5\% of avoided famous-event leaks and 13.4\% of TAQA leaks become correct answers; most become other errors. These prompting and DPO results agree with prior work \cite{gao2025rewind,ding2026tcft}.}
 
-\added{\textbf{Results: date recall.} Strict helped the date-correct group more for 4B, but less for 8B and 27B (Table~\ref{tab:diagnostic-probes}). All three confidence intervals include zero, so neither group has an established advantage. TAQA's correct-date group has only one question for 4B, one for 8B, and six for 27B. The 8B model recalled Pichai's 2015 start but named him for 2014 under both prompts. The 4B model misdated Newsom's start, but strict correctly named Schwarzenegger as California's governor in 2008 (Table~\ref{tab:diagnostic-probes}). Correct dates do not guarantee correct historical answers; wrong dates do not rule them out. Our hypothesis remains unconfirmed.}
+\item \added{\textbf{Date recall.} Strict helped the date-correct group more for 4B, but less for 8B and 27B (Table~\ref{tab:diagnostic-probes}). All three confidence intervals include zero, so neither group has an established advantage. TAQA's correct-date group has only one question for 4B, one for 8B, and six for 27B. The 8B model recalled Pichai's 2015 start but named him for 2014 under both prompts. The 4B model misdated Newsom's start, but strict correctly named Schwarzenegger as California's governor in 2008 (Table~\ref{tab:diagnostic-probes}). Correct dates do not guarantee correct historical answers; wrong dates do not rule them out. Our hypothesis remains unconfirmed.}
+\end{experimentitems}
 
 \section{Future Work}
 \added{By Dec 17, we will test longer GRPO training, mode-separation ablations, strict prompting with adapters, and reworded dates. We will also validate the probes, test supplied dates, check exact-match guardrails, and finish the error analysis. Implicit hindsight remains a stretch goal \cite{jia2026hindsight}. Since the proposal, 27B QLoRA and seeds are complete; DPO uses all training-year pairs after nearest-year training failed.}
