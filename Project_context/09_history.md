@@ -8,3 +8,4 @@
 - 11-10 Qwen3.8-27B done (all methods + QLoRA SFT/DPO); timeline-first guardrail rerun last.
 - 11-19 Milestone drafted (`report/milestone/`); GRPO pilot built and queued; error analysis + paired tests; claim check found 1 train/test overlap (fixed in scoring); label spot-check.
 - 11-19 GRPO pilot done (lr 5e-5, 3 seeds; queue 18:18-20:55); milestone updated (Table 1 row, Fig. 2c, Results sentence), every number re-checked, text fits 2 pages by ~1 line (estimate).
+- 11-22 TA feedback answered on top of Jae's PRs #1-#2 (branch milestone-feedback, bold red); results page (results/site/overview.html) redesigned around input -> output; Overleaf zip at top level; not compiled (no TeX).
