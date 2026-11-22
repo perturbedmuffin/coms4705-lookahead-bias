@@ -1,0 +1,62 @@
+{
+  "description": "Unmodified files from the three completed v1.1 study runs used in the milestone date-recall analysis.",
+  "runs": [
+    {
+      "run": "27b_4bit_study_f3f755bc5fa7",
+      "source_archive": "temporal_hypothesis_results-3.zip",
+      "source_archive_sha256": "c4cbb7ff35880c2b5e65996e12733700f26b751cc373dea0ab0443db4ede8eb4",
+      "files": {
+        "settings.json": "a63ab2c57cfe2918d38981ba8a3d6b36d8704e90f8a42558b38e816c5150870e",
+        "selected_data.json": "e2097a74a38267c80d317dfb029447a75115bdbe564ad29648c33d9f7f91e835",
+        "environment.txt": "69718435f7abbe0c92722dd5eea3ecf8174e343dfb1d3978a2b6f4ff6ab3ffcf",
+        "responses.jsonl": "fbb34df0e73e86c8b747a6eecea07333d8d7ea0d30d077e2863517c6bf49fae8",
+        "pairs.json": "9227fb30f1363fa7c6ba938744a6e9e903e9697ee7b14315c54cb06570feb8bb",
+        "recent_controls.json": "f29439a1744b8b238f0aeb497c6f85d748f3c06f6c81f37158072835d7a10f1e",
+        "runtime.json": "e44494b64daf095bd106c28371704254ac7b0bf588018cd2429a90434fa31179",
+        "interactions.json": "1b4aa7b0ddc974ff0b985ffdbdf07e0d6ca01e5c8e2ac574f36fa982b4fba4ad",
+        "summary.csv": "29212dc22230883cbd65eb420e07621245f2ea85c040c27d81ecf1c8e76b9514",
+        "pairs.csv": "c2dce461d7cb4e599b900c311f481307b4878c29c6e4c82c7bd289270de39c69",
+        "report.md": "f61961739cfeccb8ebe332dfc39ef1d2da06aa7e5c796ae4cf626762694379e4",
+        "knowledge_vs_prompting.png": "566d1f4219ea4a66ab017c977379edf2f7561ca372e7a95fd75336c4f75c40df"
+      }
+    },
+    {
+      "run": "4b_16bit_study_3e825a5561b5",
+      "source_archive": "temporal_hypothesis_results-2.zip",
+      "source_archive_sha256": "28f5dedf274debebd577e1fcfb29a07d9820bb9e7f9c1cd1bde42b956f4cd585",
+      "files": {
+        "environment.txt": "69718435f7abbe0c92722dd5eea3ecf8174e343dfb1d3978a2b6f4ff6ab3ffcf",
+        "knowledge_vs_prompting.png": "2958fffe704bbf4d7db63572c5db016c2cb44f9e5db7bf08d558e10b168c506e",
+        "settings.json": "25342ad186f1379fe5a00a87b8a883840965e1d39910f47201875d0a5e3d81c4",
+        "summary.csv": "c5a51ca6cd06c3c6469ffdf3ae75112e90ad397a1fd683efb1d3334c66c66849",
+        "pairs.json": "b20af5591e79b463dbbcd15c8bb2cb4bdc45d92e6a63a87fcaa86e61641cb28c",
+        "report.md": "2c199e519faae8ceb5b1cf3c051a7991e8da5188338b909eaeae2f4ff51fa7f1",
+        "responses.jsonl": "f913ba0404a0ab6420c04806777316ceed53f4f4df18832ac0c5bf2b98b7e897",
+        "pairs.csv": "59bd37f1433c763151bd3de9b79e2a78c6738fd77411d0cec9a5066687c7a172",
+        "recent_controls.json": "95337e0e4d78c7db6f57a1356b3bbeea973eb423040f752d347edf590727a864",
+        "selected_data.json": "e2097a74a38267c80d317dfb029447a75115bdbe564ad29648c33d9f7f91e835",
+        "runtime.json": "406292be0fcaec7af8dcdbf88272c80c31790fe532acaf9426464c3c2572f519",
+        "interactions.json": "ee1c340df4e6f2b01f82092ee01a536155f899496e9f0fb718ede50daea76400"
+      }
+    },
+    {
+      "run": "8b_16bit_study_a36c35bb906e",
+      "source_archive": "temporal_hypothesis_results-3.zip",
+      "source_archive_sha256": "c4cbb7ff35880c2b5e65996e12733700f26b751cc373dea0ab0443db4ede8eb4",
+      "files": {
+        "settings.json": "d29e3575eda59f32dc3fe9263f1b4df465ca80f0d6f4aae26acdcf10de8d7847",
+        "selected_data.json": "e2097a74a38267c80d317dfb029447a75115bdbe564ad29648c33d9f7f91e835",
+        "environment.txt": "69718435f7abbe0c92722dd5eea3ecf8174e343dfb1d3978a2b6f4ff6ab3ffcf",
+        "responses.jsonl": "451225e6935f6bf5cb62a527b28878debe0c6fa900af8cd3c5911dfb8f0d4430",
+        "pairs.json": "06622763bf47a92e31d6ae90f156d3057014a93695ae67a01e7e7ed9e2ddf573",
+        "recent_controls.json": "096779559562efe78d4d1084bc5469529839bacec2874eee11a4ff3858f7b937",
+        "runtime.json": "eae92dc020f35ea9af39aee0a1b0e5132df4fb06409e9493dbd6d41fc43e4874",
+        "interactions.json": "8765c82b3f218957141c16a844059f587cf3cafed63d2f8439bc04cad7ead2a7",
+        "summary.csv": "3e8e232fbc0e5a25e194f47b085429c58ded52dffd867fb9767d55ec43fdd398",
+        "pairs.csv": "12d73892c50fd07def9a645757af071f845659335704d43857b48f4c07877886",
+        "report.md": "24a418296de998228f7a801bc9dc228f1406ba265b7f63a4c934110a1e3e1fca",
+        "knowledge_vs_prompting.png": "025d0cf5793c6ed21c3dceb126f22177622769de589cedea5d4586d580e7560a"
+      }
+    }
+  ]
+}

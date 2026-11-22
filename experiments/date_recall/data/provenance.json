@@ -1,0 +1,19 @@
+{
+  "repository": "https://github.com/perturbedmuffin/coms4705-lookahead-bias",
+  "snapshot_commit": "77fdfdc92a1b193a87d6f0ef3cd81a128514d340",
+  "dataset_source": "ROIM/temporal-alignment-qa",
+  "excluded_training_overlap": [
+    {
+      "dataset": "taqa",
+      "id": 18351
+    }
+  ],
+  "files": {
+    "famous.jsonl.gz": "af03b9d83ea03a831162980cf3498acdc0e574aede8aef2fafac5e717e84f23d",
+    "taqa.jsonl.gz": "24550515cd3ab486ad8f5e69ee2bcc5c237c9f8f97970b92b073128098c0f721"
+  },
+  "questions": {
+    "famous": 62,
+    "taqa": 1766
+  }
+}

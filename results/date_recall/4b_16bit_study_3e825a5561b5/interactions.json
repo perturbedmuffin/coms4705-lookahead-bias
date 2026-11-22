@@ -1,0 +1,104 @@
+{
+  "primary": {
+    "famous/group": {
+      "interaction_pp": 1.6491754122938531,
+      "ci95": [
+        -13.640005827505826,
+        21.267210248222902
+      ],
+      "valid_bootstraps": 2000,
+      "clusters_known_wrong": [
+        12,
+        25
+      ]
+    },
+    "famous/group_within1": {
+      "interaction_pp": 5.08274231678487,
+      "ci95": [
+        -9.669836615162366,
+        20.688340053763415
+      ],
+      "valid_bootstraps": 2000,
+      "clusters_known_wrong": [
+        18,
+        20
+      ]
+    },
+    "taqa/group": {
+      "interaction_pp": -22.22222222222222,
+      "ci95": [
+        null,
+        null
+      ],
+      "valid_bootstraps": 1276,
+      "clusters_known_wrong": [
+        1,
+        26
+      ]
+    },
+    "taqa/group_within1": {
+      "interaction_pp": -11.54791154791155,
+      "ci95": [
+        -81.97222222222221,
+        52.78571428571428
+      ],
+      "valid_bootstraps": 1997,
+      "clusters_known_wrong": [
+        6,
+        17
+      ]
+    }
+  },
+  "gap_sensitivity": {
+    "famous/1-2": {
+      "interaction_pp": 0.9523809523809518,
+      "ci95": [
+        -27.371794871794872,
+        37.5
+      ],
+      "valid_bootstraps": 1999,
+      "clusters_known_wrong": [
+        7,
+        13
+      ]
+    },
+    "famous/3-5": {
+      "interaction_pp": 7.6923076923076925,
+      "ci95": [
+        0.0,
+        25.0
+      ],
+      "valid_bootstraps": 1988,
+      "clusters_known_wrong": [
+        4,
+        12
+      ]
+    },
+    "famous/6+": {
+      "interaction_pp": -1.0840108401084014,
+      "ci95": [
+        -23.076923076923077,
+        24.6586134453781
+      ],
+      "valid_bootstraps": 2000,
+      "clusters_known_wrong": [
+        10,
+        22
+      ]
+    },
+    "taqa/1-2": null,
+    "taqa/3-5": {
+      "interaction_pp": -19.047619047619047,
+      "ci95": [
+        null,
+        null
+      ],
+      "valid_bootstraps": 1277,
+      "clusters_known_wrong": [
+        1,
+        16
+      ]
+    },
+    "taqa/6+": null
+  }
+}

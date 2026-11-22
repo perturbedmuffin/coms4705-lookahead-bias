@@ -1,0 +1,15 @@
+\begin{table}[t]
+\color{red}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrrrr}
+\toprule
+Dataset & Model & \shortstack{Pairs\\right/wrong} & \shortstack{Questions\\right/wrong} & \shortstack{Leak reduction\\dates right} & \shortstack{Leak reduction\\dates wrong} & \shortstack{Extra gain\\{}[95\% CI]} \\
+\midrule
+\input{diagnostic_probes.tex}
+\end{tabular}}
+\caption{We compare how much strict reduces leakage when both date probes are correct or both numeric replies are incorrect. All reductions are in percentage points. Extra gain subtracts the incorrect-date group's reduction from the correct-date group's; positive values favor our prediction. Eligible undated answers uniquely match a later gold fact with a clear annual start, without conditioning on dated baseline errors. We exclude mixed or unparseable replies. Intervals use 2,000 joint resamples of whole questions and are omitted for single-question groups. For example, 4B misdates Newsom's start to 2011 instead of 2019, but strict still corrects California's 2008 governor from Jerry Brown to Arnold Schwarzenegger. This is consistent with retained historical knowledge despite an incorrect date probe.}
+\label{tab:diagnostic-probes}
+\end{table}

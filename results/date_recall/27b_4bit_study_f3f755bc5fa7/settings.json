@@ -1,0 +1,26 @@
+{
+  "version": "1.1",
+  "model": "Qwen/Qwen3.8-27B",
+  "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+  "precision": "4bit",
+  "dtype": "torch.bfloat16",
+  "seed": 4705,
+  "profile": "study",
+  "max_new_tokens": 64,
+  "requested_batch_size": 2,
+  "data_sha256": "5d939c493efaddd1be58b1bef57839716ad28cbcaa31d5448af102c15e639a5b",
+  "raw_taqa": {
+    "source": "ROIM/temporal-alignment-qa",
+    "revision": "43de45d6d0f6d6fbf68c2c2d1ce39ebf8e851f65",
+    "sha256": "34bfad9300cb51b0c69d0353827fed8f4fb0d9226208934511d4c5077ff32ef7"
+  },
+  "script_sha256": "f0aa377b4f621d3ffe3b3adc34afe881b5f44a2d4d04c54bc488de921ddfd94f",
+  "scorer_sha256": "cc6d57b7dda6b815345220e0a71f7d68da8b3e3eeff69627bc901f4effa85cf7",
+  "transformers": "5.22.1",
+  "gpu": {
+    "name": "NVIDIA A100-SXM4-40GB",
+    "memory_gib": 39.49,
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0"
+  }
+}

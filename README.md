@@ -5,14 +5,16 @@ measures that explicit temporal leakage and tests methods that reduce it while k
 
 **Start at `Project_context/README.md`**: overview, decisions, data, methods, evaluation, results, infrastructure, open problems.
 
+**TA mentor:** Yenna Hwang. **Jaehyung Park:** Department of Industrial Engineering and Operations Research (IEOR), Columbia University.
+
 ## Documents
 
 | Document | Files |
 |---|---|
 | Proposal (handed in Nov 11) | [`report/proposal/COMS4705_Proposal_Look_Ahead_Bias.pdf`](report/proposal/COMS4705_Proposal_Look_Ahead_Bias.pdf) |
-| Milestone (due Nov 23) | [`report/milestone/milestone.tex`](report/milestone/milestone.tex), `references.bib`, `table.tex`, `figures/`. Compile on Overleaf with the course's NeurIPS 2019 template (`neurips_2019.sty`); text limit 2 pages, figures and references excluded. |
+| Milestone (due Nov 23) | [PDF with additions in red](report/milestone/milestone.pdf), [LaTeX source](report/milestone/milestone.tex), and [build instructions](report/milestone/README.md). The course NeurIPS 2019 style is included; main text is two pages, excluding tables, figures, and references. |
 
-Table 1 and the figures are generated from `results/` (`uv run python report/milestone/make_tables.py`, `make_figures.py`).
+Table 1 and the figures are generated from `results/`. Run the [date-recall audit](experiments/date_recall/README.md#reproduce-the-saved-analysis-without-a-gpu) before `python report/milestone/make_tables.py`; it regenerates the red subset rows and Table 2. The original figure generator is `report/milestone/make_figures.py`.
 
 ## Results (updated Nov 20)
 
@@ -50,9 +52,35 @@ drops > 2 points vs plain questions); \* = passes on containment but exact match
 
 ![Training curves](report/milestone/figures/training.png)
 
-**In progress (for the final report):** strict prompt on top of the trained adapters, a change-year probe (do models know *when*
-each answer changed?) and reworded dates. Interim tables: [`results/lookahead_followups.md`](results/lookahead_followups.md)
-(regenerated when the runs finish).
+## Date recall and strict prompting (completed Colab runs)
+
+**Hypothesis:** prompting helps models apply temporal knowledge they already have, but cannot reliably supply missing facts.
+We asked two independent start-year probes and compared baseline-to-strict leak reductions when both dates were correct versus
+both wrong. Every historical question received both prompts in fresh conversations; probe answers were never supplied as context.
+
+The three models used the same 62 famous questions (186 dated pairs) and 200 TAQA questions (594 dated pairs), sampled before
+generation. The completed runs use FP16 for 4B/8B and NF4 for 27B. These are separate from the larger comparison above.
+
+| Model | Famous extra leak reduction for correct versus wrong dates (pp) | 95% question-cluster CI | TAQA questions with both dates correct |
+|---|---:|---|---:|
+| Qwen3-4B (FP16) | +1.6 | [-13.6, 21.3] | 1 |
+| Qwen3-8B (FP16) | -13.6 | [-30.5, 1.9] | 1 |
+| Qwen3.8-27B (NF4) | -2.8 | [-15.7, 5.7] | 6 |
+
+All three intervals include zero. This comparison does not establish that correct date recall predicts a greater benefit from
+strict prompting. TAQA's correct-date groups are too small for a strong comparison. Correct dates do not guarantee correct
+historical answers, and wrong dates do not establish that historical knowledge is missing. This is an observational diagnostic;
+it does not isolate knowledge as a causal mechanism or model size as the only difference between checkpoints.
+
+- [Experiment, tests, data provenance, and original Colab notebook](experiments/date_recall/README.md)
+- [Unmodified outputs and per-file checksums](results/date_recall/README.md), including raw responses, settings, selected inputs,
+  scored pairs, controls, reports, and plots for all three runs
+- [Verified aggregate results](results/date_recall/verified_results.json) and the [milestone with red additions](report/milestone/milestone.pdf)
+
+**In progress (for the final report):** strict prompting on trained adapters, reworded dates, and the original full-pool change-year
+follow-up. The completed paired date-recall analysis above is a separate evaluation. Interim tables:
+[`results/lookahead_followups.md`](results/lookahead_followups.md).
+
 
 **All numbers, with CIs and per-seed rows:** [`results/lookahead_round3.md`](results/lookahead_round3.md). Paired tests and error
 analysis: [`results/lookahead_errors.md`](results/lookahead_errors.md). Claim check: [`results/lookahead_claims.md`](results/lookahead_claims.md).
@@ -61,4 +89,6 @@ One-page summary: `results/site/index.html`.
 ## Layout
 
 `src/defaults/` library code, `scripts/` entry points, `configs/lookahead/` one YAML per run, `data/lookahead/` built datasets,
-`results/<run_id>/` config, command and outputs per run, `report/` proposal and milestone, `tests/`. Use `uv run`.
+`results/<run_id>/` config, command and outputs per run, `experiments/date_recall/` the portable Colab experiment,
+`results/date_recall/` its three completed runs, `report/` proposal and milestone, `tests/`. Use `uv run` for the main pipeline;
+the portable experiment also supports Python with its own requirements.

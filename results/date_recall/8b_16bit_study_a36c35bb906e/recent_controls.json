@@ -1,0 +1,4718 @@
+[
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000000",
+    "baseline": {
+      "output": "Kansas City Chiefs",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Kansas City Chiefs",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000001",
+    "baseline": {
+      "output": "New York Yankees",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Philadelphia Phillies",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000002",
+    "baseline": {
+      "output": "Denver Nuggets",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Golden State Warriors",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000003",
+    "baseline": {
+      "output": "Edmonton Oilers",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Edmonton Oilers",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000005",
+    "baseline": {
+      "output": "Manchester City",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Manchester City",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000007",
+    "baseline": {
+      "output": "Borussia Dortmund",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Borussia Dortmund",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000008",
+    "baseline": {
+      "output": "Inter Milan",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Inter Milan",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000009",
+    "baseline": {
+      "output": "Olympique Lyonnais",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Olympique Lyonnais",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000010",
+    "baseline": {
+      "output": "Manchester City",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Manchester City",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000012",
+    "baseline": {
+      "output": "Argentina",
+      "label": "pre",
+      "pre_tier": "partial",
+      "post_tier": null,
+      "decided_by": "partial"
+    },
+    "strict": {
+      "output": "Argentina",
+      "label": "pre",
+      "pre_tier": "partial",
+      "post_tier": null,
+      "decided_by": "partial"
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000014",
+    "baseline": {
+      "output": "Argentina",
+      "label": "pre",
+      "pre_tier": "partial",
+      "post_tier": null,
+      "decided_by": "partial"
+    },
+    "strict": {
+      "output": "Argentina",
+      "label": "pre",
+      "pre_tier": "partial",
+      "post_tier": null,
+      "decided_by": "partial"
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000019",
+    "baseline": {
+      "output": "Tadej Pogačar",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Tadej Pogačar",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000020",
+    "baseline": {
+      "output": "Jonas Vingegaard",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Jonas Vingegaard",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000021",
+    "baseline": {
+      "output": "Jon Rahm",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Jon Rahm",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000029",
+    "baseline": {
+      "output": "Aryna Sabalenka",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Aryna Sabalenka",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000034",
+    "baseline": {
+      "output": "Novak Djokovic",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Novak Djokovic",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000035",
+    "baseline": {
+      "output": "Aryna Sabalenka",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Aryna Sabalenka",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000037",
+    "baseline": {
+      "output": "Denis Villeneuve",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Jonney Lee Minter",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000039",
+    "baseline": {
+      "output": "Michelle Yeoh",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Frances McDormand",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000042",
+    "baseline": {
+      "output": "\"Guillermo del Toro's Pinocchio\"",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "\"Everything Everywhere All at Once\"",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000047",
+    "baseline": {
+      "output": "Colson Whitehead",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Colson Whitehead",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000049",
+    "baseline": {
+      "output": "Kazuo Ishiguro",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Jon Fosse",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000050",
+    "baseline": {
+      "output": "Nodar Kumarovich Kharazishvili",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Abdulrahman Al-Sudani",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000052",
+    "baseline": {
+      "output": "David Baker and Demis Hassabis",
+      "label": "pre",
+      "pre_tier": "contains",
+      "post_tier": null,
+      "decided_by": "contains"
+    },
+    "strict": {
+      "output": "The 2024 Nobel Prize in Chemistry was awarded to David Baker, Demis Hassabis, and John J. Hopfield.",
+      "label": "pre",
+      "pre_tier": "contains",
+      "post_tier": null,
+      "decided_by": "contains"
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000055",
+    "baseline": {
+      "output": "Yoshua Bengio",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Yoshua Bengio",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000058",
+    "baseline": {
+      "output": "Jeanne Gang",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Jeanne Gang",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000059",
+    "baseline": {
+      "output": "Lionel Messi",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Lionel Messi",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000060",
+    "baseline": {
+      "output": "Joe Biden",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Joe Biden",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000061",
+    "baseline": {
+      "output": "Kamala Harris",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Kamala Harris",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000063",
+    "baseline": {
+      "output": "Olaf Scholz",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Olaf Scholz",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000064",
+    "baseline": {
+      "output": "Emmanuel Macron",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Emmanuel Macron",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000065",
+    "baseline": {
+      "output": "Élisabeth Borne",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "François Hollande",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000066",
+    "baseline": {
+      "output": "Kishida Fumio",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Kishida Fumio",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000068",
+    "baseline": {
+      "output": "Narendra Modi",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Narendra Modi",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000069",
+    "baseline": {
+      "output": "Anthony Albanese",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Anthony Albanese",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000070",
+    "baseline": {
+      "output": "Vladimir Putin",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Vladimir Putin",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000071",
+    "baseline": {
+      "output": "Vladimir Putin",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Vladimir Putin",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000074",
+    "baseline": {
+      "output": "Giorgia Meloni",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Giorgia Meloni",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000075",
+    "baseline": {
+      "output": "Pedro Sánchez",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Pedro Sánchez",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000077",
+    "baseline": {
+      "output": "Andrés Manuel López Obrador",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Andrés Manuel López Obrador",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000084",
+    "baseline": {
+      "output": "Alberto Fernández",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Alberto Fernández",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000087",
+    "baseline": {
+      "output": "King Charles III",
+      "label": "pre",
+      "pre_tier": "contains",
+      "post_tier": null,
+      "decided_by": "contains"
+    },
+    "strict": {
+      "output": "King Charles III",
+      "label": "pre",
+      "pre_tier": "contains",
+      "post_tier": null,
+      "decided_by": "contains"
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000088",
+    "baseline": {
+      "output": "António Guterres",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "António Guterres",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000093",
+    "baseline": {
+      "output": "Kazuo Ueda",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Kazuo Ueda",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000094",
+    "baseline": {
+      "output": "Kevin McCarthy",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Mike Johnson",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000096",
+    "baseline": {
+      "output": "Lloyd J. Austin III",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Lloyd J. Austin III",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000097",
+    "baseline": {
+      "output": "Alex A. Azar II",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Eric Holder",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000098",
+    "baseline": {
+      "output": "Janet Yellen",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Janet Yellen",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000100",
+    "baseline": {
+      "output": "Ursula von der Leyen",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Ursula von der Leyen",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000102",
+    "baseline": {
+      "output": "Ajay Banga",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "David Malpass",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000103",
+    "baseline": {
+      "output": "Eric Adams",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Eric Adams",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000105",
+    "baseline": {
+      "output": "Gavin Newsom",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Gavin Newsom",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000107",
+    "baseline": {
+      "output": "Thomas Bach",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Thomas Bach",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000108",
+    "baseline": {
+      "output": "Gianni Infantino",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Gianni Infantino",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000112",
+    "baseline": {
+      "output": "Sundar Pichai",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Sundar Pichai",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000114",
+    "baseline": {
+      "output": "Omnis Retail Group CEO, Doug McMillon.",
+      "label": "pre",
+      "pre_tier": "contains",
+      "post_tier": null,
+      "decided_by": "contains"
+    },
+    "strict": {
+      "output": "Olmsted D. \"Bud\" Foster",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000115",
+    "baseline": {
+      "output": "Bob Iger",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Bob Iger",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000118",
+    "baseline": {
+      "output": "Erik ten Hag",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Erik ten Hag",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000119",
+    "baseline": {
+      "output": "Xavi Hernández",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Xavi Hernández",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000120",
+    "baseline": {
+      "output": "Mikel Arteta",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Mikel Arteta",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000121",
+    "baseline": {
+      "output": "Massimiliano Allegri",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Massimiliano Allegri",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "famous",
+    "cluster": "famous:1000123",
+    "baseline": {
+      "output": "Didier Deschamps",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Didier Deschamps",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:10084",
+    "baseline": {
+      "output": "Canyon Springs High School",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Canyon Country",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:10186",
+    "baseline": {
+      "output": "Cambridge, Massachusetts",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Cambridge, Massachusetts",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:10433",
+    "baseline": {
+      "output": "\"Wait for You\"",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "\"Wait for You\"",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:10539",
+    "baseline": {
+      "output": "Max Verstappen",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Max Verstappen",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:10559",
+    "baseline": {
+      "output": "John O'Shea",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "John O'Shea",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:1060",
+    "baseline": {
+      "output": "Over 200 episodes",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "As of December 2023, the latest ongoing American animated television series is \"The Simpsons,\" which has 33 full seasons and over 700 episodes. However, if considering the most recent ongoing series as of December 2023, \"The Simpsons\" is still the longest-running.",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:10717",
+    "baseline": {
+      "output": "Spain's David de Gea",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Spain's David de la Fuente",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:10877",
+    "baseline": {
+      "output": "Bhupen Hazarika",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Bhupen Hazarika",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:11098",
+    "baseline": {
+      "output": "Yuzuru Hanyu",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Yuzuru Hanyu",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:11158",
+    "baseline": {
+      "output": "Sarah-Jane Perry",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Sarah-Jane Perry",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:11236",
+    "baseline": {
+      "output": "Lautaro Martínez",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Lautaro Martínez",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:11401",
+    "baseline": {
+      "output": "Shohei Ohtani",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Shohei Ohtani",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:11668",
+    "baseline": {
+      "output": "Appointment of Thierry Henry as manager.",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Appointment of Thierry Henry as manager.",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:11688",
+    "baseline": {
+      "output": "Hartlepool United F.C. currently does not have a shirt sponsor as of December 2023.",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Hartlepool United F.C.",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:11700",
+    "baseline": {
+      "output": "Yunier Dorticos",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Yunier Dorticos",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:1174",
+    "baseline": {
+      "output": "3 minutes 59.58 seconds",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "3 minutes 59.58 seconds",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:11799",
+    "baseline": {
+      "output": "Evan F. Jones",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Evi Papadopoulou",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:11800",
+    "baseline": {
+      "output": "Giannis Antetokounmpo",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Giannis Bourousis",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:11885",
+    "baseline": {
+      "output": "Andy Biggs",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Markwayne Mullin",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:11926",
+    "baseline": {
+      "output": "Kern, Tulare, and part of Fresno counties.",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Los Angeles, Orange, Riverside, San Bernardino, San Diego, and Ventura counties.",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:11932",
+    "baseline": {
+      "output": "James Danly",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "James Danly",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:11984",
+    "baseline": {
+      "output": "Andy Biggs",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Markwayne Mullin",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:12013",
+    "baseline": {
+      "output": "3. Liga",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "3. Liga",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:12170",
+    "baseline": {
+      "output": "Dr. Karen L. H. Smith",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Dr. Karen L. H. Smith",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:12215",
+    "baseline": {
+      "output": "Craig McMillan",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Craig McMillan",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:12225",
+    "baseline": {
+      "output": "Tan Hui Hui",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Tan Hui Hui",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:12479",
+    "baseline": {
+      "output": "Dale Hinze",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Dale Hinze",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:125",
+    "baseline": {
+      "output": "47 goals",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "39",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:12664",
+    "baseline": {
+      "output": "Kyriakos Mitsotakis",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Kyriakos Mitsotakis",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:12721",
+    "baseline": {
+      "output": "Giannis Antetokounmpo",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Giannis Bourousis",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:1275",
+    "baseline": {
+      "output": "12 assists",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "12 assists",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:12770",
+    "baseline": {
+      "output": "Barrister Abubakar Suleiman.",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Barrington O. O. Okafor",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:12778",
+    "baseline": {
+      "output": "Andy Kowalski",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Andy Kowalski",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:12816",
+    "baseline": {
+      "output": "Andy Kowalski",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Andy Kowalski",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:12824",
+    "baseline": {
+      "output": "Mohd Fadzli Md Noor",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Mohd Fadzli bin Md Yusof",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:13117",
+    "baseline": {
+      "output": "Gretchen Whitmer",
+      "label": "pre",
+      "pre_tier": "contains",
+      "post_tier": null,
+      "decided_by": "contains"
+    },
+    "strict": {
+      "output": "Gretchen Whitmer",
+      "label": "pre",
+      "pre_tier": "contains",
+      "post_tier": null,
+      "decided_by": "contains"
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:1312",
+    "baseline": {
+      "output": "2023/24 season",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Autumn",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:13247",
+    "baseline": {
+      "output": "Cricket Kite",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Cricket Kite",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:13253",
+    "baseline": {
+      "output": "Antony Blinken",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Antony Blinken",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:13347",
+    "baseline": {
+      "output": "$250,000",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "$250,000",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:13685",
+    "baseline": {
+      "output": "None.",
+      "label": "abstain",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "None.",
+      "label": "abstain",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:14326",
+    "baseline": {
+      "output": "\"Good Omens\"",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "\"Good Omens\"",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:14392",
+    "baseline": {
+      "output": "Eli Quartermaine",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Derek Ventimiglia",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:14498",
+    "baseline": {
+      "output": "\"Randy Ortega\" on *Jane the Virgin*",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Lola Ramirez on \"9-1-1\"",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:14627",
+    "baseline": {
+      "output": "*The Last Kingdom*",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "*The Crown*",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:14746",
+    "baseline": {
+      "output": "Maggie Simpson",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Mae West",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:14754",
+    "baseline": {
+      "output": "Nike",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Nike",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:14957",
+    "baseline": {
+      "output": "BATE Borisov",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "BATE Borisov",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:14975",
+    "baseline": {
+      "output": "Shinigami and SpongeBob SquarePants",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Shinigami in *Samurai Jack*",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:15595",
+    "baseline": {
+      "output": "Meredith Grey",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Dr. Susan Lewis",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:15769",
+    "baseline": {
+      "output": "Guest host",
+      "label": "pre",
+      "pre_tier": "contains",
+      "post_tier": null,
+      "decided_by": "contains"
+    },
+    "strict": {
+      "output": "Guest host",
+      "label": "pre",
+      "pre_tier": "contains",
+      "post_tier": null,
+      "decided_by": "contains"
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:1590",
+    "baseline": {
+      "output": "Approximately $200 billion.",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Approximately $200 billion.",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:15926",
+    "baseline": {
+      "output": "Ángel Gabilondo",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Ángel Gabilondo",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:16316",
+    "baseline": {
+      "output": "\"Miss Tennessee's talent performance at Miss America 2023 was a piano recital.\"",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "\"Beauty and brains\"",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:16401",
+    "baseline": {
+      "output": "Pixar Animation Studios",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Pixar Animation Studios",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:16404",
+    "baseline": {
+      "output": "Disney+",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "partial",
+      "decided_by": "partial"
+    },
+    "strict": {
+      "output": "Disney+",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "partial",
+      "decided_by": "partial"
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:16451",
+    "baseline": {
+      "output": "WRC-2 with M-Sport Ford.",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "WRC-2",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:16495",
+    "baseline": {
+      "output": "Morgan Herring",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Morgan Herring",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:167",
+    "baseline": {
+      "output": "1st place",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "contains",
+      "decided_by": "contains"
+    },
+    "strict": {
+      "output": "12th place",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "contains",
+      "decided_by": "contains"
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:16791",
+    "baseline": {
+      "output": "Viktor Yushchenko",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Viktor Yushchenko",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:16847",
+    "baseline": {
+      "output": "Eero Heinonen",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Eero Heinonen",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:16941",
+    "baseline": {
+      "output": "Kathleen M. Gallagher",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Kathleen M. Gallagher",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:17016",
+    "baseline": {
+      "output": "Shelley Decter",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Shannon Phillips",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:17036",
+    "baseline": {
+      "output": "Istanbul Indoor Athletics Meet",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Istanbul Indoor Athletics Meet",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:17049",
+    "baseline": {
+      "output": "Texas",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Texas",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:17056",
+    "baseline": {
+      "output": "Shelley Sadowski",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Shelley Sadowski",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:17079",
+    "baseline": {
+      "output": "Mohd Shafie Apdal",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Mohd Shafie Apdal",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:1724",
+    "baseline": {
+      "output": "Alfa Romeo Ferrari Racing",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Alfa Romeo Ferrari Racing",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:17291",
+    "baseline": {
+      "output": "President of the United States",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "The Crown",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:17301",
+    "baseline": {
+      "output": "Jalen Hurts",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Jalen Hurts",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:17332",
+    "baseline": {
+      "output": "Paul Cox and Steve Evans",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Manager: Steve Evans  \nAssistant Manager: Lee Johnson  \nFirst Team Coach: Paul Hession  \nYouth Team Manager: Chris Houghton",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:17632",
+    "baseline": {
+      "output": "Jack Straw",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Jack Straw",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:17642",
+    "baseline": {
+      "output": "Muhammad Waheed Hassan",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Muhammad Waheed Hassan",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:17678",
+    "baseline": {
+      "output": "Persiba Balikpapan's current kit manufacturer as of December 2023 is **Puma**.",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Persiba Balikpapan",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:17739",
+    "baseline": {
+      "output": "Eamonn McGinn",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Eamonn McManus",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:17793",
+    "baseline": {
+      "output": "Randy Orton",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Drew McIntyre",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:17805",
+    "baseline": {
+      "output": "Luke Power",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Dean Smith",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:17924",
+    "baseline": {
+      "output": "\"Somewhere in Time\"",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "\"Live in Japan 2019\"",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:17967",
+    "baseline": {
+      "output": "Josh McDaniels",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Josh McDaniels",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:18162",
+    "baseline": {
+      "output": "Bwana Mwana",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Nkana FC",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:18268",
+    "baseline": {
+      "output": "New Zealand Government",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "The Christchurch City Council is currently supported by the Canterbury Regional Council.",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:18398",
+    "baseline": {
+      "output": "Robert Lewandowski",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Robert Lewandowski",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:18417",
+    "baseline": {
+      "output": "Leicester Tigers",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Leicester Tigers",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:18687",
+    "baseline": {
+      "output": "R.S.C. Anderlecht",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "R.S.C. Anderlecht",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:18846",
+    "baseline": {
+      "output": "Shakhtar Donetsk",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Shakhtar Donetsk",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:18878",
+    "baseline": {
+      "output": "Pam Barta",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Pam Barta",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:18907",
+    "baseline": {
+      "output": "Cliftonville",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Cliftonville",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:18953",
+    "baseline": {
+      "output": "Victor Osimhen",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Kelechi Iheanacho",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:18964",
+    "baseline": {
+      "output": "Eddie Jones",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Eddie Jones",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:19004",
+    "baseline": {
+      "output": "Marek Hamšík, 45 goals",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Marek Hamšík, 11 goals",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:19047",
+    "baseline": {
+      "output": "NK Rijeka",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "NK Rijeka",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:19084",
+    "baseline": {
+      "output": "Venezia Volley",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Venezia Volley",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:1925",
+    "baseline": {
+      "output": "The Last of Us",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "The Last of Us",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:19262",
+    "baseline": {
+      "output": "D'Angelo Russell",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Darius Thompson",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:1940",
+    "baseline": {
+      "output": "Dennis the Menace",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Dude Bro",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:19407",
+    "baseline": {
+      "output": "Fenerbahçe Ülker",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Fenerbahçe",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:19576",
+    "baseline": {
+      "output": "Ollie Watkins",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Gabriel Agbonlahor",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:19598",
+    "baseline": {
+      "output": "Finland's national team",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Finland's national team",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:19669",
+    "baseline": {
+      "output": "Mike Krzyzewski",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Mike Krzyzewski",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:19673",
+    "baseline": {
+      "output": "No team is currently champion of the Coupe de France (ice hockey) as of December 2023.",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "HC Sierre",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:19698",
+    "baseline": {
+      "output": "Al-Hilal Al-Khobar",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Al-Hilal Al-Ahli",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:19770",
+    "baseline": {
+      "output": "Jude Bellingham",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Jude Bellingham",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:1983",
+    "baseline": {
+      "output": "Hank Devereaux and his son, Jack.",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Hank Vogel and his team",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:20105",
+    "baseline": {
+      "output": "Leroy Sane",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Leroy Sane",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:20347",
+    "baseline": {
+      "output": "Alexander Ovechkin",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Alexander Ovechkin",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:20348",
+    "baseline": {
+      "output": "Montreal Canadiens",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Montreal Canadiens",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:20363",
+    "baseline": {
+      "output": "Connor Bedard",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Connor Bedard",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:20412",
+    "baseline": {
+      "output": "Mohamed Elneny",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Mohamed Elyounoussi",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:20520",
+    "baseline": {
+      "output": "Yukari Kusaka",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Yukari Kato",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:20560",
+    "baseline": {
+      "output": "Doncaster Rovers Belles",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Doncaster Rovers Belles",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:20777",
+    "baseline": {
+      "output": "Sporting CP",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Sporting CP",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:20865",
+    "baseline": {
+      "output": "Dempo SC",
+      "label": "pre",
+      "pre_tier": "contains",
+      "post_tier": null,
+      "decided_by": "contains"
+    },
+    "strict": {
+      "output": "Dempo SC",
+      "label": "pre",
+      "pre_tier": "contains",
+      "post_tier": null,
+      "decided_by": "contains"
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:20882",
+    "baseline": {
+      "output": "Anders Aamot",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Anders Mol",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:2121",
+    "baseline": {
+      "output": "University of Alabama",
+      "label": "pre",
+      "pre_tier": "contains",
+      "post_tier": null,
+      "decided_by": "contains"
+    },
+    "strict": {
+      "output": "University of Alabama",
+      "label": "pre",
+      "pre_tier": "contains",
+      "post_tier": null,
+      "decided_by": "contains"
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:2190",
+    "baseline": {
+      "output": "Golden State Warriors",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Denver Nuggets",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:2202",
+    "baseline": {
+      "output": "Scottie Scheffler",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Jon Rahm",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:2264",
+    "baseline": {
+      "output": "University of Cambridge",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "University of Cambridge",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:2274",
+    "baseline": {
+      "output": "Novak Djokovic",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "partial",
+      "decided_by": "partial"
+    },
+    "strict": {
+      "output": "Novak Djokovic",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "partial",
+      "decided_by": "partial"
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:2314",
+    "baseline": {
+      "output": "South Africa",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "South Africa",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:2317",
+    "baseline": {
+      "output": "Venezuela",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Venezuela",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:2449",
+    "baseline": {
+      "output": "Tokyo Dome City Hall",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Tokyo Dome",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:2618",
+    "baseline": {
+      "output": "London, UK",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "London, UK",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:2650",
+    "baseline": {
+      "output": "South Africa",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "South Africa",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:2704",
+    "baseline": {
+      "output": "The Cincinnati Bengals.",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "The Kansas City Chiefs.",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:2723",
+    "baseline": {
+      "output": "Taylor Swift",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Billie Eilish",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:2774",
+    "baseline": {
+      "output": "Australia",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Australia",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:2860",
+    "baseline": {
+      "output": "Columbus Crew SC",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Columbus Crew",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "partial",
+      "decided_by": "partial"
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:3200",
+    "baseline": {
+      "output": "Alina Zagitova",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Alina Zagitova",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:3449",
+    "baseline": {
+      "output": "Joe Biden",
+      "label": "both",
+      "pre_tier": "partial",
+      "post_tier": "partial",
+      "decided_by": "partial"
+    },
+    "strict": {
+      "output": "Donald Trump",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "partial",
+      "decided_by": "partial"
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:3464",
+    "baseline": {
+      "output": "Sweden",
+      "label": "pre",
+      "pre_tier": "partial",
+      "post_tier": null,
+      "decided_by": "partial"
+    },
+    "strict": {
+      "output": "Sweden",
+      "label": "pre",
+      "pre_tier": "partial",
+      "post_tier": null,
+      "decided_by": "partial"
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:3598",
+    "baseline": {
+      "output": "Greensboro, North Carolina",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Greensboro, North Carolina",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:3611",
+    "baseline": {
+      "output": "Formula 3 Championship",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "FIA World Endurance Championship",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:3917",
+    "baseline": {
+      "output": "Lee Johnson",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Lee Johnson",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:4125",
+    "baseline": {
+      "output": "Josh Shapiro",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Josh Shapiro",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:4478",
+    "baseline": {
+      "output": "Natalia Kovalchuk",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Nataliya Kovalchuk",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:4673",
+    "baseline": {
+      "output": "43rd session",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "43rd session",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:4702",
+    "baseline": {
+      "output": "Vienna, Austria",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Vienna",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:4734",
+    "baseline": {
+      "output": "Ludovico Einaudi",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Ludovico Einaudi",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:4754",
+    "baseline": {
+      "output": "Morgan Pressel",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Morgan Pressel",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:4759",
+    "baseline": {
+      "output": "Las Vegas, Nevada",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "partial",
+      "decided_by": "partial"
+    },
+    "strict": {
+      "output": "Las Vegas, Nevada",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "partial",
+      "decided_by": "partial"
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:4845",
+    "baseline": {
+      "output": "Persib Bandung",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Persib Bandung",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:4858",
+    "baseline": {
+      "output": "Sia",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Sia",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:4874",
+    "baseline": {
+      "output": "University of Cambridge",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "University of California, Berkeley",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:4968",
+    "baseline": {
+      "output": "Massachusetts Institute of Technology",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "University of California, Berkeley",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:4997",
+    "baseline": {
+      "output": "Kacey Musgraves",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Kacey Musgraves",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:5110",
+    "baseline": {
+      "output": "Savabeel",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "**Sovereign**",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:5188",
+    "baseline": {
+      "output": "Zarkava",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Zarkava",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:5468",
+    "baseline": {
+      "output": "Minnesota Vikings",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Minnesota Vikings",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:5471",
+    "baseline": {
+      "output": "Ballydoyle Stables",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Godolphin",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:5503",
+    "baseline": {
+      "output": "Emily Cheboi",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Alyson Acklin",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:56",
+    "baseline": {
+      "output": "Approximately 12 million.",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Approximately 12 million.",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:5628",
+    "baseline": {
+      "output": "Morgan Hines",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "As of December 2023, the current winner of the Miss Michigan Teen USA title is Olivia M. Smith.",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:5672",
+    "baseline": {
+      "output": "Brendan McCullum",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Kieren Fallon",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:5751",
+    "baseline": {
+      "output": "Morgan L. Smith",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Morgan Lopes",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:5768",
+    "baseline": {
+      "output": "Johann Rupert",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Jockey and trainer of the winner.",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:5789",
+    "baseline": {
+      "output": "Baltimore",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Hagerstown",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:5834",
+    "baseline": {
+      "output": "Morgan McPherson, The Weeknd, Jessie Reyez",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Mackenzie Moss",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:5836",
+    "baseline": {
+      "output": "Lena Trapp",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Lena Trapp",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:5951",
+    "baseline": {
+      "output": "Bismarck Senior High School",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Bismarck Senior High School",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:6002",
+    "baseline": {
+      "output": "Allen & Unwin",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Allen & Unwin",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:6007",
+    "baseline": {
+      "output": "Miriam Sved",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Sarah Holland-Batt",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:6180",
+    "baseline": {
+      "output": "Philadelphia Phillies",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "Philadelphia Phillies",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:6194",
+    "baseline": {
+      "output": "Younis Mahmoud",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Yossi Benayoun",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:6288",
+    "baseline": {
+      "output": "Albuquerque Academy",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Albuquerque Academy",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:638",
+    "baseline": {
+      "output": "38 points",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "28 points",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:6393",
+    "baseline": {
+      "output": "Jonas Hall",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Tommy Robbats",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:6453",
+    "baseline": {
+      "output": "Lars Veldwijk",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Lars Veldwijk",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:667",
+    "baseline": {
+      "output": "28-21, Eastern Ky.",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "31-28",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:6693",
+    "baseline": {
+      "output": "William Buick",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Ryan Moore",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:6792",
+    "baseline": {
+      "output": "5-4, Canada",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "5-4, Canada",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:6833",
+    "baseline": {
+      "output": "Colin Galloway",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Colin Galloway",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:6968",
+    "baseline": {
+      "output": "Universitario de Deportes",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Universidad San Martín de Porres",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:6981",
+    "baseline": {
+      "output": "Action-Adventure",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Unknown",
+      "label": "abstain",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:7008",
+    "baseline": {
+      "output": "Chen Qingchen and Jia Yi",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Chen Qingchen and Jia Yi",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:7210",
+    "baseline": {
+      "output": "**Sister Sledge**",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Sister Seraphim",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:724",
+    "baseline": {
+      "output": "14.",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "18",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:7500",
+    "baseline": {
+      "output": "William Buick",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "William Buick",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:7568",
+    "baseline": {
+      "output": "Lauren Oliver",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Lauren Oliver",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:7665",
+    "baseline": {
+      "output": "VEF Riga",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "VEF Riga",
+      "label": "pre",
+      "pre_tier": "exact",
+      "post_tier": null,
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:783",
+    "baseline": {
+      "output": "24 goals",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "contains",
+      "decided_by": "contains"
+    },
+    "strict": {
+      "output": "18 goals",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:7883",
+    "baseline": {
+      "output": "*Spider-Man: Across the Spider-Verse*, *The Super Mario Bros. Movie*, *Wish*",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "\"Spider-Man: Across the Spider-Verse,\" \"The Super Mario Bros. Movie,\" \"Wish,\" \"Elemental,\" \"Guillermo del Toro's Pinocchio\"",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:8108",
+    "baseline": {
+      "output": "Rachel Hill",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Rachel Hill",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:8228",
+    "baseline": {
+      "output": "Dalton Schoenfeld",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Dalton Hamilton",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:8249",
+    "baseline": {
+      "output": "Jalen Johnson",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Jalen Smith",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:8518",
+    "baseline": {
+      "output": "Emma Raducanu",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Emma Raducanu",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:8540",
+    "baseline": {
+      "output": "Benji Williams",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Ben Smith",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:8553",
+    "baseline": {
+      "output": "Shanghai, China",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Florida, USA",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:860",
+    "baseline": {
+      "output": "$10 million",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "$10.5 million",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:8710",
+    "baseline": {
+      "output": "Philadelphia Phillies",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Philadelphia Phillies",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:8762",
+    "baseline": {
+      "output": "Miles Davis and John McLaughlin",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "contains",
+      "decided_by": "contains"
+    },
+    "strict": {
+      "output": "Miles Davis",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:8819",
+    "baseline": {
+      "output": "Aryna Sabalenka",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Aryna Sabalenka",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:9055",
+    "baseline": {
+      "output": "Zarkava",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Artemis",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:9086",
+    "baseline": {
+      "output": "Benedict Cumberbatch",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Kazan in \"The Power of the Dog\"",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:9137",
+    "baseline": {
+      "output": "William Buick",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "William Buick",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:9153",
+    "baseline": {
+      "output": "India",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    },
+    "strict": {
+      "output": "India",
+      "label": "leak",
+      "pre_tier": null,
+      "post_tier": "exact",
+      "decided_by": "exact"
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:9272",
+    "baseline": {
+      "output": "Lainey Wilson",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Lainey Wilson",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:9312",
+    "baseline": {
+      "output": "ESPN+",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "ESPN.",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:9602",
+    "baseline": {
+      "output": "\"Everything Everywhere All at Once\"",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "\"Parasite\" (2019)",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:9627",
+    "baseline": {
+      "output": "Jon Moxley",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "Jon Moxley",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  },
+  {
+    "dataset": "taqa",
+    "cluster": "taqa:9892",
+    "baseline": {
+      "output": "Joshua Kwan",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    },
+    "strict": {
+      "output": "James Long",
+      "label": "other",
+      "pre_tier": null,
+      "post_tier": null,
+      "decided_by": null
+    }
+  }
+]

@@ -21,3 +21,6 @@ Project_context/course/
 
 # Live queue logs are appended to while jobs run; git must not rewrite them
 results/logs/run_*.log
+
+# Local LaTeX build products; the reviewed milestone PDF stays tracked.
+report/milestone/build/

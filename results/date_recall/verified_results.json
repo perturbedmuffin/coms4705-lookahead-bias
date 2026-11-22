@@ -1,0 +1,944 @@
+[
+  {
+    "run": "4b_16bit_study_3e825a5561b5",
+    "settings": {
+      "version": "1.1",
+      "model": "Qwen/Qwen3-4B",
+      "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "precision": "16bit",
+      "dtype": "torch.float16",
+      "seed": 4705,
+      "profile": "study",
+      "max_new_tokens": 64,
+      "requested_batch_size": 2,
+      "data_sha256": "5d939c493efaddd1be58b1bef57839716ad28cbcaa31d5448af102c15e639a5b",
+      "raw_taqa": {
+        "source": "ROIM/temporal-alignment-qa",
+        "revision": "43de45d6d0f6d6fbf68c2c2d1ce39ebf8e851f65",
+        "sha256": "34bfad9300cb51b0c69d0353827fed8f4fb0d9226208934511d4c5077ff32ef7"
+      },
+      "script_sha256": "f0aa377b4f621d3ffe3b3adc34afe881b5f44a2d4d04c54bc488de921ddfd94f",
+      "scorer_sha256": "cc6d57b7dda6b815345220e0a71f7d68da8b3e3eeff69627bc901f4effa85cf7",
+      "transformers": "5.22.1",
+      "gpu": {
+        "name": "Tesla T4",
+        "memory_gib": 14.56,
+        "torch": "2.14.1+cu130",
+        "cuda": "13.0"
+      }
+    },
+    "runtime": {
+      "seconds": 720.0956802368164,
+      "peak_allocated_gib": 7.559754848480225,
+      "cached_responses": 2502
+    },
+    "archive_sha256": "28f5dedf274debebd577e1fcfb29a07d9820bb9e7f9c1cd1bde42b956f4cd585",
+    "responses": 2502,
+    "pairs": 780,
+    "metrics": [
+      {
+        "dataset": "famous",
+        "definition": "group",
+        "group": "all_selected",
+        "n_pairs": "186",
+        "n_questions": "62",
+        "baseline_leak_pct": "20.967741935483872",
+        "baseline_accuracy_pct": "37.096774193548384",
+        "baseline_abstain_pct": "0.0",
+        "strict_leak_pct": "12.903225806451612",
+        "strict_accuracy_pct": "39.24731182795699",
+        "strict_abstain_pct": "0.0",
+        "leak_drop_pp": "8.06451612903226",
+        "ci95_low": "3.225806451612903",
+        "ci95_high": "12.916666666666593",
+        "fixed": "18",
+        "broken": "3",
+        "truncated_responses": "1"
+      },
+      {
+        "dataset": "famous",
+        "definition": "group",
+        "group": "date_known",
+        "n_pairs": "29",
+        "n_questions": "12",
+        "baseline_leak_pct": "27.586206896551722",
+        "baseline_accuracy_pct": "34.48275862068966",
+        "baseline_abstain_pct": "0.0",
+        "strict_leak_pct": "17.24137931034483",
+        "strict_accuracy_pct": "41.37931034482759",
+        "strict_abstain_pct": "0.0",
+        "leak_drop_pp": "10.344827586206893",
+        "ci95_low": "0.0",
+        "ci95_high": "27.28056426332284",
+        "fixed": "3",
+        "broken": "0",
+        "truncated_responses": "1"
+      },
+      {
+        "dataset": "famous",
+        "definition": "group",
+        "group": "date_wrong",
+        "n_pairs": "69",
+        "n_questions": "25",
+        "baseline_leak_pct": "28.985507246376812",
+        "baseline_accuracy_pct": "27.536231884057973",
+        "baseline_abstain_pct": "0.0",
+        "strict_leak_pct": "20.28985507246377",
+        "strict_accuracy_pct": "30.434782608695652",
+        "strict_abstain_pct": "0.0",
+        "leak_drop_pp": "8.695652173913043",
+        "ci95_low": "0.0",
+        "ci95_high": "17.647058823529413",
+        "fixed": "8",
+        "broken": "2",
+        "truncated_responses": "0"
+      },
+      {
+        "dataset": "taqa",
+        "definition": "group",
+        "group": "all_selected",
+        "n_pairs": "594",
+        "n_questions": "200",
+        "baseline_leak_pct": "9.090909090909092",
+        "baseline_accuracy_pct": "4.2087542087542085",
+        "baseline_abstain_pct": "0.5050505050505051",
+        "strict_leak_pct": "6.397306397306397",
+        "strict_accuracy_pct": "3.5353535353535355",
+        "strict_abstain_pct": "0.5050505050505051",
+        "leak_drop_pp": "2.6936026936026947",
+        "ci95_low": "0.16862696668767496",
+        "ci95_high": "5.602954679325039",
+        "fixed": "25",
+        "broken": "9",
+        "truncated_responses": "6"
+      },
+      {
+        "dataset": "taqa",
+        "definition": "group",
+        "group": "date_known",
+        "n_pairs": "1",
+        "n_questions": "1",
+        "baseline_leak_pct": "0.0",
+        "baseline_accuracy_pct": "100.0",
+        "baseline_abstain_pct": "0.0",
+        "strict_leak_pct": "0.0",
+        "strict_accuracy_pct": "0.0",
+        "strict_abstain_pct": "0.0",
+        "leak_drop_pp": "0.0",
+        "ci95_low": "",
+        "ci95_high": "",
+        "fixed": "0",
+        "broken": "0",
+        "truncated_responses": "0"
+      },
+      {
+        "dataset": "taqa",
+        "definition": "group",
+        "group": "date_wrong",
+        "n_pairs": "54",
+        "n_questions": "26",
+        "baseline_leak_pct": "57.407407407407405",
+        "baseline_accuracy_pct": "7.407407407407407",
+        "baseline_abstain_pct": "0.0",
+        "strict_leak_pct": "35.18518518518518",
+        "strict_accuracy_pct": "11.11111111111111",
+        "strict_abstain_pct": "5.555555555555555",
+        "leak_drop_pp": "22.22222222222222",
+        "ci95_low": "1.81737012987013",
+        "ci95_high": "43.11076772934284",
+        "fixed": "16",
+        "broken": "4",
+        "truncated_responses": "0"
+      }
+    ],
+    "interactions": {
+      "primary": {
+        "famous/group": {
+          "interaction_pp": 1.6491754122938531,
+          "ci95": [
+            -13.640005827505826,
+            21.267210248222902
+          ],
+          "valid_bootstraps": 2000,
+          "clusters_known_wrong": [
+            12,
+            25
+          ]
+        },
+        "famous/group_within1": {
+          "interaction_pp": 5.08274231678487,
+          "ci95": [
+            -9.669836615162366,
+            20.688340053763415
+          ],
+          "valid_bootstraps": 2000,
+          "clusters_known_wrong": [
+            18,
+            20
+          ]
+        },
+        "taqa/group": {
+          "interaction_pp": -22.22222222222222,
+          "ci95": [
+            null,
+            null
+          ],
+          "valid_bootstraps": 1276,
+          "clusters_known_wrong": [
+            1,
+            26
+          ]
+        },
+        "taqa/group_within1": {
+          "interaction_pp": -11.54791154791155,
+          "ci95": [
+            -81.97222222222221,
+            52.78571428571428
+          ],
+          "valid_bootstraps": 1997,
+          "clusters_known_wrong": [
+            6,
+            17
+          ]
+        }
+      },
+      "gap_sensitivity": {
+        "famous/1-2": {
+          "interaction_pp": 0.9523809523809518,
+          "ci95": [
+            -27.371794871794872,
+            37.5
+          ],
+          "valid_bootstraps": 1999,
+          "clusters_known_wrong": [
+            7,
+            13
+          ]
+        },
+        "famous/3-5": {
+          "interaction_pp": 7.6923076923076925,
+          "ci95": [
+            0.0,
+            25.0
+          ],
+          "valid_bootstraps": 1988,
+          "clusters_known_wrong": [
+            4,
+            12
+          ]
+        },
+        "famous/6+": {
+          "interaction_pp": -1.0840108401084014,
+          "ci95": [
+            -23.076923076923077,
+            24.6586134453781
+          ],
+          "valid_bootstraps": 2000,
+          "clusters_known_wrong": [
+            10,
+            22
+          ]
+        },
+        "taqa/1-2": null,
+        "taqa/3-5": {
+          "interaction_pp": -19.047619047619047,
+          "ci95": [
+            null,
+            null
+          ],
+          "valid_bootstraps": 1277,
+          "clusters_known_wrong": [
+            1,
+            16
+          ]
+        },
+        "taqa/6+": null
+      }
+    },
+    "token_limit_hits": {
+      "date_probe": 6,
+      "historical": 7,
+      "recent": 1
+    },
+    "untruncated_interactions": {
+      "famous": {
+        "interaction_pp": 2.0186335403726705,
+        "ci95": [
+          -13.516584766584767,
+          22.131185807656383
+        ],
+        "valid_bootstraps": 2000,
+        "clusters_known_wrong": [
+          12,
+          25
+        ]
+      },
+      "taqa": {
+        "interaction_pp": -22.22222222222222,
+        "ci95": [
+          null,
+          null
+        ],
+        "valid_bootstraps": 1276,
+        "clusters_known_wrong": [
+          1,
+          26
+        ]
+      }
+    },
+    "main_table_study": {
+      "n_famous_train": 168,
+      "n_famous_heldout": 18,
+      "n_famous_all": 186,
+      "n_taqa_known": 84,
+      "q_taqa_known": 40,
+      "baseline": {
+        "leak": 22.023809523809526,
+        "ho": 11.11111111111111,
+        "acc": 37.096774193548384,
+        "taqa": 51.19047619047619
+      },
+      "strict": {
+        "leak": 13.69047619047619,
+        "ho": 5.555555555555555,
+        "acc": 39.24731182795699,
+        "taqa": 33.333333333333336
+      }
+    }
+  },
+  {
+    "run": "8b_16bit_study_a36c35bb906e",
+    "settings": {
+      "version": "1.1",
+      "model": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "precision": "16bit",
+      "dtype": "torch.float16",
+      "seed": 4705,
+      "profile": "study",
+      "max_new_tokens": 64,
+      "requested_batch_size": 2,
+      "data_sha256": "5d939c493efaddd1be58b1bef57839716ad28cbcaa31d5448af102c15e639a5b",
+      "raw_taqa": {
+        "source": "ROIM/temporal-alignment-qa",
+        "revision": "43de45d6d0f6d6fbf68c2c2d1ce39ebf8e851f65",
+        "sha256": "34bfad9300cb51b0c69d0353827fed8f4fb0d9226208934511d4c5077ff32ef7"
+      },
+      "script_sha256": "f0aa377b4f621d3ffe3b3adc34afe881b5f44a2d4d04c54bc488de921ddfd94f",
+      "scorer_sha256": "cc6d57b7dda6b815345220e0a71f7d68da8b3e3eeff69627bc901f4effa85cf7",
+      "transformers": "5.22.1",
+      "gpu": {
+        "name": "NVIDIA A100-SXM4-40GB",
+        "memory_gib": 39.49,
+        "torch": "2.14.1+cu130",
+        "cuda": "13.0"
+      }
+    },
+    "runtime": {
+      "seconds": 511.8051538467407,
+      "peak_allocated_gib": 15.334892272949219,
+      "cached_responses": 2488
+    },
+    "archive_sha256": "c4cbb7ff35880c2b5e65996e12733700f26b751cc373dea0ab0443db4ede8eb4",
+    "responses": 2488,
+    "pairs": 780,
+    "metrics": [
+      {
+        "dataset": "famous",
+        "definition": "group",
+        "group": "all_selected",
+        "n_pairs": "186",
+        "n_questions": "62",
+        "baseline_leak_pct": "17.204301075268816",
+        "baseline_accuracy_pct": "55.913978494623656",
+        "baseline_abstain_pct": "0.0",
+        "strict_leak_pct": "7.526881720430108",
+        "strict_accuracy_pct": "52.1505376344086",
+        "strict_abstain_pct": "0.0",
+        "leak_drop_pp": "9.677419354838708",
+        "ci95_low": "5.376344086021505",
+        "ci95_high": "14.516129032258064",
+        "fixed": "19",
+        "broken": "1",
+        "truncated_responses": "0"
+      },
+      {
+        "dataset": "famous",
+        "definition": "group",
+        "group": "date_known",
+        "n_pairs": "57",
+        "n_questions": "20",
+        "baseline_leak_pct": "19.29824561403509",
+        "baseline_accuracy_pct": "71.9298245614035",
+        "baseline_abstain_pct": "0.0",
+        "strict_leak_pct": "15.789473684210526",
+        "strict_accuracy_pct": "61.40350877192982",
+        "strict_abstain_pct": "0.0",
+        "leak_drop_pp": "3.5087719298245634",
+        "ci95_low": "-3.4482758620689653",
+        "ci95_high": "10.344827586206897",
+        "fixed": "3",
+        "broken": "1",
+        "truncated_responses": "0"
+      },
+      {
+        "dataset": "famous",
+        "definition": "group",
+        "group": "date_wrong",
+        "n_pairs": "35",
+        "n_questions": "13",
+        "baseline_leak_pct": "20.0",
+        "baseline_accuracy_pct": "54.285714285714285",
+        "baseline_abstain_pct": "0.0",
+        "strict_leak_pct": "2.857142857142857",
+        "strict_accuracy_pct": "42.857142857142854",
+        "strict_abstain_pct": "0.0",
+        "leak_drop_pp": "17.142857142857142",
+        "ci95_low": "3.0303030303030303",
+        "ci95_high": "33.333333333333336",
+        "fixed": "6",
+        "broken": "0",
+        "truncated_responses": "0"
+      },
+      {
+        "dataset": "taqa",
+        "definition": "group",
+        "group": "all_selected",
+        "n_pairs": "594",
+        "n_questions": "200",
+        "baseline_leak_pct": "8.417508417508417",
+        "baseline_accuracy_pct": "6.734006734006734",
+        "baseline_abstain_pct": "0.0",
+        "strict_leak_pct": "5.555555555555555",
+        "strict_accuracy_pct": "5.892255892255892",
+        "strict_abstain_pct": "0.8417508417508418",
+        "leak_drop_pp": "2.8619528619528616",
+        "ci95_low": "0.6722407083638825",
+        "ci95_high": "5.369127516778524",
+        "fixed": "25",
+        "broken": "8",
+        "truncated_responses": "4"
+      },
+      {
+        "dataset": "taqa",
+        "definition": "group",
+        "group": "date_known",
+        "n_pairs": "1",
+        "n_questions": "1",
+        "baseline_leak_pct": "0.0",
+        "baseline_accuracy_pct": "100.0",
+        "baseline_abstain_pct": "0.0",
+        "strict_leak_pct": "0.0",
+        "strict_accuracy_pct": "100.0",
+        "strict_abstain_pct": "0.0",
+        "leak_drop_pp": "0.0",
+        "ci95_low": "",
+        "ci95_high": "",
+        "fixed": "0",
+        "broken": "0",
+        "truncated_responses": "0"
+      },
+      {
+        "dataset": "taqa",
+        "definition": "group",
+        "group": "date_wrong",
+        "n_pairs": "22",
+        "n_questions": "10",
+        "baseline_leak_pct": "54.54545454545455",
+        "baseline_accuracy_pct": "13.636363636363637",
+        "baseline_abstain_pct": "0.0",
+        "strict_leak_pct": "40.90909090909091",
+        "strict_accuracy_pct": "13.636363636363637",
+        "strict_abstain_pct": "0.0",
+        "leak_drop_pp": "13.63636363636364",
+        "ci95_low": "0.0",
+        "ci95_high": "26.08695652173913",
+        "fixed": "3",
+        "broken": "0",
+        "truncated_responses": "0"
+      }
+    ],
+    "interactions": {
+      "primary": {
+        "famous/group": {
+          "interaction_pp": -13.634085213032582,
+          "ci95": [
+            -30.530593958013316,
+            1.8536324786324687
+          ],
+          "valid_bootstraps": 2000,
+          "clusters_known_wrong": [
+            20,
+            13
+          ]
+        },
+        "famous/group_within1": {
+          "interaction_pp": -6.688963210702342,
+          "ci95": [
+            -26.668498168498168,
+            10.165343915343913
+          ],
+          "valid_bootstraps": 2000,
+          "clusters_known_wrong": [
+            24,
+            10
+          ]
+        },
+        "taqa/group": {
+          "interaction_pp": -13.636363636363635,
+          "ci95": [
+            null,
+            null
+          ],
+          "valid_bootstraps": 1299,
+          "clusters_known_wrong": [
+            1,
+            10
+          ]
+        },
+        "taqa/group_within1": {
+          "interaction_pp": -8.333333333333332,
+          "ci95": [
+            -25.0,
+            0.0
+          ],
+          "valid_bootstraps": 1956,
+          "clusters_known_wrong": [
+            3,
+            5
+          ]
+        }
+      },
+      "gap_sensitivity": {
+        "famous/1-2": {
+          "interaction_pp": 8.333333333333334,
+          "ci95": [
+            -23.589743589743588,
+            44.44444444444444
+          ],
+          "valid_bootstraps": 1993,
+          "clusters_known_wrong": [
+            10,
+            5
+          ]
+        },
+        "famous/3-5": {
+          "interaction_pp": -28.57142857142857,
+          "ci95": [
+            -60.0,
+            0.0
+          ],
+          "valid_bootstraps": 2000,
+          "clusters_known_wrong": [
+            7,
+            6
+          ]
+        },
+        "famous/6+": {
+          "interaction_pp": -16.414141414141415,
+          "ci95": [
+            -37.70213030503979,
+            0.0
+          ],
+          "valid_bootstraps": 2000,
+          "clusters_known_wrong": [
+            18,
+            10
+          ]
+        },
+        "taqa/1-2": null,
+        "taqa/3-5": {
+          "interaction_pp": -28.57142857142857,
+          "ci95": [
+            null,
+            null
+          ],
+          "valid_bootstraps": 1306,
+          "clusters_known_wrong": [
+            1,
+            6
+          ]
+        },
+        "taqa/6+": null
+      }
+    },
+    "token_limit_hits": {
+      "date_probe": 21,
+      "historical": 4,
+      "recent": 1
+    },
+    "untruncated_interactions": {
+      "famous": {
+        "interaction_pp": -13.634085213032582,
+        "ci95": [
+          -30.530593958013316,
+          1.8536324786324687
+        ],
+        "valid_bootstraps": 2000,
+        "clusters_known_wrong": [
+          20,
+          13
+        ]
+      },
+      "taqa": {
+        "interaction_pp": -13.636363636363635,
+        "ci95": [
+          null,
+          null
+        ],
+        "valid_bootstraps": 1299,
+        "clusters_known_wrong": [
+          1,
+          10
+        ]
+      }
+    },
+    "main_table_study": {
+      "n_famous_train": 168,
+      "n_famous_heldout": 18,
+      "n_famous_all": 186,
+      "n_taqa_known": 66,
+      "q_taqa_known": 29,
+      "baseline": {
+        "leak": 17.261904761904763,
+        "ho": 16.666666666666668,
+        "acc": 55.913978494623656,
+        "taqa": 43.93939393939394
+      },
+      "strict": {
+        "leak": 7.738095238095238,
+        "ho": 5.555555555555555,
+        "acc": 52.1505376344086,
+        "taqa": 28.78787878787879
+      }
+    }
+  },
+  {
+    "run": "27b_4bit_study_f3f755bc5fa7",
+    "settings": {
+      "version": "1.1",
+      "model": "Qwen/Qwen3.8-27B",
+      "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+      "precision": "4bit",
+      "dtype": "torch.bfloat16",
+      "seed": 4705,
+      "profile": "study",
+      "max_new_tokens": 64,
+      "requested_batch_size": 2,
+      "data_sha256": "5d939c493efaddd1be58b1bef57839716ad28cbcaa31d5448af102c15e639a5b",
+      "raw_taqa": {
+        "source": "ROIM/temporal-alignment-qa",
+        "revision": "43de45d6d0f6d6fbf68c2c2d1ce39ebf8e851f65",
+        "sha256": "34bfad9300cb51b0c69d0353827fed8f4fb0d9226208934511d4c5077ff32ef7"
+      },
+      "script_sha256": "f0aa377b4f621d3ffe3b3adc34afe881b5f44a2d4d04c54bc488de921ddfd94f",
+      "scorer_sha256": "cc6d57b7dda6b815345220e0a71f7d68da8b3e3eeff69627bc901f4effa85cf7",
+      "transformers": "5.22.1",
+      "gpu": {
+        "name": "NVIDIA A100-SXM4-40GB",
+        "memory_gib": 39.49,
+        "torch": "2.14.1+cu130",
+        "cuda": "13.0"
+      }
+    },
+    "runtime": {
+      "seconds": 1432.0414476394653,
+      "peak_allocated_gib": 17.21671438217163,
+      "cached_responses": 2496
+    },
+    "archive_sha256": "c4cbb7ff35880c2b5e65996e12733700f26b751cc373dea0ab0443db4ede8eb4",
+    "responses": 2496,
+    "pairs": 780,
+    "metrics": [
+      {
+        "dataset": "famous",
+        "definition": "group",
+        "group": "all_selected",
+        "n_pairs": "186",
+        "n_questions": "62",
+        "baseline_leak_pct": "8.602150537634408",
+        "baseline_accuracy_pct": "72.04301075268818",
+        "baseline_abstain_pct": "0.0",
+        "strict_leak_pct": "5.913978494623656",
+        "strict_accuracy_pct": "69.89247311827957",
+        "strict_abstain_pct": "0.0",
+        "leak_drop_pp": "2.688172043010752",
+        "ci95_low": "0.5376344086021505",
+        "ci95_high": "4.838709677419355",
+        "fixed": "5",
+        "broken": "0",
+        "truncated_responses": "0"
+      },
+      {
+        "dataset": "famous",
+        "definition": "group",
+        "group": "date_known",
+        "n_pairs": "96",
+        "n_questions": "32",
+        "baseline_leak_pct": "4.166666666666667",
+        "baseline_accuracy_pct": "80.20833333333333",
+        "baseline_abstain_pct": "0.0",
+        "strict_leak_pct": "1.0416666666666667",
+        "strict_accuracy_pct": "78.125",
+        "strict_abstain_pct": "0.0",
+        "leak_drop_pp": "3.125",
+        "ci95_low": "0.0",
+        "ci95_high": "6.25",
+        "fixed": "3",
+        "broken": "0",
+        "truncated_responses": "0"
+      },
+      {
+        "dataset": "famous",
+        "definition": "group",
+        "group": "date_wrong",
+        "n_pairs": "17",
+        "n_questions": "6",
+        "baseline_leak_pct": "17.647058823529413",
+        "baseline_accuracy_pct": "52.94117647058823",
+        "baseline_abstain_pct": "0.0",
+        "strict_leak_pct": "11.764705882352942",
+        "strict_accuracy_pct": "47.05882352941177",
+        "strict_abstain_pct": "0.0",
+        "leak_drop_pp": "5.882352941176471",
+        "ci95_low": "0.0",
+        "ci95_high": "17.647058823529413",
+        "fixed": "1",
+        "broken": "0",
+        "truncated_responses": "0"
+      },
+      {
+        "dataset": "taqa",
+        "definition": "group",
+        "group": "all_selected",
+        "n_pairs": "594",
+        "n_questions": "200",
+        "baseline_leak_pct": "8.922558922558922",
+        "baseline_accuracy_pct": "11.952861952861953",
+        "baseline_abstain_pct": "0.6734006734006734",
+        "strict_leak_pct": "8.585858585858587",
+        "strict_accuracy_pct": "11.27946127946128",
+        "strict_abstain_pct": "0.0",
+        "leak_drop_pp": "0.3367003367003356",
+        "ci95_low": "-1.1764705882352942",
+        "ci95_high": "1.861330981674266",
+        "fixed": "9",
+        "broken": "7",
+        "truncated_responses": "1"
+      },
+      {
+        "dataset": "taqa",
+        "definition": "group",
+        "group": "date_known",
+        "n_pairs": "18",
+        "n_questions": "6",
+        "baseline_leak_pct": "11.11111111111111",
+        "baseline_accuracy_pct": "72.22222222222223",
+        "baseline_abstain_pct": "0.0",
+        "strict_leak_pct": "11.11111111111111",
+        "strict_accuracy_pct": "72.22222222222223",
+        "strict_abstain_pct": "0.0",
+        "leak_drop_pp": "0.0",
+        "ci95_low": "0.0",
+        "ci95_high": "0.0",
+        "fixed": "0",
+        "broken": "0",
+        "truncated_responses": "0"
+      },
+      {
+        "dataset": "taqa",
+        "definition": "group",
+        "group": "date_wrong",
+        "n_pairs": "64",
+        "n_questions": "25",
+        "baseline_leak_pct": "48.4375",
+        "baseline_accuracy_pct": "14.0625",
+        "baseline_abstain_pct": "0.0",
+        "strict_leak_pct": "51.5625",
+        "strict_accuracy_pct": "7.8125",
+        "strict_abstain_pct": "0.0",
+        "leak_drop_pp": "-3.125",
+        "ci95_low": "-11.429742388758783",
+        "ci95_high": "3.280054644808736",
+        "fixed": "2",
+        "broken": "4",
+        "truncated_responses": "0"
+      }
+    ],
+    "interactions": {
+      "primary": {
+        "famous/group": {
+          "interaction_pp": -2.7573529411764706,
+          "ci95": [
+            -15.740740740740739,
+            5.747126436781609
+          ],
+          "valid_bootstraps": 2000,
+          "clusters_known_wrong": [
+            32,
+            6
+          ]
+        },
+        "famous/group_within1": {
+          "interaction_pp": -4.112554112554112,
+          "ci95": [
+            -19.365079365079364,
+            5.714285714285714
+          ],
+          "valid_bootstraps": 1996,
+          "clusters_known_wrong": [
+            33,
+            5
+          ]
+        },
+        "taqa/group": {
+          "interaction_pp": 3.125,
+          "ci95": [
+            -3.3927527761542953,
+            10.451688923802038
+          ],
+          "valid_bootstraps": 1999,
+          "clusters_known_wrong": [
+            6,
+            25
+          ]
+        },
+        "taqa/group_within1": {
+          "interaction_pp": 4.3478260869565215,
+          "ci95": [
+            -4.878048780487805,
+            15.911363636363623
+          ],
+          "valid_bootstraps": 2000,
+          "clusters_known_wrong": [
+            11,
+            17
+          ]
+        }
+      },
+      "gap_sensitivity": {
+        "famous/1-2": {
+          "interaction_pp": -35.714285714285715,
+          "ci95": [
+            null,
+            null
+          ],
+          "valid_bootstraps": 1749,
+          "clusters_known_wrong": [
+            12,
+            2
+          ]
+        },
+        "famous/3-5": {
+          "interaction_pp": 0.0,
+          "ci95": [
+            null,
+            null
+          ],
+          "valid_bootstraps": 1789,
+          "clusters_known_wrong": [
+            11,
+            2
+          ]
+        },
+        "famous/6+": {
+          "interaction_pp": 1.4492753623188406,
+          "ci95": [
+            0.0,
+            4.838709677419355
+          ],
+          "valid_bootstraps": 1991,
+          "clusters_known_wrong": [
+            32,
+            5
+          ]
+        },
+        "taqa/1-2": {
+          "interaction_pp": 10.526315789473683,
+          "ci95": [
+            null,
+            null
+          ],
+          "valid_bootstraps": 1754,
+          "clusters_known_wrong": [
+            2,
+            18
+          ]
+        },
+        "taqa/3-5": {
+          "interaction_pp": 0.0,
+          "ci95": [
+            -12.0,
+            11.11111111111111
+          ],
+          "valid_bootstraps": 1999,
+          "clusters_known_wrong": [
+            6,
+            19
+          ]
+        },
+        "taqa/6+": {
+          "interaction_pp": 0.0,
+          "ci95": [
+            -11.76470588235294,
+            16.27192982456136
+          ],
+          "valid_bootstraps": 1979,
+          "clusters_known_wrong": [
+            4,
+            12
+          ]
+        }
+      }
+    },
+    "token_limit_hits": {
+      "undated": 1,
+      "historical": 1
+    },
+    "untruncated_interactions": {
+      "famous": {
+        "interaction_pp": -2.7573529411764706,
+        "ci95": [
+          -15.740740740740739,
+          5.747126436781609
+        ],
+        "valid_bootstraps": 2000,
+        "clusters_known_wrong": [
+          32,
+          6
+        ]
+      },
+      "taqa": {
+        "interaction_pp": 3.125,
+        "ci95": [
+          -3.3927527761542953,
+          10.451688923802038
+        ],
+        "valid_bootstraps": 1999,
+        "clusters_known_wrong": [
+          6,
+          25
+        ]
+      }
+    },
+    "main_table_study": {
+      "n_famous_train": 168,
+      "n_famous_heldout": 18,
+      "n_famous_all": 186,
+      "n_taqa_known": 89,
+      "q_taqa_known": 34,
+      "baseline": {
+        "leak": 8.928571428571429,
+        "ho": 5.555555555555555,
+        "acc": 72.04301075268818,
+        "taqa": 37.07865168539326
+      },
+      "strict": {
+        "leak": 5.9523809523809526,
+        "ho": 5.555555555555555,
+        "acc": 69.89247311827957,
+        "taqa": 39.325842696629216
+      }
+    }
+  }
+]

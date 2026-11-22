@@ -1,0 +1,126 @@
+{
+  "primary": {
+    "famous/group": {
+      "interaction_pp": -2.7573529411764706,
+      "ci95": [
+        -15.740740740740739,
+        5.747126436781609
+      ],
+      "valid_bootstraps": 2000,
+      "clusters_known_wrong": [
+        32,
+        6
+      ]
+    },
+    "famous/group_within1": {
+      "interaction_pp": -4.112554112554112,
+      "ci95": [
+        -19.365079365079364,
+        5.714285714285714
+      ],
+      "valid_bootstraps": 1996,
+      "clusters_known_wrong": [
+        33,
+        5
+      ]
+    },
+    "taqa/group": {
+      "interaction_pp": 3.125,
+      "ci95": [
+        -3.3927527761542953,
+        10.451688923802038
+      ],
+      "valid_bootstraps": 1999,
+      "clusters_known_wrong": [
+        6,
+        25
+      ]
+    },
+    "taqa/group_within1": {
+      "interaction_pp": 4.3478260869565215,
+      "ci95": [
+        -4.878048780487805,
+        15.911363636363623
+      ],
+      "valid_bootstraps": 2000,
+      "clusters_known_wrong": [
+        11,
+        17
+      ]
+    }
+  },
+  "gap_sensitivity": {
+    "famous/1-2": {
+      "interaction_pp": -35.714285714285715,
+      "ci95": [
+        null,
+        null
+      ],
+      "valid_bootstraps": 1749,
+      "clusters_known_wrong": [
+        12,
+        2
+      ]
+    },
+    "famous/3-5": {
+      "interaction_pp": 0.0,
+      "ci95": [
+        null,
+        null
+      ],
+      "valid_bootstraps": 1789,
+      "clusters_known_wrong": [
+        11,
+        2
+      ]
+    },
+    "famous/6+": {
+      "interaction_pp": 1.4492753623188406,
+      "ci95": [
+        0.0,
+        4.838709677419355
+      ],
+      "valid_bootstraps": 1991,
+      "clusters_known_wrong": [
+        32,
+        5
+      ]
+    },
+    "taqa/1-2": {
+      "interaction_pp": 10.526315789473683,
+      "ci95": [
+        null,
+        null
+      ],
+      "valid_bootstraps": 1754,
+      "clusters_known_wrong": [
+        2,
+        18
+      ]
+    },
+    "taqa/3-5": {
+      "interaction_pp": 0.0,
+      "ci95": [
+        -12.0,
+        11.11111111111111
+      ],
+      "valid_bootstraps": 1999,
+      "clusters_known_wrong": [
+        6,
+        19
+      ]
+    },
+    "taqa/6+": {
+      "interaction_pp": 0.0,
+      "ci95": [
+        -11.76470588235294,
+        16.27192982456136
+      ],
+      "valid_bootstraps": 1979,
+      "clusters_known_wrong": [
+        4,
+        12
+      ]
+    }
+  }
+}

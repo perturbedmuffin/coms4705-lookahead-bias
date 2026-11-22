@@ -1,0 +1,5 @@
+# Keep the original Colab file bytes and collapse generated runs in PR reviews.
+results/date_recall/*_study_*/** -text linguist-generated=true
+results/date_recall/*_study_*/*.csv whitespace=cr-at-eol
+# This is the unchanged requirements file extracted by the original notebook.
+experiments/date_recall/requirements.txt whitespace=-blank-at-eof

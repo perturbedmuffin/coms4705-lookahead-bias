@@ -1,0 +1,104 @@
+{
+  "primary": {
+    "famous/group": {
+      "interaction_pp": -13.634085213032582,
+      "ci95": [
+        -30.530593958013316,
+        1.8536324786324687
+      ],
+      "valid_bootstraps": 2000,
+      "clusters_known_wrong": [
+        20,
+        13
+      ]
+    },
+    "famous/group_within1": {
+      "interaction_pp": -6.688963210702342,
+      "ci95": [
+        -26.668498168498168,
+        10.165343915343913
+      ],
+      "valid_bootstraps": 2000,
+      "clusters_known_wrong": [
+        24,
+        10
+      ]
+    },
+    "taqa/group": {
+      "interaction_pp": -13.636363636363635,
+      "ci95": [
+        null,
+        null
+      ],
+      "valid_bootstraps": 1299,
+      "clusters_known_wrong": [
+        1,
+        10
+      ]
+    },
+    "taqa/group_within1": {
+      "interaction_pp": -8.333333333333332,
+      "ci95": [
+        -25.0,
+        0.0
+      ],
+      "valid_bootstraps": 1956,
+      "clusters_known_wrong": [
+        3,
+        5
+      ]
+    }
+  },
+  "gap_sensitivity": {
+    "famous/1-2": {
+      "interaction_pp": 8.333333333333334,
+      "ci95": [
+        -23.589743589743588,
+        44.44444444444444
+      ],
+      "valid_bootstraps": 1993,
+      "clusters_known_wrong": [
+        10,
+        5
+      ]
+    },
+    "famous/3-5": {
+      "interaction_pp": -28.57142857142857,
+      "ci95": [
+        -60.0,
+        0.0
+      ],
+      "valid_bootstraps": 2000,
+      "clusters_known_wrong": [
+        7,
+        6
+      ]
+    },
+    "famous/6+": {
+      "interaction_pp": -16.414141414141415,
+      "ci95": [
+        -37.70213030503979,
+        0.0
+      ],
+      "valid_bootstraps": 2000,
+      "clusters_known_wrong": [
+        18,
+        10
+      ]
+    },
+    "taqa/1-2": null,
+    "taqa/3-5": {
+      "interaction_pp": -28.57142857142857,
+      "ci95": [
+        null,
+        null
+      ],
+      "valid_bootstraps": 1306,
+      "clusters_known_wrong": [
+        1,
+        6
+      ]
+    },
+    "taqa/6+": null
+  }
+}
