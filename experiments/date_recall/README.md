@@ -62,7 +62,7 @@ From the repository root, with Python 3.11 or later:
 ```sh
 python3 -m pip install -r experiments/date_recall/requirements-analysis.txt
 python3 experiments/date_recall/audit_results.py
-python3 report/milestone/make_tables.py
+python3 project_documents/milestone/make_tables.py
 ```
 
 The audit uses only saved files and NumPy. It verifies all prompts, responses, script/scorer hashes, identical sampled inputs,

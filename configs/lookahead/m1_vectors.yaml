@@ -1,4 +1,0 @@
-run_id: lookahead_m1_vectors
-model: Qwen/Qwen3-4B
-seed: 0
-n_pairs: 1000

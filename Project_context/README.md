@@ -16,4 +16,4 @@
 | `research/` | Background notes (long; optional) |
 
 Rules: no invented numbers (all come from `results/`); delete killed work, log one line in `02`; use `uv run`.
-Page: `results/site/index.html`. Milestone: `report/milestone/milestone.tex`.
+Page: `results/site/index.html`. Milestone: `project_documents/milestone/milestone.tex`.

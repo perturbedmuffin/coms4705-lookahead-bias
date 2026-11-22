@@ -1,7 +1,0 @@
-run_id: lookahead_paraphrase_test
-model: Qwen/Qwen3-4B
-seed: 0
-split: test
-ids_file: data/lookahead/eval_ids_test.json
-ids_key: known
-sample_batch: 64

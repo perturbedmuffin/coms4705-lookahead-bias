@@ -1,7 +1,0 @@
-{
- "command": "uv run python scripts/guardrail_lookahead.py configs/lookahead/g_m0_asof.yaml",
- "commit": "6b41f27",
- "started": "2026-11-08 04:54:31",
- "config": "configs/lookahead/g_m0_asof.yaml",
- "finished": "2026-11-08 04:57:21"
-}

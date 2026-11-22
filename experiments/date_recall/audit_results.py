@@ -17,7 +17,7 @@ import test_temporal_hypothesis as experiment
 EXPERIMENT = Path(__file__).resolve().parent
 ROOT = EXPERIMENT.parents[1]
 RESULTS = ROOT / 'results' / 'date_recall'
-REPORT = ROOT / 'report' / 'milestone'
+REPORT = ROOT / 'project_documents' / 'milestone'
 LEAK = {'leak', 'both'}
 
 

@@ -19,8 +19,8 @@ results/bench/**/cache/
 Project_context/course/
 *:Zone.Identifier
 
-# Live queue logs are appended to while jobs run; git must not rewrite them
-results/logs/run_*.log
+# Run logs stay local
+results/logs/
 
 # Local LaTeX build products; the reviewed milestone PDF stays tracked.
-report/milestone/build/
+project_documents/milestone/build/
