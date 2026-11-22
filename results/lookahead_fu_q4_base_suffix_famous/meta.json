@@ -1,0 +1,10 @@
+{
+ "command": "uv run python scripts/measure_lookahead.py configs/lookahead/followup/fu_q4_base_suffix_famous.yaml",
+ "commit": "77fdfdc",
+ "started": "2026-11-20 02:41:16",
+ "config": "configs/lookahead/followup/fu_q4_base_suffix_famous.yaml",
+ "finished": "2026-11-20 02:41:57",
+ "generate_seconds": 5.8,
+ "n_prompts": 1039,
+ "peak_vram_gb": 0.0
+}

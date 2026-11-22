@@ -1,0 +1,10 @@
+{
+ "command": "uv run python scripts/change_year_probe.py configs/lookahead/followup/fu_q8_changeyear.yaml",
+ "commit": "77fdfdc",
+ "started": "2026-11-20 02:20:30",
+ "config": "configs/lookahead/followup/fu_q8_changeyear.yaml",
+ "finished": "2026-11-20 02:27:15",
+ "generate_seconds": 344.7,
+ "n_prompts": 30665,
+ "peak_vram_gb": 0.0
+}

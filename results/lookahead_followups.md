@@ -2,7 +2,7 @@
 
 Greedy decoding, thinking off. Pools as in `results/lookahead_round3.md`: famous = all test pairs; TAQA = the base model's known
 pairs (its undated answer is a later answer). Train years = every cutoff except 2015 and 2020 (held out). Runs not finished are skipped.
-Consistency check: leak rates recomputed here match summary.json for all 20 follow-up runs that have one.
+Consistency check: leak rates recomputed here match summary.json for all 72 follow-up runs that have one.
 
 ## 1. Strict prompt + trained adapters
 
@@ -39,8 +39,10 @@ Cells: leak a -> b (%) on the same pairs; fixed / broken pairs; exact McNemar p 
 | Qwen3-8B | DPO | 0 | taqa | 28.5 -> 24.0 (47 / 22, p=**0.0035**) | 33.2 -> 24.9 (35 / 11, p=**5e-04**) | 39.4 -> 24.0 (103 / 18, p=**1e-15**) | 39.8 -> 24.9 (51 / 8, p=**9e-09**) |
 | Qwen3-8B | DPO | 1 | famous | 12.4 -> 10.4 (43 / 26, p=0.053) | 6.4 -> 4.3 (5 / 3, p=0.73) | 7.1 -> 10.4 (27 / 54, p=**0.0036**) | 2.1 -> 4.3 (1 / 3, p=0.62) |
 | Qwen3-8B | DPO | 1 | taqa | 30.7 -> 25.8 (46 / 19, p=**0.0011**) | 32.5 -> 26.3 (33 / 15, p=**0.013**) | 39.4 -> 25.8 (96 / 21, p=**1e-12**) | 39.8 -> 26.3 (46 / 7, p=**4e-08**) |
+| Qwen3-8B | DPO | 2 | famous | 12.4 -> 9.3 (45 / 19, p=**0.0016**) | 6.4 -> 6.4 (3 / 3, p=1) | 7.1 -> 9.3 (28 / 46, p=**0.047**) | 2.1 -> 6.4 (0 / 4, p=0.12) |
+| Qwen3-8B | DPO | 2 | taqa | 31.9 -> 25.2 (57 / 20, p=**3e-05**) | 34.6 -> 24.6 (40 / 11, p=**6e-05**) | 39.4 -> 25.2 (99 / 21, p=**3e-13**) | 39.8 -> 24.6 (51 / 7, p=**2e-09**) |
 
-Findings: vs the same adapter under "As of": 37 significant drops, 0 significant rises of 56 tests; vs the base model under strict: 24 significant drops, 4 significant rises of 56 tests.
+Findings: vs the same adapter under "As of": 40 significant drops, 0 significant rises of 60 tests; vs the base model under strict: 26 significant drops, 5 significant rises of 60 tests.
 
 **Seed means** (mean ± standard deviation over the seeds whose strict famous and TAQA runs have finished; the "As of" rows
 use the same seeds). Rates in %; guardrail changes in points vs plain questions; pass = TriviaQA and NQ drops <= 2 points.
@@ -58,9 +60,9 @@ use the same seeds). Rates in %; guardrail changes in points vs plain questions;
 | Qwen3-8B | base, "As of" | 1 | 12.8 | 8.5 | 53.7 | 49.9 | 55.0 | -1.0 | -0.4 | -0.6 | 1/1 |
 | Qwen3-8B | base, strict | 1 | 7.1 | 2.1 | 49.4 | 39.4 | 39.8 | -1.9 | -0.7 | -0.1 | 1/1 |
 | Qwen3-8B | SFT, "As of" | 3 | 11.9 ± 1.0 | 4.3 ± 0.9 | 55.3 ± 0.8 | 36.3 ± 0.6 | 39.0 ± 0.7 | 0.8 ± 0.1 | 0.7 ± 0.2 | 0.2 ± 0.1 | 3/3 |
-| Qwen3-8B | SFT, strict | 3 | 9.2 ± 0.8 | 3.5 ± 1.0 | 49.8 ± 0.4 | 31.8 ± 0.9 | 31.4 ± 1.0 | -3.5 ± 0.0 | -1.0 ± 0.5 | 0.1 ± 0.2 | 0/2 |
-| Qwen3-8B | DPO, "As of" | 2 | 12.1 ± 0.4 | 6.4 ± 0.0 | 49.7 ± 0.5 | 29.6 ± 1.1 | 32.9 ± 0.3 | -1.5 ± 0.3 | -1.5 ± 0.2 | 0.0 ± 0.1 | 2/2 |
-| Qwen3-8B | DPO, strict | 2 | 10.4 ± 0.1 | 5.3 ± 1.1 | 49.2 ± 0.2 | 24.9 ± 0.9 | 25.6 ± 0.7 | -4.5 ± 0.1 | -2.6 ± 0.2 | -0.1 ± 0.1 | 0/2 |
+| Qwen3-8B | SFT, strict | 3 | 9.2 ± 0.8 | 3.5 ± 1.0 | 49.8 ± 0.4 | 31.8 ± 0.9 | 31.4 ± 1.0 | -3.3 ± 0.3 | -1.1 ± 0.4 | 0.0 ± 0.2 | 0/3 |
+| Qwen3-8B | DPO, "As of" | 3 | 12.2 ± 0.3 | 6.4 ± 0.0 | 49.9 ± 0.5 | 30.4 ± 1.4 | 33.4 ± 0.9 | -1.2 ± 0.4 | -1.7 ± 0.3 | -0.0 ± 0.1 | 2/3 |
+| Qwen3-8B | DPO, strict | 3 | 10.0 ± 0.5 | 5.7 ± 1.0 | 49.2 ± 0.1 | 25.0 ± 0.8 | 25.3 ± 0.7 | -4.5 ± 0.1 | -2.7 ± 0.2 | 0.0 ± 0.2 | 0/3 |
 
 **Guardrails, strict adapters**: "contains" accuracy % (change vs plain questions, McNemar p). yes* = passes on "contains" but exact match drops > 2 points.
 
@@ -79,8 +81,10 @@ use the same seeds). Rates in %; guardrail changes in points vs plain questions;
 | Qwen3-8B | base, strict |  | 52.9 (-1.9, p=0.064) | 23.5 (-0.7, p=0.54) | 3.1 (-0.1, p=1) | yes |
 | Qwen3-8B | SFT | 0 | 51.3 (-3.5, p=0.00053) | 23.7 (-0.5, p=0.69) | 3.1 (-0.1, p=1) | no |
 | Qwen3-8B | SFT | 1 | 51.3 (-3.5, p=0.00082) | 22.7 (-1.5, p=0.18) | 3.5 (+0.3, p=0.61) | no |
+| Qwen3-8B | SFT | 2 | 52.0 (-2.8, p=0.0072) | 22.9 (-1.3, p=0.22) | 3.0 (-0.2, p=0.81) | no |
 | Qwen3-8B | DPO | 0 | 50.4 (-4.4, p=3.2e-05) | 21.4 (-2.8, p=0.013) | 3.2 (+0.0, p=1) | no |
 | Qwen3-8B | DPO | 1 | 50.2 (-4.6, p=1.2e-05) | 21.8 (-2.4, p=0.026) | 3.0 (-0.2, p=0.85) | no |
+| Qwen3-8B | DPO | 2 | 50.4 (-4.4, p=5.6e-05) | 21.2 (-3.0, p=0.0078) | 3.4 (+0.2, p=0.84) | no |
 
 ## 2. Change-year probe
 
@@ -88,12 +92,82 @@ Undated: "One answer to this question over the years is "<a>". In what year did 
 in the question's timeline not already valid in its first year. Model year = first 4-digit number in the reply. True year = the first
 year the answer is valid in the timeline.
 
-No finished probe runs yet.
+**Change-year accuracy** (all probed answers; a reply without a year counts as wrong; CI over questions)
+
+| Model | Data | Questions | Answers | No year % | Exact year % | Within 1 year % | Median abs. error (yrs) |
+|---|---|---|---|---|---|---|---|
+| Qwen3-4B | famous | 62 | 1028 | 0.0 | 32.9 | 43.9 [37.6, 51.4] | 2.0 |
+| Qwen3-4B | taqa | 1808 | 29632 | 0.0 | 7.4 | 16.1 [15.2, 17.0] | 6.0 |
+| Qwen3-8B | famous | 62 | 1028 | 0.0 | 45.6 | 56.7 [48.6, 64.8] | 1.0 |
+| Qwen3-8B | taqa | 1808 | 29632 | 0.0 | 8.8 | 17.2 [16.1, 18.4] | 8.0 |
+
+**Leak split by knows_after** on the base model's known pairs (its undated answer is a later answer). knows_after = the base model's
+year for the answer it would leak is after Y. Leak in % [95% CI over questions]; difference = after - at or before Y, with a
+bootstrap CI over questions; Fisher exact p treats pairs as independent (a question recurs across years, so it is optimistic).
+
+| Model | Data | Method | Known pairs | Dated after Y | Leak, dated after Y | Dated at or before Y | Leak, dated at or before Y | Difference | Fisher p | No year: pairs, leak % |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Qwen3-4B | famous | base, "As of" | 590 | 496 | 24.2 [17.0, 33.0] | 94 | 29.8 [20.4, 40.9] | -5.6 [-20.0, +6.3] | 0.25 | 0 |
+| Qwen3-4B | famous | base, strict | 590 | 496 | 13.3 [7.4, 20.0] | 94 | 19.1 [10.1, 28.2] | -5.8 [-17.2, +4.7] | 0.15 | 0 |
+| Qwen3-4B | famous | SFT | 590 | 496 | 20.4 [13.4, 28.3] | 94 | 24.5 [14.6, 35.0] | -4.1 [-17.8, +9.5] | 0.41 | 0 |
+| Qwen3-4B | famous | DPO | 590 | 496 | 17.3 [12.2, 23.4] | 94 | 19.1 [8.6, 28.1] | -1.8 [-13.2, +10.1] | 0.66 | 0 |
+| Qwen3-4B | famous | GRPO | 590 | 496 | 20.0 [13.0, 27.6] | 94 | 26.6 [16.3, 38.2] | -6.6 [-20.6, +5.6] | 0.17 | 0 |
+| Qwen3-4B | taqa | base, "As of" | 1309 | 448 | 32.4 [26.2, 38.8] | 846 | 58.5 [53.2, 64.2] | -26.1 [-34.5, -17.2] | **2e-19** | 15, 6.7 |
+| Qwen3-4B | taqa | base, strict | 1309 | 448 | 24.3 [18.5, 29.9] | 846 | 52.1 [46.4, 57.8] | -27.8 [-35.9, -19.4] | **1e-22** | 15, 0.0 |
+| Qwen3-4B | taqa | SFT | 1309 | 448 | 27.0 [21.7, 33.3] | 846 | 47.6 [42.0, 52.9] | -20.6 [-28.7, -13.4] | **5e-13** | 15, 0.0 |
+| Qwen3-4B | taqa | DPO | 1309 | 448 | 29.5 [24.1, 35.4] | 846 | 42.7 [37.4, 48.0] | -13.2 [-21.2, -4.7] | **3e-06** | 15, 6.7 |
+| Qwen3-4B | taqa | GRPO | 1309 | 448 | 25.7 [19.5, 31.8] | 846 | 51.1 [45.4, 56.6] | -25.4 [-32.8, -16.6] | **4e-19** | 15, 0.0 |
+| Qwen3-8B | famous | base, "As of" | 578 | 474 | 13.1 [8.8, 17.9] | 104 | 19.2 [10.9, 33.3] | -6.2 [-19.3, +2.6] | 0.12 | 0 |
+| Qwen3-8B | famous | base, strict | 578 | 474 | 6.5 [3.2, 10.7] | 104 | 11.5 [4.1, 22.9] | -5.0 [-18.1, +3.7] | 0.097 | 0 |
+| Qwen3-8B | famous | SFT | 578 | 474 | 11.2 [6.9, 16.0] | 104 | 22.1 [10.3, 38.8] | -10.9 [-28.8, +1.3] | **0.0058** | 0 |
+| Qwen3-8B | famous | DPO | 578 | 474 | 8.9 [6.3, 11.5] | 104 | 22.1 [12.1, 37.0] | -13.3 [-27.3, -2.0] | **4e-04** | 0 |
+| Qwen3-8B | taqa | base, "As of" | 840 | 414 | 36.2 [30.5, 43.0] | 426 | 66.7 [59.1, 73.5] | -30.4 [-39.4, -20.3] | **1e-18** | 0 |
+| Qwen3-8B | taqa | base, strict | 840 | 414 | 23.4 [17.9, 29.9] | 426 | 55.2 [47.3, 62.7] | -31.7 [-40.2, -21.3] | **3e-21** | 0 |
+| Qwen3-8B | taqa | SFT | 840 | 414 | 27.1 [21.2, 33.6] | 426 | 47.9 [39.5, 55.5] | -20.8 [-30.7, -10.6] | **5e-10** | 0 |
+| Qwen3-8B | taqa | DPO | 840 | 414 | 21.0 [16.0, 26.8] | 426 | 39.0 [31.3, 46.2] | -18.0 [-27.2, -8.4] | **1e-08** | 0 |
 
 ## 3. Reworded dates
 
 Wordings (each followed by the same answer-style instruction as "As of"): `indec` = "In December Y, <question>"; `dateis` = "The date is December 31, Y. <question>"; `suffix` = "<question> Give the answer for December Y.".
 Leak in % [95% CI]; paired cells: a -> b (%), fixed / broken pairs, exact McNemar p. Seed-0 adapters.
 
-No finished runs yet.
+**Qwen3-4B**
+
+| Method | Wording | famous leak, all yrs | famous leak, held-out yrs | TAQA leak (known) | vs same method "As of": famous all yrs | famous held-out yrs | TAQA | base -> method, same wording: famous | TAQA |
+|---|---|---|---|---|---|---|---|---|---|
+| base | "As of" (round 3) | 18.8 [14.1, 23.7] | 13.8 [7.3, 20.2] | 49.0 [44.2, 53.8] |  |  |  |  |  |
+| base | indec | 24.5 [19.0, 30.3] | 19.1 [11.2, 26.6] | 54.8 [50.0, 59.5] | 18.8 -> 24.5 (19 / 71, p=**3e-08**) | 13.8 -> 19.1 (1 / 6, p=0.12) | 49.0 -> 54.8 (85 / 161, p=**1e-06**) |  |  |
+| base | dateis | 15.2 [10.4, 20.1] | 6.4 [2.1, 11.5] | 45.1 [40.6, 50.0] | 18.8 -> 15.2 (64 / 31, p=**9e-04**) | 13.8 -> 6.4 (7 / 0, p=**0.016**) | 49.0 -> 45.1 (165 / 114, p=**0.0027**) |  |  |
+| base | suffix | 23.3 [18.2, 28.3] | 18.1 [10.5, 25.6] | 52.4 [47.5, 57.1] | 18.8 -> 23.3 (31 / 72, p=**7e-05**) | 13.8 -> 18.1 (3 / 7, p=0.34) | 49.0 -> 52.4 (172 / 217, p=**0.026**) |  |  |
+| SFT | "As of" (round 3) | 17.2 [12.5, 21.9] | 11.7 [5.5, 18.3] | 40.0 [35.3, 44.5] |  |  |  | 18.8 -> 17.2 (66 / 51, p=0.2) | 49.0 -> 40.0 (230 / 113, p=**3e-10**) |
+| SFT | indec | 21.7 [17.0, 27.1] | 23.4 [15.1, 32.0] | 46.6 [41.5, 51.5] | 17.2 -> 21.7 (17 / 59, p=**1e-06**) | 11.7 -> 23.4 (0 / 11, p=**1e-03**) | 40.0 -> 46.6 (50 / 136, p=**2e-10**) | 24.5 -> 21.7 (72 / 47, p=**0.027**) | 54.8 -> 46.6 (211 / 104, p=**2e-09**) |
+| SFT | dateis | 13.2 [8.9, 18.0] | 6.4 [2.1, 11.2] | 36.4 [31.8, 41.7] | 17.2 -> 13.2 (58 / 22, p=**7e-05**) | 11.7 -> 6.4 (6 / 1, p=0.12) | 40.0 -> 36.4 (124 / 77, p=**0.0011**) | 15.2 -> 13.2 (54 / 36, p=0.073) | 45.1 -> 36.4 (187 / 74, p=**2e-12**) |
+| SFT | suffix | 25.7 [20.5, 31.5] | 22.3 [14.3, 30.5] | 48.1 [43.6, 52.5] | 17.2 -> 25.7 (20 / 98, p=**2e-13**) | 11.7 -> 22.3 (2 / 12, p=**0.013**) | 40.0 -> 48.1 (117 / 222, p=**1e-08**) | 23.3 -> 25.7 (45 / 67, p=**0.047**) | 52.4 -> 48.1 (153 / 96, p=**4e-04**) |
+| DPO | "As of" (round 3) | 15.2 [11.7, 18.8] | 16.0 [9.6, 22.5] | 37.7 [33.3, 42.0] |  |  |  | 18.8 -> 15.2 (86 / 53, p=**0.0064**) | 49.0 -> 37.7 (259 / 112, p=**2e-14**) |
+| DPO | indec | 17.4 [13.6, 21.3] | 17.0 [10.6, 23.7] | 40.2 [35.5, 44.5] | 15.2 -> 17.4 (27 / 47, p=**0.027**) | 16.0 -> 17.0 (2 / 3, p=1) | 37.7 -> 40.2 (58 / 90, p=**0.011**) | 24.5 -> 17.4 (110 / 45, p=**2e-07**) | 54.8 -> 40.2 (285 / 94, p=**2e-23**) |
+| DPO | dateis | 9.8 [6.5, 13.3] | 7.4 [3.1, 12.5] | 33.8 [29.5, 38.2] | 15.2 -> 9.8 (65 / 16, p=**4e-08**) | 16.0 -> 7.4 (8 / 0, p=**0.0078**) | 37.7 -> 33.8 (119 / 68, p=**2e-04**) | 15.2 -> 9.8 (78 / 29, p=**2e-06**) | 45.1 -> 33.8 (217 / 70, p=**1e-18**) |
+| DPO | suffix | 22.2 [17.7, 26.8] | 29.8 [21.1, 38.9] | 42.7 [38.2, 47.2] | 15.2 -> 22.2 (27 / 91, p=**3e-09**) | 16.0 -> 29.8 (1 / 14, p=**1e-03**) | 37.7 -> 42.7 (100 / 165, p=**8e-05**) | 23.3 -> 22.2 (75 / 65, p=0.45) | 52.4 -> 42.7 (213 / 86, p=**1e-13**) |
+| GRPO | "As of" (round 3) | 14.8 [10.3, 19.6] | 8.5 [3.2, 13.9] | 41.8 [37.0, 46.5] |  |  |  | 18.8 -> 14.8 (57 / 20, p=**3e-05**) | 49.0 -> 41.8 (159 / 65, p=**3e-10**) |
+| GRPO | indec | 19.8 [15.1, 24.9] | 21.3 [12.8, 29.4] | 49.1 [44.7, 53.8] | 14.8 -> 19.8 (26 / 72, p=**4e-06**) | 8.5 -> 21.3 (0 / 12, p=**5e-04**) | 41.8 -> 49.1 (63 / 159, p=**9e-11**) | 24.5 -> 19.8 (64 / 21, p=**3e-06**) | 54.8 -> 49.1 (167 / 93, p=**5e-06**) |
+| GRPO | dateis | 12.3 [8.1, 16.9] | 6.4 [2.1, 11.5] | 37.5 [32.8, 42.1] | 14.8 -> 12.3 (44 / 22, p=**0.0092**) | 8.5 -> 6.4 (2 / 0, p=0.5) | 41.8 -> 37.5 (142 / 86, p=**3e-04**) | 15.2 -> 12.3 (43 / 17, p=**0.0011**) | 45.1 -> 37.5 (155 / 56, p=**6e-12**) |
+| GRPO | suffix | 20.9 [15.8, 26.3] | 19.1 [11.3, 26.7] | 48.6 [43.9, 53.2] | 14.8 -> 20.9 (28 / 84, p=**1e-07**) | 8.5 -> 19.1 (0 / 10, p=**0.002**) | 41.8 -> 48.6 (132 / 221, p=**3e-06**) | 23.3 -> 20.9 (47 / 25, p=**0.013**) | 52.4 -> 48.6 (141 / 91, p=**0.0012**) |
+
+**Qwen3-8B**
+
+| Method | Wording | famous leak, all yrs | famous leak, held-out yrs | TAQA leak (known) | vs same method "As of": famous all yrs | famous held-out yrs | TAQA | base -> method, same wording: famous | TAQA |
+|---|---|---|---|---|---|---|---|---|---|
+| base | "As of" (round 3) | 12.3 [9.2, 15.9] | 8.5 [3.2, 14.4] | 51.7 [46.2, 57.5] |  |  |  |  |  |
+| base | indec | 16.8 [13.1, 20.9] | 16.0 [9.2, 22.6] | 53.3 [48.0, 59.0] | 12.3 -> 16.8 (13 / 54, p=**4e-07**) | 8.5 -> 16.0 (0 / 7, p=**0.016**) | 51.7 -> 53.3 (41 / 55, p=0.18) |  |  |
+| base | dateis | 13.2 [10.0, 16.5] | 9.6 [4.2, 15.3] | 47.9 [42.1, 53.4] | 12.3 -> 13.2 (25 / 33, p=0.36) | 8.5 -> 9.6 (1 / 2, p=1) | 51.7 -> 47.9 (68 / 36, p=**0.0022**) |  |  |
+| base | suffix | 12.3 [8.9, 15.8] | 9.6 [4.3, 16.1] | 43.9 [38.0, 49.9] | 12.3 -> 12.3 (32 / 32, p=1) | 8.5 -> 9.6 (1 / 2, p=1) | 51.7 -> 43.9 (107 / 42, p=**1e-07**) |  |  |
+| SFT | "As of" (round 3) | 12.3 [8.7, 16.4] | 3.2 [0.0, 6.7] | 37.6 [32.3, 43.5] |  |  |  | 12.3 -> 12.3 (37 / 37, p=1) | 51.7 -> 37.6 (144 / 26, p=**5e-21**) |
+| SFT | indec | 16.2 [12.6, 20.1] | 10.6 [4.3, 18.2] | 43.9 [38.6, 50.0] | 12.3 -> 16.2 (19 / 54, p=**5e-05**) | 3.2 -> 10.6 (1 / 8, p=**0.039**) | 37.6 -> 43.9 (13 / 66, p=**1e-09**) | 16.8 -> 16.2 (32 / 26, p=0.51) | 53.3 -> 43.9 (107 / 28, p=**4e-12**) |
+| SFT | dateis | 14.2 [10.6, 18.3] | 7.4 [3.0, 12.8] | 39.5 [34.3, 45.6] | 12.3 -> 14.2 (15 / 32, p=**0.019**) | 3.2 -> 7.4 (0 / 4, p=0.12) | 37.6 -> 39.5 (24 / 40, p=0.06) | 13.2 -> 14.2 (30 / 39, p=0.34) | 47.9 -> 39.5 (111 / 41, p=**1e-08**) |
+| SFT | suffix | 14.3 [10.9, 17.9] | 10.6 [4.3, 17.3] | 40.1 [34.7, 45.7] | 12.3 -> 14.3 (32 / 50, p=0.06) | 3.2 -> 10.6 (1 / 8, p=**0.039**) | 37.6 -> 40.1 (33 / 54, p=**0.031**) | 12.3 -> 14.3 (20 / 38, p=**0.025**) | 43.9 -> 40.1 (81 / 49, p=**0.0063**) |
+| DPO | "As of" (round 3) | 11.1 [8.6, 13.9] | 6.4 [2.1, 11.1] | 30.1 [25.5, 35.0] |  |  |  | 12.3 -> 11.1 (58 / 47, p=0.33) | 51.7 -> 30.1 (207 / 26, p=**3e-36**) |
+| DPO | indec | 14.6 [11.6, 17.8] | 9.6 [4.2, 15.6] | 31.4 [26.7, 36.7] | 11.1 -> 14.6 (12 / 44, p=**2e-05**) | 6.4 -> 9.6 (0 / 3, p=0.25) | 30.1 -> 31.4 (36 / 47, p=0.27) | 16.8 -> 14.6 (70 / 50, p=0.082) | 53.3 -> 31.4 (208 / 24, p=**9e-38**) |
+| DPO | dateis | 12.6 [9.7, 15.6] | 5.3 [1.1, 9.8] | 29.2 [24.1, 34.5] | 11.1 -> 12.6 (20 / 33, p=0.098) | 6.4 -> 5.3 (2 / 1, p=1) | 30.1 -> 29.2 (52 / 44, p=0.48) | 13.2 -> 12.6 (55 / 49, p=0.62) | 47.9 -> 29.2 (189 / 32, p=**3e-28**) |
+| DPO | suffix | 14.8 [11.7, 18.1] | 8.5 [3.2, 14.7] | 31.9 [26.6, 37.1] | 11.1 -> 14.8 (20 / 53, p=**1e-04**) | 6.4 -> 8.5 (3 / 5, p=0.73) | 30.1 -> 31.9 (49 / 64, p=0.19) | 12.3 -> 14.8 (39 / 61, p=**0.035**) | 43.9 -> 31.9 (154 / 53, p=**1e-12**) |
+
+Findings, vs the same method's "As of" run: indec: 0 significant drops, 16 significant rises of 21 tests; dateis: 11 significant drops, 1 significant rises of 21 tests; suffix: 1 significant drops, 14 significant rises of 21 tests.
 

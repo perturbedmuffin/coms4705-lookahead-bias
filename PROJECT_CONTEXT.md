@@ -10,7 +10,10 @@ _Last updated: 2026-11-22 (line charts)_
 - Milestone v2 (11-22): TA feedback, "Question, input and output" paragraph (Nabeil's comment + professor's input/output ask), red removed.
 - Removed from git: run logs (`results/logs/`, now ignored), old phase 2-4 runs (steering vector, as-of token, early LoRA: results
   lookahead_{f,g,p,r,t,val,go,m1,m2,m2v2,m3}_*, their configs and scripts). All in git history.
-- F2/F3 queue finished 18:18 (FOLLOWUP2_DONE). Its new run dirs and `results/lookahead_followups.md` are NOT committed: verify first (F4).
+- F2/F3 done and verified 11-22 (F4): 72 follow-up runs recompute exactly from outputs; sampled McNemar cells, change-year accuracy and
+  the knows_after split match `results/lookahead_followups.md`. Committed. Findings: "In December Y" and suffix wordings RAISE leaks
+  (indec 16/21, suffix 14/21 significant rises); "The date is December 31, Y." lowers them (11/21). Strict on DPO (4B, 8B) and 8B SFT
+  fails the TriviaQA guardrail. TAQA leaks are far lower when the model dates the leaked answer after Y (4B 32 vs 59%).
 
 ### 11-22: milestone due 11-23; team meets 11-22 to review, then iterate with Claude once or twice
 - Main checkout is now on branch `milestone-feedback` (pushed; tracks origin/milestone-feedback):
