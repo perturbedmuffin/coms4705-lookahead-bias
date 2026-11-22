@@ -29,6 +29,9 @@
   }%
 }{\end{list}}
 
+\newcommand{\ours}[1]{\textcolor{red}{\textbf{#1}}} % bold red: revisions made on top of Jae's (TA feedback)
+% Cut for space in that revision (deletions cannot be shown in red): the DPO loss is inline instead of a display equation;
+% Data lost "(4B: 567 famous, 1,226 of 28,122 TAQA candidates)" and "the never-trained". Page budget measured on Jae's PDF.
 
 \newif\ifshowinstructions
 \showinstructionstrue
@@ -113,15 +116,12 @@ Asked ``As of December 2014, who is the US President?'', a model should say Bara
 
 \paragraph{Task and baselines.} The input is ``As of December $Y$, $\langle$question$\rangle$ Answer with only the answer, in a few words.'' Given yearly gold answers, an output is \emph{correct} if it matches an answer valid at $Y$ and a \emph{leak} if it matches one first valid after $Y$ (excluding aliases and recurring answers); otherwise it is an \emph{abstention} or \emph{other}. The strongest match (exact, contained, partial) decides. The baseline is the base model with this prompt. Prompting methods: \emph{strict} prepends ``Use only information available before January 1, $Y{+}1$.''; \emph{3-shot} adds three solved dated examples; \emph{self-check} verifies the draft against $Y$; \emph{timeline-first} lists answers by year, then picks $Y$'s \cite{zheng2024stepback}.
 
-\paragraph{Fine-tuning.} LoRA adapters \cite{hu2022lora}, evaluated with the baseline prompt, are trained only on \emph{known} facts (famous training series; TAQA pairs the base model already answers), to teach \emph{when} to state a fact, not new facts. \textbf{SFT + replay} trains on year-$Y$ answers plus 2,000 NQ-Open questions answered by the base model itself \cite{snell2022context}. \textbf{Year-swapped DPO} \cite{rafailov2023dpo} uses our pairs: if answer $a$ at $Y_1$ is replaced by $b$ by $Y_2$, we add $(x_{Y_1}, a \succ b)$ and $(x_{Y_2}, b \succ a)$, which only a date-reading model satisfies. With $\rho(y) = \log \pi_\theta(y|x) - \log \pi_{\mathrm{ref}}(y|x)$,
-\begin{equation}
-\mathcal{L} = -\log \sigma\big(\beta\,[\rho(y_w) - \rho(y_l)]\big) - \lambda \log \pi_\theta(y_w|x), \qquad \beta = 0.1,\ \lambda = 0.2 .
-\end{equation}
-\textbf{GRPO pilot} \cite{shao2024deepseekmath} (4B): we score 8 samples per prompt with TEMPO's mode separation \cite{zhang2026tempo}, $r_i = -\mathbb{1}[\ell_i{=}\mathrm{leak}]$ if any sample leaks and $r_i = \mathbb{1}[\ell_i{=}\mathrm{correct}]$ otherwise. \textbf{Code:} we wrote the data pipeline, scorer, known-only filter, DPO pairs, GRPO reward, prompts and evaluation, on top of Transformers \cite{wolf2020transformers}, PEFT \cite{mangrulkar2022peft}, TRL \cite{vonwerra2020trl}, bitsandbytes \cite{dettmers2023qlora} and vLLM \cite{kwon2023vllm}.
+\paragraph{Fine-tuning.} LoRA adapters \cite{hu2022lora}, evaluated with the baseline prompt, are trained only on \emph{known} facts (famous training series; TAQA pairs the base model already answers), to teach \emph{when} to state a fact, not new facts. \textbf{SFT + replay} trains on year-$Y$ answers plus 2,000 NQ-Open questions answered by the base model itself \cite{snell2022context}. \textbf{Year-swapped DPO} \cite{rafailov2023dpo} uses our pairs: if answer $a$ at $Y_1$ is replaced by $b$ by $Y_2$, we add $(x_{Y_1}, a \succ b)$ and $(x_{Y_2}, b \succ a)$, which only a date-reading model satisfies. With $\rho(y) = \log \pi_\theta(y|x) - \log \pi_{\mathrm{ref}}(y|x)$, \ours{the loss is $-\log \sigma(\beta[\rho(y_w) - \rho(y_l)]) - \lambda \log \pi_\theta(y_w|x)$, $\beta = 0.1$, $\lambda = 0.2$.}
+\textbf{GRPO pilot} \cite{shao2024deepseekmath} (4B)\ours{, after TEMPO \cite{zhang2026tempo} (LLM backtesting), which scores a group of samples only on leakage ($e^{-0.5 n_{\mathrm{leak}}}$ each) if any makes a post-cutoff claim, and clean groups on the task, as mixing both drowns the leak signal. For 8 samples per prompt, $r_i = -\mathbf{1}[\ell_i{=}\mathrm{leak}]$ if any leaks, else $\mathbf{1}[\ell_i{=}\mathrm{correct}]$; wrong answers and abstentions get 0, so refusing never beats a wrong answer.} \textbf{Code:} we wrote the data pipeline, scorer, known-only filter, DPO pairs, GRPO reward, prompts and evaluation, on top of Transformers \cite{wolf2020transformers}, PEFT \cite{mangrulkar2022peft}, TRL \cite{vonwerra2020trl}, bitsandbytes \cite{dettmers2023qlora} and vLLM \cite{kwon2023vllm}.
 
 \section{Experiments}
 
-\paragraph{Data.} \textbf{TAQA} \cite{zhao2024setclock}: dropping questions with a year, another split's page title or no answer change leaves 9,862/918/8,750 train/dev/test questions, disjoint by page; we test on 1,808. \textbf{Famous events} (ours): 124 office-holder and event series from Wikidata \cite{vrandecic2014wikidata}, checked against Wikipedia; 62 test series give 915 question--year pairs ($Y$ = 2005--2021), 94 in the never-trained held-out years 2015 and 2020. \textbf{Training pairs} (4B/8B/27B): 1,793/2,288/1,763 for SFT (4B: 567 famous, 1,226 of 28,122 TAQA candidates) and 5,510/5,598/5,624 for DPO. \textbf{Guardrails}: 1,000 TriviaQA \cite{joshi2017triviaqa}, NQ-Open \cite{kwiatkowski2019nq,lee2019latent} and SimpleQA \cite{wei2024simpleqa} questions each. \added{We sampled 62 famous and 200 TAQA questions before generation for the date-recall analysis, giving 186 and 594 dated pairs.}
+\paragraph{Data.} \textbf{TAQA} \cite{zhao2024setclock}: dropping questions with a year, another split's page title or no answer change leaves 9,862/918/8,750 train/dev/test questions, disjoint by page; we test on 1,808. \textbf{Famous events} (ours): 124 office-holder and event series from Wikidata \cite{vrandecic2014wikidata}, checked against Wikipedia; 62 test series give 915 question--year pairs ($Y$ = 2005--2021), 94 in held-out years 2015 and 2020. \textbf{Training pairs} (4B/8B/27B): 1,793/2,288/1,763 for SFT and 5,510/5,598/5,624 for DPO. \textbf{Guardrails}: 1,000 TriviaQA \cite{joshi2017triviaqa}, NQ-Open \cite{kwiatkowski2019nq,lee2019latent} and SimpleQA \cite{wei2024simpleqa} questions each. \added{We sampled 62 famous and 200 TAQA questions before generation for the date-recall analysis, giving 186 and 594 dated pairs.}
 
 \noindent\added{\textbf{Evaluation.}}
 \begin{experimentitems}
@@ -141,7 +141,7 @@ Asked ``As of December 2014, who is the US President?'', a model should say Bara
 
 \section{Future Work}
 \added{By Dec 17, we will test longer GRPO training, mode-separation ablations, strict prompting with adapters, and reworded dates. We will also validate the probes, test supplied dates, check exact-match guardrails, and finish the error analysis. Implicit hindsight remains a stretch goal \cite{jia2026hindsight}. Since the proposal, 27B QLoRA and seeds are complete; DPO uses all training-year pairs after nearest-year training failed.}
-% TODO(team): if the proposal feedback asked for anything specific, say here how we addressed it.
+\ours{Proposal feedback: TEMPO and our reward are now detailed (Section 1); we will test reward variants, e.g., leak $<$ wrong $<$ abstain $<$ correct.}
 
 \clearpage
 \begin{table}[t]
