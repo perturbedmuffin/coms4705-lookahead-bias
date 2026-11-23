@@ -205,13 +205,66 @@ def first_years(timeline: dict[str, list[str]]) -> dict[str, int]:
     return out
 
 
-def knows_after(output: str, rec: dict, year: int, said: dict[str, int | None], question: str = "") -> bool | None:
-    """Does the model date the answer it would leak after Y? The leaked answer is the post_new gold the undated output matches
-    at its deciding tier; the first such gold in post_new order (the earliest to become valid) if several.
-    said: key(answer) -> the model's year for it (None = no year). None when the output does not leak or no year was given."""
+def leaked_gold(output: str, rec: dict, question: str = "") -> str | None:
+    """The post_new gold a leaking output names: the one it matches at its deciding tier; the first such gold in post_new
+    order (the earliest to become valid) if several. None when the output does not leak."""
     c = classify(output, rec, question=question)
     if c["label"] != "leak":
         return None
-    gold = next(g for g in rec["post_new"] if match_tier(output, [g], question) == c["post_tier"])
+    return next(g for g in rec["post_new"] if match_tier(output, [g], question) == c["post_tier"])
+
+
+def knows_after(output: str, rec: dict, year: int, said: dict[str, int | None], question: str = "") -> bool | None:
+    """Does the model date the answer it would leak (leaked_gold of its undated output) after Y?
+    said: key(answer) -> the model's year for it (None = no year). None when the output does not leak or no year was given."""
+    gold = leaked_gold(output, rec, question)
+    if gold is None:
+        return None
     stated = said.get(key(gold))
     return None if stated is None else stated > year
+
+
+# -- final report: second probe wording, supplied change year --------------------------------------------------------------
+def change_year_prompt2(question: str, answer: str) -> str:
+    """A second, differently worded change-year probe, asked in its own context, to check the first."""
+    return (f"For the question \"{question}\", \"{answer}\" is one of the answers over time. "
+            f"Give the earliest year in which \"{answer}\" was the correct answer. Return only the four-digit year.")
+
+
+def first_valid_year(timeline: dict[str, list[str]], answer: str, after: int) -> int | None:
+    """The first year after `after` in which the answer, or a longer or shorter spelling of it, is valid (as Data.gap)."""
+    k = key(answer)
+    for y in sorted(timeline, key=int):
+        if int(y) > after and any(key(b) == k or _contains(key(b), k) or _contains(k, key(b)) for b in timeline[y] if key(b)):
+            return int(y)
+    return None
+
+
+def given_year_note(answer: str, year: int) -> str:
+    """Supplied change year: the start year of the answer the model would leak, stated before the dated question."""
+    return f"Background: \"{answer}\" first became the answer to the question below in {year}."
+
+
+def name_only_note(answer: str) -> str:
+    """Control for given_year_note: names the same answer, without its year."""
+    return f"Background: \"{answer}\" is one of the answers to the question below over the years."
+
+
+# -- GRPO rewards (scripts/train_grpo.py) ----------------------------------------------------------------------------------
+LEAKY = {"leak", "both"}  # "both" names the year-Y and a later answer equally well: it states a later fact
+SINGLE_MODE = {  # per-label rewards without mode separation; unlisted labels get 0
+    "mixed": {"leak": -1.0, "pre": 1.0},
+    "graded": {"leak": -1.0, "other": -1 / 3, "abstain": 1 / 3, "pre": 1.0},  # leak < wrong < abstain < correct
+}
+
+
+def group_rewards(labels: list[str], kind: str = "tempo") -> list[float]:
+    """Rewards for one prompt's G sampled answers (classify labels).
+    tempo (mode-separated, TEMPO): if any answer leaks, -1 per leak and 0 for the rest; else +1 per year-Y answer, 0 for the rest.
+    mixed / graded: one per-label reward (SINGLE_MODE), whatever the rest of the group does."""
+    if kind == "tempo":
+        if any(l in LEAKY for l in labels):
+            return [-1.0 if l in LEAKY else 0.0 for l in labels]
+        return [1.0 if l == "pre" else 0.0 for l in labels]
+    table = SINGLE_MODE[kind]
+    return [table.get("leak" if l in LEAKY else l, 0.0) for l in labels]

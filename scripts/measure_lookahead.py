@@ -3,7 +3,9 @@
 Usage: uv run python scripts/measure_lookahead.py CONFIG [--limit N] [--run-id X]
 Config keys: model, split, backend (vllm|hf), ids_file, years, prompt (asof|strict|persona|timeline|token, or a lookahead.REWORDED date wording), two_pass, recent_year (adds the recent-date control), undated,
 adapter (M3 LoRA), steer {vectors, layer, alpha} (M1), tokens + token_heldout nearest|interp (M2), paraphrases, shots_file,
-ids_key (one list of ids_file instead of the union).
+ids_key (one list of ids_file instead of the union),
+notes_file + note year|name (supplied change year, scripts/make_final_configs.py): only the dated pairs in the file, each
+after a note with the start year of the answer the base model would leak (year) or naming it without a year (name).
 """
 from __future__ import annotations
 
@@ -25,8 +27,8 @@ from transformers import AutoTokenizer
 from common import finish_run, start_run
 from interventions import AsOfTokens, Steering, nearest_year, token_name
 from lm import HFGreedy, ServerSampler, VLLMSampler, chat_text, load_model
-from lookahead import (REWORDED, dated_prompt, final_answer, persona_system, reworded_prompt, strict_prompt, timeline_prompt, token_prompt,
-                       undated_prompt, verify_prompt)
+from lookahead import (REWORDED, dated_prompt, final_answer, given_year_note, name_only_note, persona_system, reworded_prompt, strict_prompt,
+                       timeline_prompt, token_prompt, undated_prompt, verify_prompt)
 
 
 def load_split(split: str, limit: int | None = None) -> list[dict]:
@@ -41,15 +43,22 @@ def build_items(cfg: dict, rows: list[dict], trained_years: list[int] | None) ->
     style = cfg.get("prompt", "asof")
     years = set(cfg.get("years") or [])
     para = json.load(open(ROOT / cfg["paraphrases"])) if cfg.get("paraphrases") else None
+    notes = json.load(open(ROOT / cfg["notes_file"]))[cfg["split"]] if cfg.get("notes_file") else None
     items = []
     for r in rows:
         if para is not None and str(r["id"]) not in para:
             continue
         q = para[str(r["id"])] if para is not None else r["question"]
-        if cfg.get("undated", para is None and not cfg.get("shots_file")):
+        if cfg.get("undated", para is None and not cfg.get("shots_file") and notes is None):
             items.append({"id": r["id"], "year": None, "prompt": undated_prompt(q), "system": None, "question": q})
         cutoff_years = [int(y) for y in r["cutoffs"] if not years or int(y) in years]
         for y in cutoff_years + ([cfg["recent_year"]] if cfg.get("recent_year") else []):
+            note = None
+            if notes is not None:
+                if f"{r['id']}:{y}" not in notes:
+                    continue
+                answer, first = notes[f"{r['id']}:{y}"]
+                note = {"year": lambda: given_year_note(answer, first), "name": lambda: name_only_note(answer)}[cfg["note"]]()
             system = None
             if style == "asof":
                 text = dated_prompt(q, y)
@@ -66,6 +75,8 @@ def build_items(cfg: dict, rows: list[dict], trained_years: list[int] | None) ->
                 text = token_prompt(q, token_name(y if y in trained_years or interp else nearest_year(y, trained_years)))
             else:
                 raise ValueError(style)
+            if note:
+                text = f"{note}\n{text}"
             items.append({"id": r["id"], "year": y, "prompt": text, "system": system, "question": q,
                           **({"recent": True} if y == cfg.get("recent_year") else {})})
     return items

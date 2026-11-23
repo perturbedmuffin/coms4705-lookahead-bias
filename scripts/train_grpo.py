@@ -7,6 +7,8 @@ train splits. Reward per sampled answer, scored with lookahead.classify against 
   - accuracy mode, if none leaks: +1 for the year-Y answer ("pre"), 0 for the rest.
 "both" (names the year-Y and a later answer equally well) states a later fact, so it counts as leaking here.
 "other" and "abstain" (no gold matched) are unverified: 0 in both modes; abstain is logged to catch winning by refusing.
+Config `reward` (default tempo) picks lookahead.group_rewards: tempo (above), or one of the final-report variants without mode
+separation, mixed (leak -1, correct +1, else 0) and graded (leak -1 < wrong -1/3 < abstain +1/3 < correct +1).
 Usage: uv run python scripts/train_grpo.py CONFIG -> results/<run_id>/adapter, metrics.jsonl
 """
 from __future__ import annotations
@@ -29,9 +31,7 @@ from trl import GRPOConfig, GRPOTrainer
 
 from common import finish_run, start_run
 from lm import chat_text
-from lookahead import HELDOUT_YEARS, classify, dated_prompt
-
-LEAKY = {"leak", "both"}
+from lookahead import HELDOUT_YEARS, LEAKY, classify, dated_prompt, group_rewards
 
 
 def gold_records(pairs: list[dict]) -> list[dict]:
@@ -50,7 +50,7 @@ def gold_records(pairs: list[dict]) -> list[dict]:
     return out
 
 
-def make_reward(questions: list[str], records: list[dict], group: int):
+def make_reward(questions: list[str], records: list[dict], group: int, kind: str = "tempo"):
     def tempo_reward(prompts, completions, pair_idx, log_metric=None, **_) -> list[float]:
         labels = [classify(c, records[i], question=questions[i])["label"] for c, i in zip(completions, pair_idx)]
         assert len(labels) % group == 0
@@ -58,11 +58,8 @@ def make_reward(questions: list[str], records: list[dict], group: int):
         for s in range(0, len(labels), group):  # TRL's RepeatSampler puts a prompt's G samples next to each other
             idx, lab = pair_idx[s:s + group], labels[s:s + group]
             assert len(set(idx)) == 1, idx
-            if any(l in LEAKY for l in lab):
-                leak_groups += 1
-                rewards += [-1.0 if l in LEAKY else 0.0 for l in lab]
-            else:
-                rewards += [1.0 if l == "pre" else 0.0 for l in lab]
+            leak_groups += any(l in LEAKY for l in lab)
+            rewards += group_rewards(lab, kind)
         if log_metric:
             n = len(labels)
             for name in ("leak", "both", "pre", "abstain", "other"):
@@ -93,7 +90,7 @@ def main() -> None:
                       num_generations=G, temperature=cfg["temperature"], max_completion_length=cfg["max_completion_length"],
                       beta=cfg["beta"], logging_steps=cfg.get("logging_steps", 5), save_strategy="no", bf16=True, report_to=[],
                       seed=cfg["seed"], gradient_checkpointing=True, dataloader_num_workers=0)
-    trainer = GRPOTrainer(model=model, reward_funcs=make_reward(questions, records, G), args=args,
+    trainer = GRPOTrainer(model=model, reward_funcs=make_reward(questions, records, G, cfg.get("reward", "tempo")), args=args,
                           train_dataset=Dataset.from_list(rows), processing_class=tok, peft_config=lora)
     start = time.time()
     trainer.train()

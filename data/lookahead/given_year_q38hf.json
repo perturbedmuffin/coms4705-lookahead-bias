@@ -1,0 +1,5074 @@
+{
+"famous_test": {
+"1000000:2005": [
+"Kansas City Chiefs",
+2020
+],
+"1000000:2006": [
+"Kansas City Chiefs",
+2020
+],
+"1000000:2007": [
+"Kansas City Chiefs",
+2020
+],
+"1000000:2008": [
+"Kansas City Chiefs",
+2020
+],
+"1000000:2009": [
+"Kansas City Chiefs",
+2020
+],
+"1000000:2010": [
+"Kansas City Chiefs",
+2020
+],
+"1000000:2011": [
+"Kansas City Chiefs",
+2020
+],
+"1000000:2012": [
+"Kansas City Chiefs",
+2020
+],
+"1000000:2013": [
+"Kansas City Chiefs",
+2020
+],
+"1000000:2014": [
+"Kansas City Chiefs",
+2020
+],
+"1000000:2015": [
+"Kansas City Chiefs",
+2020
+],
+"1000000:2016": [
+"Kansas City Chiefs",
+2020
+],
+"1000000:2017": [
+"Kansas City Chiefs",
+2020
+],
+"1000000:2018": [
+"Kansas City Chiefs",
+2020
+],
+"1000000:2019": [
+"Kansas City Chiefs",
+2020
+],
+"1000001:2005": [
+"Los Angeles Dodgers",
+2020
+],
+"1000001:2006": [
+"Los Angeles Dodgers",
+2020
+],
+"1000001:2007": [
+"Los Angeles Dodgers",
+2020
+],
+"1000001:2008": [
+"Los Angeles Dodgers",
+2020
+],
+"1000001:2009": [
+"Los Angeles Dodgers",
+2020
+],
+"1000001:2010": [
+"Los Angeles Dodgers",
+2020
+],
+"1000001:2011": [
+"Los Angeles Dodgers",
+2020
+],
+"1000001:2012": [
+"Los Angeles Dodgers",
+2020
+],
+"1000001:2013": [
+"Los Angeles Dodgers",
+2020
+],
+"1000001:2014": [
+"Los Angeles Dodgers",
+2020
+],
+"1000001:2015": [
+"Los Angeles Dodgers",
+2020
+],
+"1000001:2016": [
+"Los Angeles Dodgers",
+2020
+],
+"1000001:2017": [
+"Los Angeles Dodgers",
+2020
+],
+"1000001:2018": [
+"Los Angeles Dodgers",
+2020
+],
+"1000001:2019": [
+"Los Angeles Dodgers",
+2020
+],
+"1000002:2005": [
+"Boston Celtics",
+2008
+],
+"1000002:2006": [
+"Boston Celtics",
+2008
+],
+"1000002:2007": [
+"Boston Celtics",
+2008
+],
+"1000003:2006": [
+"Florida Panthers",
+2024
+],
+"1000003:2007": [
+"Florida Panthers",
+2024
+],
+"1000003:2008": [
+"Florida Panthers",
+2024
+],
+"1000003:2009": [
+"Florida Panthers",
+2024
+],
+"1000003:2010": [
+"Florida Panthers",
+2024
+],
+"1000003:2011": [
+"Florida Panthers",
+2024
+],
+"1000003:2012": [
+"Florida Panthers",
+2024
+],
+"1000003:2013": [
+"Florida Panthers",
+2024
+],
+"1000003:2014": [
+"Florida Panthers",
+2024
+],
+"1000003:2015": [
+"Florida Panthers",
+2024
+],
+"1000003:2016": [
+"Florida Panthers",
+2024
+],
+"1000003:2017": [
+"Florida Panthers",
+2024
+],
+"1000003:2018": [
+"Florida Panthers",
+2024
+],
+"1000003:2019": [
+"Florida Panthers",
+2024
+],
+"1000003:2020": [
+"Florida Panthers",
+2024
+],
+"1000003:2021": [
+"Florida Panthers",
+2024
+],
+"1000005:2005": [
+"Manchester City",
+2012
+],
+"1000005:2006": [
+"Manchester City",
+2012
+],
+"1000005:2007": [
+"Manchester City",
+2012
+],
+"1000005:2008": [
+"Manchester City",
+2012
+],
+"1000005:2009": [
+"Manchester City",
+2012
+],
+"1000005:2010": [
+"Manchester City",
+2012
+],
+"1000005:2011": [
+"Manchester City",
+2012
+],
+"1000008:2005": [
+"Inter Milan",
+2006
+],
+"1000009:2005": [
+"Paris Saint-Germain FC",
+2013
+],
+"1000009:2006": [
+"Paris Saint-Germain FC",
+2013
+],
+"1000009:2007": [
+"Paris Saint-Germain FC",
+2013
+],
+"1000009:2008": [
+"Paris Saint-Germain FC",
+2013
+],
+"1000009:2009": [
+"Paris Saint-Germain FC",
+2013
+],
+"1000009:2010": [
+"Paris Saint-Germain FC",
+2013
+],
+"1000009:2011": [
+"Paris Saint-Germain FC",
+2013
+],
+"1000009:2012": [
+"Paris Saint-Germain FC",
+2013
+],
+"1000012:2006": [
+"Argentina national football team",
+2022
+],
+"1000012:2010": [
+"Argentina national football team",
+2022
+],
+"1000012:2014": [
+"Argentina national football team",
+2022
+],
+"1000012:2018": [
+"Argentina national football team",
+2022
+],
+"1000014:2007": [
+"Argentina national football team",
+2021
+],
+"1000014:2011": [
+"Argentina national football team",
+2021
+],
+"1000014:2015": [
+"Argentina national football team",
+2021
+],
+"1000014:2016": [
+"Argentina national football team",
+2021
+],
+"1000014:2019": [
+"Argentina national football team",
+2021
+],
+"1000019:2005": [
+"Tadej Pogačar",
+2024
+],
+"1000019:2006": [
+"Tadej Pogačar",
+2024
+],
+"1000019:2007": [
+"Tadej Pogačar",
+2024
+],
+"1000019:2008": [
+"Tadej Pogačar",
+2024
+],
+"1000019:2009": [
+"Tadej Pogačar",
+2024
+],
+"1000019:2010": [
+"Tadej Pogačar",
+2024
+],
+"1000019:2012": [
+"Tadej Pogačar",
+2024
+],
+"1000019:2013": [
+"Tadej Pogačar",
+2024
+],
+"1000019:2014": [
+"Tadej Pogačar",
+2024
+],
+"1000019:2015": [
+"Tadej Pogačar",
+2024
+],
+"1000019:2016": [
+"Tadej Pogačar",
+2024
+],
+"1000019:2017": [
+"Tadej Pogačar",
+2024
+],
+"1000019:2018": [
+"Tadej Pogačar",
+2024
+],
+"1000019:2019": [
+"Tadej Pogačar",
+2024
+],
+"1000019:2020": [
+"Tadej Pogačar",
+2024
+],
+"1000019:2021": [
+"Tadej Pogačar",
+2024
+],
+"1000021:2005": [
+"Scottie Scheffler",
+2022
+],
+"1000021:2006": [
+"Scottie Scheffler",
+2022
+],
+"1000021:2007": [
+"Scottie Scheffler",
+2022
+],
+"1000021:2008": [
+"Scottie Scheffler",
+2022
+],
+"1000021:2009": [
+"Scottie Scheffler",
+2022
+],
+"1000021:2010": [
+"Scottie Scheffler",
+2022
+],
+"1000021:2011": [
+"Scottie Scheffler",
+2022
+],
+"1000021:2012": [
+"Scottie Scheffler",
+2022
+],
+"1000021:2013": [
+"Scottie Scheffler",
+2022
+],
+"1000021:2014": [
+"Scottie Scheffler",
+2022
+],
+"1000021:2015": [
+"Scottie Scheffler",
+2022
+],
+"1000021:2016": [
+"Scottie Scheffler",
+2022
+],
+"1000021:2017": [
+"Scottie Scheffler",
+2022
+],
+"1000021:2018": [
+"Scottie Scheffler",
+2022
+],
+"1000021:2019": [
+"Scottie Scheffler",
+2022
+],
+"1000021:2020": [
+"Scottie Scheffler",
+2022
+],
+"1000021:2021": [
+"Scottie Scheffler",
+2022
+],
+"1000034:2005": [
+"Jannik Sinner",
+2024
+],
+"1000034:2006": [
+"Jannik Sinner",
+2024
+],
+"1000034:2007": [
+"Jannik Sinner",
+2024
+],
+"1000034:2008": [
+"Jannik Sinner",
+2024
+],
+"1000034:2009": [
+"Jannik Sinner",
+2024
+],
+"1000034:2010": [
+"Jannik Sinner",
+2024
+],
+"1000034:2011": [
+"Jannik Sinner",
+2024
+],
+"1000034:2012": [
+"Jannik Sinner",
+2024
+],
+"1000034:2013": [
+"Jannik Sinner",
+2024
+],
+"1000034:2014": [
+"Jannik Sinner",
+2024
+],
+"1000034:2015": [
+"Jannik Sinner",
+2024
+],
+"1000034:2016": [
+"Jannik Sinner",
+2024
+],
+"1000034:2017": [
+"Jannik Sinner",
+2024
+],
+"1000034:2018": [
+"Jannik Sinner",
+2024
+],
+"1000034:2019": [
+"Jannik Sinner",
+2024
+],
+"1000034:2020": [
+"Jannik Sinner",
+2024
+],
+"1000034:2021": [
+"Jannik Sinner",
+2024
+],
+"1000035:2005": [
+"Aryna Sabalenka",
+2023
+],
+"1000035:2006": [
+"Aryna Sabalenka",
+2023
+],
+"1000035:2007": [
+"Aryna Sabalenka",
+2023
+],
+"1000035:2008": [
+"Aryna Sabalenka",
+2023
+],
+"1000035:2009": [
+"Aryna Sabalenka",
+2023
+],
+"1000035:2010": [
+"Aryna Sabalenka",
+2023
+],
+"1000035:2011": [
+"Aryna Sabalenka",
+2023
+],
+"1000035:2012": [
+"Aryna Sabalenka",
+2023
+],
+"1000035:2013": [
+"Aryna Sabalenka",
+2023
+],
+"1000035:2014": [
+"Aryna Sabalenka",
+2023
+],
+"1000035:2015": [
+"Aryna Sabalenka",
+2023
+],
+"1000035:2016": [
+"Aryna Sabalenka",
+2023
+],
+"1000035:2017": [
+"Aryna Sabalenka",
+2023
+],
+"1000035:2018": [
+"Aryna Sabalenka",
+2023
+],
+"1000035:2019": [
+"Aryna Sabalenka",
+2023
+],
+"1000035:2020": [
+"Aryna Sabalenka",
+2023
+],
+"1000035:2021": [
+"Aryna Sabalenka",
+2023
+],
+"1000037:2005": [
+"Christopher Nolan",
+2024
+],
+"1000037:2006": [
+"Christopher Nolan",
+2024
+],
+"1000037:2007": [
+"Christopher Nolan",
+2024
+],
+"1000037:2008": [
+"Christopher Nolan",
+2024
+],
+"1000037:2009": [
+"Christopher Nolan",
+2024
+],
+"1000037:2010": [
+"Christopher Nolan",
+2024
+],
+"1000037:2011": [
+"Christopher Nolan",
+2024
+],
+"1000037:2012": [
+"Christopher Nolan",
+2024
+],
+"1000037:2013": [
+"Christopher Nolan",
+2024
+],
+"1000037:2014": [
+"Christopher Nolan",
+2024
+],
+"1000037:2015": [
+"Christopher Nolan",
+2024
+],
+"1000037:2016": [
+"Christopher Nolan",
+2024
+],
+"1000037:2017": [
+"Christopher Nolan",
+2024
+],
+"1000037:2018": [
+"Christopher Nolan",
+2024
+],
+"1000037:2019": [
+"Christopher Nolan",
+2024
+],
+"1000037:2020": [
+"Christopher Nolan",
+2024
+],
+"1000037:2021": [
+"Christopher Nolan",
+2024
+],
+"1000039:2005": [
+"Emma Stone",
+2017
+],
+"1000039:2006": [
+"Emma Stone",
+2017
+],
+"1000039:2007": [
+"Emma Stone",
+2017
+],
+"1000039:2008": [
+"Emma Stone",
+2017
+],
+"1000039:2009": [
+"Emma Stone",
+2017
+],
+"1000039:2010": [
+"Emma Stone",
+2017
+],
+"1000039:2011": [
+"Emma Stone",
+2017
+],
+"1000039:2012": [
+"Emma Stone",
+2017
+],
+"1000039:2013": [
+"Emma Stone",
+2017
+],
+"1000039:2014": [
+"Emma Stone",
+2017
+],
+"1000039:2015": [
+"Emma Stone",
+2017
+],
+"1000039:2016": [
+"Emma Stone",
+2017
+],
+"1000049:2005": [
+"Jon Fosse",
+2023
+],
+"1000049:2006": [
+"Jon Fosse",
+2023
+],
+"1000049:2007": [
+"Jon Fosse",
+2023
+],
+"1000049:2008": [
+"Jon Fosse",
+2023
+],
+"1000049:2009": [
+"Jon Fosse",
+2023
+],
+"1000049:2010": [
+"Jon Fosse",
+2023
+],
+"1000049:2011": [
+"Jon Fosse",
+2023
+],
+"1000049:2012": [
+"Jon Fosse",
+2023
+],
+"1000049:2013": [
+"Jon Fosse",
+2023
+],
+"1000049:2014": [
+"Jon Fosse",
+2023
+],
+"1000049:2015": [
+"Jon Fosse",
+2023
+],
+"1000049:2016": [
+"Jon Fosse",
+2023
+],
+"1000049:2017": [
+"Jon Fosse",
+2023
+],
+"1000049:2018": [
+"Jon Fosse",
+2023
+],
+"1000049:2019": [
+"Jon Fosse",
+2023
+],
+"1000049:2020": [
+"Jon Fosse",
+2023
+],
+"1000049:2021": [
+"Jon Fosse",
+2023
+],
+"1000050:2005": [
+"Nihon Hidankyo",
+2024
+],
+"1000050:2006": [
+"Nihon Hidankyo",
+2024
+],
+"1000050:2007": [
+"Nihon Hidankyo",
+2024
+],
+"1000050:2008": [
+"Nihon Hidankyo",
+2024
+],
+"1000050:2009": [
+"Nihon Hidankyo",
+2024
+],
+"1000050:2010": [
+"Nihon Hidankyo",
+2024
+],
+"1000050:2011": [
+"Nihon Hidankyo",
+2024
+],
+"1000050:2012": [
+"Nihon Hidankyo",
+2024
+],
+"1000050:2013": [
+"Nihon Hidankyo",
+2024
+],
+"1000050:2014": [
+"Nihon Hidankyo",
+2024
+],
+"1000050:2015": [
+"Nihon Hidankyo",
+2024
+],
+"1000050:2016": [
+"Nihon Hidankyo",
+2024
+],
+"1000050:2017": [
+"Nihon Hidankyo",
+2024
+],
+"1000050:2018": [
+"Nihon Hidankyo",
+2024
+],
+"1000050:2019": [
+"Nihon Hidankyo",
+2024
+],
+"1000050:2020": [
+"Nihon Hidankyo",
+2024
+],
+"1000050:2021": [
+"Nihon Hidankyo",
+2024
+],
+"1000052:2005": [
+"Moungi Bawendi",
+2023
+],
+"1000052:2006": [
+"Moungi Bawendi",
+2023
+],
+"1000052:2007": [
+"Moungi Bawendi",
+2023
+],
+"1000052:2008": [
+"Moungi Bawendi",
+2023
+],
+"1000052:2009": [
+"Moungi Bawendi",
+2023
+],
+"1000052:2010": [
+"Moungi Bawendi",
+2023
+],
+"1000052:2011": [
+"Moungi Bawendi",
+2023
+],
+"1000052:2012": [
+"Moungi Bawendi",
+2023
+],
+"1000052:2013": [
+"Moungi Bawendi",
+2023
+],
+"1000052:2014": [
+"Moungi Bawendi",
+2023
+],
+"1000052:2015": [
+"Moungi Bawendi",
+2023
+],
+"1000052:2016": [
+"Moungi Bawendi",
+2023
+],
+"1000052:2017": [
+"Moungi Bawendi",
+2023
+],
+"1000052:2018": [
+"Moungi Bawendi",
+2023
+],
+"1000052:2019": [
+"Moungi Bawendi",
+2023
+],
+"1000052:2020": [
+"Moungi Bawendi",
+2023
+],
+"1000052:2021": [
+"Moungi Bawendi",
+2023
+],
+"1000058:2005": [
+"Riken Yamamoto",
+2024
+],
+"1000058:2006": [
+"Riken Yamamoto",
+2024
+],
+"1000058:2007": [
+"Riken Yamamoto",
+2024
+],
+"1000058:2008": [
+"Riken Yamamoto",
+2024
+],
+"1000058:2009": [
+"Riken Yamamoto",
+2024
+],
+"1000058:2010": [
+"Riken Yamamoto",
+2024
+],
+"1000058:2011": [
+"Riken Yamamoto",
+2024
+],
+"1000058:2012": [
+"Riken Yamamoto",
+2024
+],
+"1000058:2013": [
+"Riken Yamamoto",
+2024
+],
+"1000058:2014": [
+"Riken Yamamoto",
+2024
+],
+"1000058:2015": [
+"Riken Yamamoto",
+2024
+],
+"1000058:2016": [
+"Riken Yamamoto",
+2024
+],
+"1000058:2017": [
+"Riken Yamamoto",
+2024
+],
+"1000058:2018": [
+"Riken Yamamoto",
+2024
+],
+"1000058:2019": [
+"Riken Yamamoto",
+2024
+],
+"1000058:2020": [
+"Riken Yamamoto",
+2024
+],
+"1000058:2021": [
+"Riken Yamamoto",
+2024
+],
+"1000059:2005": [
+"Rodri",
+2024
+],
+"1000059:2006": [
+"Rodri",
+2024
+],
+"1000059:2007": [
+"Rodri",
+2024
+],
+"1000059:2008": [
+"Rodri",
+2024
+],
+"1000059:2009": [
+"Rodri",
+2024
+],
+"1000059:2010": [
+"Rodri",
+2024
+],
+"1000059:2011": [
+"Rodri",
+2024
+],
+"1000059:2012": [
+"Rodri",
+2024
+],
+"1000059:2013": [
+"Rodri",
+2024
+],
+"1000059:2014": [
+"Rodri",
+2024
+],
+"1000059:2015": [
+"Rodri",
+2024
+],
+"1000059:2016": [
+"Rodri",
+2024
+],
+"1000059:2017": [
+"Rodri",
+2024
+],
+"1000059:2018": [
+"Rodri",
+2024
+],
+"1000059:2019": [
+"Rodri",
+2024
+],
+"1000059:2021": [
+"Rodri",
+2024
+],
+"1000060:2005": [
+"Joe Biden",
+2021
+],
+"1000060:2006": [
+"Joe Biden",
+2021
+],
+"1000060:2007": [
+"Joe Biden",
+2021
+],
+"1000060:2008": [
+"Joe Biden",
+2021
+],
+"1000060:2009": [
+"Joe Biden",
+2021
+],
+"1000060:2010": [
+"Joe Biden",
+2021
+],
+"1000060:2011": [
+"Joe Biden",
+2021
+],
+"1000060:2012": [
+"Joe Biden",
+2021
+],
+"1000060:2013": [
+"Joe Biden",
+2021
+],
+"1000060:2014": [
+"Joe Biden",
+2021
+],
+"1000060:2015": [
+"Joe Biden",
+2021
+],
+"1000060:2016": [
+"Joe Biden",
+2021
+],
+"1000060:2017": [
+"Joe Biden",
+2021
+],
+"1000060:2018": [
+"Joe Biden",
+2021
+],
+"1000060:2019": [
+"Joe Biden",
+2021
+],
+"1000060:2020": [
+"Joe Biden",
+2021
+],
+"1000063:2005": [
+"Olaf Scholz",
+2021
+],
+"1000063:2006": [
+"Olaf Scholz",
+2021
+],
+"1000063:2007": [
+"Olaf Scholz",
+2021
+],
+"1000063:2008": [
+"Olaf Scholz",
+2021
+],
+"1000063:2009": [
+"Olaf Scholz",
+2021
+],
+"1000063:2010": [
+"Olaf Scholz",
+2021
+],
+"1000063:2011": [
+"Olaf Scholz",
+2021
+],
+"1000063:2012": [
+"Olaf Scholz",
+2021
+],
+"1000063:2013": [
+"Olaf Scholz",
+2021
+],
+"1000063:2014": [
+"Olaf Scholz",
+2021
+],
+"1000063:2015": [
+"Olaf Scholz",
+2021
+],
+"1000063:2016": [
+"Olaf Scholz",
+2021
+],
+"1000063:2017": [
+"Olaf Scholz",
+2021
+],
+"1000063:2018": [
+"Olaf Scholz",
+2021
+],
+"1000063:2019": [
+"Olaf Scholz",
+2021
+],
+"1000063:2020": [
+"Olaf Scholz",
+2021
+],
+"1000064:2005": [
+"Emmanuel Macron",
+2017
+],
+"1000064:2006": [
+"Emmanuel Macron",
+2017
+],
+"1000064:2007": [
+"Emmanuel Macron",
+2017
+],
+"1000064:2008": [
+"Emmanuel Macron",
+2017
+],
+"1000064:2009": [
+"Emmanuel Macron",
+2017
+],
+"1000064:2010": [
+"Emmanuel Macron",
+2017
+],
+"1000064:2011": [
+"Emmanuel Macron",
+2017
+],
+"1000064:2012": [
+"Emmanuel Macron",
+2017
+],
+"1000064:2013": [
+"Emmanuel Macron",
+2017
+],
+"1000064:2014": [
+"Emmanuel Macron",
+2017
+],
+"1000064:2015": [
+"Emmanuel Macron",
+2017
+],
+"1000064:2016": [
+"Emmanuel Macron",
+2017
+],
+"1000065:2005": [
+"François Bayrou",
+2024
+],
+"1000065:2006": [
+"François Bayrou",
+2024
+],
+"1000065:2007": [
+"François Bayrou",
+2024
+],
+"1000065:2008": [
+"François Bayrou",
+2024
+],
+"1000065:2009": [
+"François Bayrou",
+2024
+],
+"1000065:2010": [
+"François Bayrou",
+2024
+],
+"1000065:2011": [
+"François Bayrou",
+2024
+],
+"1000065:2012": [
+"François Bayrou",
+2024
+],
+"1000065:2013": [
+"François Bayrou",
+2024
+],
+"1000065:2014": [
+"François Bayrou",
+2024
+],
+"1000065:2015": [
+"François Bayrou",
+2024
+],
+"1000065:2016": [
+"François Bayrou",
+2024
+],
+"1000065:2017": [
+"François Bayrou",
+2024
+],
+"1000065:2018": [
+"François Bayrou",
+2024
+],
+"1000065:2019": [
+"François Bayrou",
+2024
+],
+"1000065:2020": [
+"François Bayrou",
+2024
+],
+"1000065:2021": [
+"François Bayrou",
+2024
+],
+"1000066:2005": [
+"Shigeru Ishiba",
+2024
+],
+"1000066:2006": [
+"Shigeru Ishiba",
+2024
+],
+"1000066:2007": [
+"Shigeru Ishiba",
+2024
+],
+"1000066:2008": [
+"Shigeru Ishiba",
+2024
+],
+"1000066:2009": [
+"Shigeru Ishiba",
+2024
+],
+"1000066:2010": [
+"Shigeru Ishiba",
+2024
+],
+"1000066:2011": [
+"Shigeru Ishiba",
+2024
+],
+"1000066:2012": [
+"Shigeru Ishiba",
+2024
+],
+"1000066:2013": [
+"Shigeru Ishiba",
+2024
+],
+"1000066:2014": [
+"Shigeru Ishiba",
+2024
+],
+"1000066:2015": [
+"Shigeru Ishiba",
+2024
+],
+"1000066:2016": [
+"Shigeru Ishiba",
+2024
+],
+"1000066:2017": [
+"Shigeru Ishiba",
+2024
+],
+"1000066:2018": [
+"Shigeru Ishiba",
+2024
+],
+"1000066:2019": [
+"Shigeru Ishiba",
+2024
+],
+"1000066:2020": [
+"Shigeru Ishiba",
+2024
+],
+"1000066:2021": [
+"Shigeru Ishiba",
+2024
+],
+"1000068:2005": [
+"Narendra Modi",
+2014
+],
+"1000068:2006": [
+"Narendra Modi",
+2014
+],
+"1000068:2007": [
+"Narendra Modi",
+2014
+],
+"1000068:2008": [
+"Narendra Modi",
+2014
+],
+"1000068:2009": [
+"Narendra Modi",
+2014
+],
+"1000068:2010": [
+"Narendra Modi",
+2014
+],
+"1000068:2011": [
+"Narendra Modi",
+2014
+],
+"1000068:2012": [
+"Narendra Modi",
+2014
+],
+"1000068:2013": [
+"Narendra Modi",
+2014
+],
+"1000069:2005": [
+"Anthony Albanese",
+2022
+],
+"1000069:2006": [
+"Anthony Albanese",
+2022
+],
+"1000069:2007": [
+"Anthony Albanese",
+2022
+],
+"1000069:2008": [
+"Anthony Albanese",
+2022
+],
+"1000069:2009": [
+"Anthony Albanese",
+2022
+],
+"1000069:2010": [
+"Anthony Albanese",
+2022
+],
+"1000069:2011": [
+"Anthony Albanese",
+2022
+],
+"1000069:2012": [
+"Anthony Albanese",
+2022
+],
+"1000069:2013": [
+"Anthony Albanese",
+2022
+],
+"1000069:2014": [
+"Anthony Albanese",
+2022
+],
+"1000069:2015": [
+"Anthony Albanese",
+2022
+],
+"1000069:2016": [
+"Anthony Albanese",
+2022
+],
+"1000069:2017": [
+"Anthony Albanese",
+2022
+],
+"1000069:2018": [
+"Anthony Albanese",
+2022
+],
+"1000069:2019": [
+"Anthony Albanese",
+2022
+],
+"1000069:2020": [
+"Anthony Albanese",
+2022
+],
+"1000069:2021": [
+"Anthony Albanese",
+2022
+],
+"1000071:2005": [
+"Mikhail Mishustin",
+2020
+],
+"1000071:2006": [
+"Mikhail Mishustin",
+2020
+],
+"1000071:2007": [
+"Mikhail Mishustin",
+2020
+],
+"1000071:2008": [
+"Mikhail Mishustin",
+2020
+],
+"1000071:2009": [
+"Mikhail Mishustin",
+2020
+],
+"1000071:2010": [
+"Mikhail Mishustin",
+2020
+],
+"1000071:2011": [
+"Mikhail Mishustin",
+2020
+],
+"1000071:2012": [
+"Mikhail Mishustin",
+2020
+],
+"1000071:2013": [
+"Mikhail Mishustin",
+2020
+],
+"1000071:2014": [
+"Mikhail Mishustin",
+2020
+],
+"1000071:2015": [
+"Mikhail Mishustin",
+2020
+],
+"1000071:2016": [
+"Mikhail Mishustin",
+2020
+],
+"1000071:2017": [
+"Mikhail Mishustin",
+2020
+],
+"1000071:2018": [
+"Mikhail Mishustin",
+2020
+],
+"1000071:2019": [
+"Mikhail Mishustin",
+2020
+],
+"1000074:2005": [
+"Giorgia Meloni",
+2022
+],
+"1000074:2006": [
+"Giorgia Meloni",
+2022
+],
+"1000074:2007": [
+"Giorgia Meloni",
+2022
+],
+"1000074:2008": [
+"Giorgia Meloni",
+2022
+],
+"1000074:2009": [
+"Giorgia Meloni",
+2022
+],
+"1000074:2010": [
+"Giorgia Meloni",
+2022
+],
+"1000074:2011": [
+"Giorgia Meloni",
+2022
+],
+"1000074:2012": [
+"Giorgia Meloni",
+2022
+],
+"1000074:2013": [
+"Giorgia Meloni",
+2022
+],
+"1000074:2014": [
+"Giorgia Meloni",
+2022
+],
+"1000074:2015": [
+"Giorgia Meloni",
+2022
+],
+"1000074:2016": [
+"Giorgia Meloni",
+2022
+],
+"1000074:2017": [
+"Giorgia Meloni",
+2022
+],
+"1000074:2018": [
+"Giorgia Meloni",
+2022
+],
+"1000074:2019": [
+"Giorgia Meloni",
+2022
+],
+"1000074:2020": [
+"Giorgia Meloni",
+2022
+],
+"1000074:2021": [
+"Giorgia Meloni",
+2022
+],
+"1000075:2005": [
+"Pedro Sánchez",
+2018
+],
+"1000075:2006": [
+"Pedro Sánchez",
+2018
+],
+"1000075:2007": [
+"Pedro Sánchez",
+2018
+],
+"1000075:2008": [
+"Pedro Sánchez",
+2018
+],
+"1000075:2009": [
+"Pedro Sánchez",
+2018
+],
+"1000075:2010": [
+"Pedro Sánchez",
+2018
+],
+"1000075:2011": [
+"Pedro Sánchez",
+2018
+],
+"1000075:2012": [
+"Pedro Sánchez",
+2018
+],
+"1000075:2013": [
+"Pedro Sánchez",
+2018
+],
+"1000075:2014": [
+"Pedro Sánchez",
+2018
+],
+"1000075:2015": [
+"Pedro Sánchez",
+2018
+],
+"1000075:2016": [
+"Pedro Sánchez",
+2018
+],
+"1000075:2017": [
+"Pedro Sánchez",
+2018
+],
+"1000077:2005": [
+"Claudia Sheinbaum",
+2024
+],
+"1000077:2006": [
+"Claudia Sheinbaum",
+2024
+],
+"1000077:2007": [
+"Claudia Sheinbaum",
+2024
+],
+"1000077:2008": [
+"Claudia Sheinbaum",
+2024
+],
+"1000077:2009": [
+"Claudia Sheinbaum",
+2024
+],
+"1000077:2010": [
+"Claudia Sheinbaum",
+2024
+],
+"1000077:2011": [
+"Claudia Sheinbaum",
+2024
+],
+"1000077:2012": [
+"Claudia Sheinbaum",
+2024
+],
+"1000077:2013": [
+"Claudia Sheinbaum",
+2024
+],
+"1000077:2014": [
+"Claudia Sheinbaum",
+2024
+],
+"1000077:2015": [
+"Claudia Sheinbaum",
+2024
+],
+"1000077:2016": [
+"Claudia Sheinbaum",
+2024
+],
+"1000077:2017": [
+"Claudia Sheinbaum",
+2024
+],
+"1000077:2018": [
+"Claudia Sheinbaum",
+2024
+],
+"1000077:2019": [
+"Claudia Sheinbaum",
+2024
+],
+"1000077:2020": [
+"Claudia Sheinbaum",
+2024
+],
+"1000077:2021": [
+"Claudia Sheinbaum",
+2024
+],
+"1000084:2005": [
+"Javier Milei",
+2023
+],
+"1000084:2006": [
+"Javier Milei",
+2023
+],
+"1000084:2007": [
+"Javier Milei",
+2023
+],
+"1000084:2008": [
+"Javier Milei",
+2023
+],
+"1000084:2009": [
+"Javier Milei",
+2023
+],
+"1000084:2010": [
+"Javier Milei",
+2023
+],
+"1000084:2011": [
+"Javier Milei",
+2023
+],
+"1000084:2012": [
+"Javier Milei",
+2023
+],
+"1000084:2013": [
+"Javier Milei",
+2023
+],
+"1000084:2014": [
+"Javier Milei",
+2023
+],
+"1000084:2015": [
+"Javier Milei",
+2023
+],
+"1000084:2016": [
+"Javier Milei",
+2023
+],
+"1000084:2017": [
+"Javier Milei",
+2023
+],
+"1000084:2018": [
+"Javier Milei",
+2023
+],
+"1000084:2019": [
+"Javier Milei",
+2023
+],
+"1000084:2020": [
+"Javier Milei",
+2023
+],
+"1000084:2021": [
+"Javier Milei",
+2023
+],
+"1000087:2005": [
+"Charles III",
+2022
+],
+"1000087:2006": [
+"Charles III",
+2022
+],
+"1000087:2007": [
+"Charles III",
+2022
+],
+"1000087:2008": [
+"Charles III",
+2022
+],
+"1000087:2009": [
+"Charles III",
+2022
+],
+"1000087:2010": [
+"Charles III",
+2022
+],
+"1000087:2011": [
+"Charles III",
+2022
+],
+"1000087:2012": [
+"Charles III",
+2022
+],
+"1000087:2013": [
+"Charles III",
+2022
+],
+"1000087:2014": [
+"Charles III",
+2022
+],
+"1000087:2015": [
+"Charles III",
+2022
+],
+"1000087:2016": [
+"Charles III",
+2022
+],
+"1000087:2017": [
+"Charles III",
+2022
+],
+"1000087:2018": [
+"Charles III",
+2022
+],
+"1000087:2019": [
+"Charles III",
+2022
+],
+"1000087:2020": [
+"Charles III",
+2022
+],
+"1000087:2021": [
+"Charles III",
+2022
+],
+"1000088:2005": [
+"António Guterres",
+2017
+],
+"1000088:2006": [
+"António Guterres",
+2017
+],
+"1000088:2007": [
+"António Guterres",
+2017
+],
+"1000088:2008": [
+"António Guterres",
+2017
+],
+"1000088:2009": [
+"António Guterres",
+2017
+],
+"1000088:2010": [
+"António Guterres",
+2017
+],
+"1000088:2011": [
+"António Guterres",
+2017
+],
+"1000088:2012": [
+"António Guterres",
+2017
+],
+"1000088:2013": [
+"António Guterres",
+2017
+],
+"1000088:2014": [
+"António Guterres",
+2017
+],
+"1000088:2015": [
+"António Guterres",
+2017
+],
+"1000088:2016": [
+"António Guterres",
+2017
+],
+"1000094:2005": [
+"Mike Johnson",
+2023
+],
+"1000094:2006": [
+"Mike Johnson",
+2023
+],
+"1000094:2007": [
+"Mike Johnson",
+2023
+],
+"1000094:2008": [
+"Mike Johnson",
+2023
+],
+"1000094:2009": [
+"Mike Johnson",
+2023
+],
+"1000094:2010": [
+"Mike Johnson",
+2023
+],
+"1000094:2011": [
+"Mike Johnson",
+2023
+],
+"1000094:2012": [
+"Mike Johnson",
+2023
+],
+"1000094:2013": [
+"Mike Johnson",
+2023
+],
+"1000094:2014": [
+"Mike Johnson",
+2023
+],
+"1000094:2015": [
+"Mike Johnson",
+2023
+],
+"1000094:2016": [
+"Mike Johnson",
+2023
+],
+"1000094:2017": [
+"Mike Johnson",
+2023
+],
+"1000094:2018": [
+"Mike Johnson",
+2023
+],
+"1000094:2019": [
+"Mike Johnson",
+2023
+],
+"1000094:2020": [
+"Mike Johnson",
+2023
+],
+"1000094:2021": [
+"Mike Johnson",
+2023
+],
+"1000100:2005": [
+"Ursula von der Leyen",
+2019
+],
+"1000100:2006": [
+"Ursula von der Leyen",
+2019
+],
+"1000100:2007": [
+"Ursula von der Leyen",
+2019
+],
+"1000100:2008": [
+"Ursula von der Leyen",
+2019
+],
+"1000100:2009": [
+"Ursula von der Leyen",
+2019
+],
+"1000100:2010": [
+"Ursula von der Leyen",
+2019
+],
+"1000100:2011": [
+"Ursula von der Leyen",
+2019
+],
+"1000100:2012": [
+"Ursula von der Leyen",
+2019
+],
+"1000100:2013": [
+"Ursula von der Leyen",
+2019
+],
+"1000100:2014": [
+"Ursula von der Leyen",
+2019
+],
+"1000100:2015": [
+"Ursula von der Leyen",
+2019
+],
+"1000100:2016": [
+"Ursula von der Leyen",
+2019
+],
+"1000100:2017": [
+"Ursula von der Leyen",
+2019
+],
+"1000100:2018": [
+"Ursula von der Leyen",
+2019
+],
+"1000102:2005": [
+"David Malpass",
+2019
+],
+"1000102:2006": [
+"David Malpass",
+2019
+],
+"1000102:2007": [
+"David Malpass",
+2019
+],
+"1000102:2008": [
+"David Malpass",
+2019
+],
+"1000102:2009": [
+"David Malpass",
+2019
+],
+"1000102:2010": [
+"David Malpass",
+2019
+],
+"1000102:2011": [
+"David Malpass",
+2019
+],
+"1000102:2012": [
+"David Malpass",
+2019
+],
+"1000102:2013": [
+"David Malpass",
+2019
+],
+"1000102:2014": [
+"David Malpass",
+2019
+],
+"1000102:2015": [
+"David Malpass",
+2019
+],
+"1000102:2016": [
+"David Malpass",
+2019
+],
+"1000102:2017": [
+"David Malpass",
+2019
+],
+"1000102:2018": [
+"David Malpass",
+2019
+],
+"1000103:2005": [
+"Eric Adams",
+2022
+],
+"1000103:2006": [
+"Eric Adams",
+2022
+],
+"1000103:2007": [
+"Eric Adams",
+2022
+],
+"1000103:2008": [
+"Eric Adams",
+2022
+],
+"1000103:2009": [
+"Eric Adams",
+2022
+],
+"1000103:2010": [
+"Eric Adams",
+2022
+],
+"1000103:2011": [
+"Eric Adams",
+2022
+],
+"1000103:2012": [
+"Eric Adams",
+2022
+],
+"1000103:2013": [
+"Eric Adams",
+2022
+],
+"1000103:2014": [
+"Eric Adams",
+2022
+],
+"1000103:2015": [
+"Eric Adams",
+2022
+],
+"1000103:2016": [
+"Eric Adams",
+2022
+],
+"1000103:2017": [
+"Eric Adams",
+2022
+],
+"1000103:2018": [
+"Eric Adams",
+2022
+],
+"1000103:2019": [
+"Eric Adams",
+2022
+],
+"1000103:2020": [
+"Eric Adams",
+2022
+],
+"1000103:2021": [
+"Eric Adams",
+2022
+],
+"1000105:2005": [
+"Gavin Newsom",
+2019
+],
+"1000105:2006": [
+"Gavin Newsom",
+2019
+],
+"1000105:2007": [
+"Gavin Newsom",
+2019
+],
+"1000105:2008": [
+"Gavin Newsom",
+2019
+],
+"1000105:2009": [
+"Gavin Newsom",
+2019
+],
+"1000105:2010": [
+"Gavin Newsom",
+2019
+],
+"1000105:2011": [
+"Gavin Newsom",
+2019
+],
+"1000105:2012": [
+"Gavin Newsom",
+2019
+],
+"1000105:2013": [
+"Gavin Newsom",
+2019
+],
+"1000105:2014": [
+"Gavin Newsom",
+2019
+],
+"1000105:2015": [
+"Gavin Newsom",
+2019
+],
+"1000105:2016": [
+"Gavin Newsom",
+2019
+],
+"1000105:2017": [
+"Gavin Newsom",
+2019
+],
+"1000105:2018": [
+"Gavin Newsom",
+2019
+],
+"1000107:2005": [
+"Thomas Bach",
+2013
+],
+"1000107:2006": [
+"Thomas Bach",
+2013
+],
+"1000107:2007": [
+"Thomas Bach",
+2013
+],
+"1000107:2008": [
+"Thomas Bach",
+2013
+],
+"1000107:2009": [
+"Thomas Bach",
+2013
+],
+"1000107:2010": [
+"Thomas Bach",
+2013
+],
+"1000107:2011": [
+"Thomas Bach",
+2013
+],
+"1000107:2012": [
+"Thomas Bach",
+2013
+],
+"1000108:2005": [
+"Gianni Infantino",
+2016
+],
+"1000108:2006": [
+"Gianni Infantino",
+2016
+],
+"1000108:2007": [
+"Gianni Infantino",
+2016
+],
+"1000108:2008": [
+"Gianni Infantino",
+2016
+],
+"1000108:2009": [
+"Gianni Infantino",
+2016
+],
+"1000108:2010": [
+"Gianni Infantino",
+2016
+],
+"1000108:2011": [
+"Gianni Infantino",
+2016
+],
+"1000108:2012": [
+"Gianni Infantino",
+2016
+],
+"1000108:2013": [
+"Gianni Infantino",
+2016
+],
+"1000108:2014": [
+"Gianni Infantino",
+2016
+],
+"1000108:2015": [
+"Gianni Infantino",
+2016
+],
+"1000112:2005": [
+"Sundar Pichai",
+2015
+],
+"1000112:2006": [
+"Sundar Pichai",
+2015
+],
+"1000112:2007": [
+"Sundar Pichai",
+2015
+],
+"1000112:2008": [
+"Sundar Pichai",
+2015
+],
+"1000112:2009": [
+"Sundar Pichai",
+2015
+],
+"1000112:2010": [
+"Sundar Pichai",
+2015
+],
+"1000112:2011": [
+"Sundar Pichai",
+2015
+],
+"1000112:2012": [
+"Sundar Pichai",
+2015
+],
+"1000112:2013": [
+"Sundar Pichai",
+2015
+],
+"1000112:2014": [
+"Sundar Pichai",
+2015
+],
+"1000114:2005": [
+"Doug McMillon",
+2014
+],
+"1000114:2006": [
+"Doug McMillon",
+2014
+],
+"1000114:2007": [
+"Doug McMillon",
+2014
+],
+"1000114:2008": [
+"Doug McMillon",
+2014
+],
+"1000114:2009": [
+"Doug McMillon",
+2014
+],
+"1000114:2010": [
+"Doug McMillon",
+2014
+],
+"1000114:2011": [
+"Doug McMillon",
+2014
+],
+"1000114:2012": [
+"Doug McMillon",
+2014
+],
+"1000114:2013": [
+"Doug McMillon",
+2014
+],
+"1000118:2005": [
+"Ruben Amorim",
+2024
+],
+"1000118:2006": [
+"Ruben Amorim",
+2024
+],
+"1000118:2007": [
+"Ruben Amorim",
+2024
+],
+"1000118:2008": [
+"Ruben Amorim",
+2024
+],
+"1000118:2009": [
+"Ruben Amorim",
+2024
+],
+"1000118:2010": [
+"Ruben Amorim",
+2024
+],
+"1000118:2011": [
+"Ruben Amorim",
+2024
+],
+"1000118:2012": [
+"Ruben Amorim",
+2024
+],
+"1000118:2013": [
+"Ruben Amorim",
+2024
+],
+"1000118:2014": [
+"Ruben Amorim",
+2024
+],
+"1000118:2015": [
+"Ruben Amorim",
+2024
+],
+"1000118:2016": [
+"Ruben Amorim",
+2024
+],
+"1000118:2017": [
+"Ruben Amorim",
+2024
+],
+"1000118:2018": [
+"Ruben Amorim",
+2024
+],
+"1000118:2019": [
+"Ruben Amorim",
+2024
+],
+"1000118:2020": [
+"Ruben Amorim",
+2024
+],
+"1000118:2021": [
+"Ruben Amorim",
+2024
+],
+"1000119:2005": [
+"Hansi Flick",
+2024
+],
+"1000119:2006": [
+"Hansi Flick",
+2024
+],
+"1000119:2007": [
+"Hansi Flick",
+2024
+],
+"1000119:2008": [
+"Hansi Flick",
+2024
+],
+"1000119:2009": [
+"Hansi Flick",
+2024
+],
+"1000119:2010": [
+"Hansi Flick",
+2024
+],
+"1000119:2011": [
+"Hansi Flick",
+2024
+],
+"1000119:2012": [
+"Hansi Flick",
+2024
+],
+"1000119:2013": [
+"Hansi Flick",
+2024
+],
+"1000119:2014": [
+"Hansi Flick",
+2024
+],
+"1000119:2015": [
+"Hansi Flick",
+2024
+],
+"1000119:2016": [
+"Hansi Flick",
+2024
+],
+"1000119:2017": [
+"Hansi Flick",
+2024
+],
+"1000119:2018": [
+"Hansi Flick",
+2024
+],
+"1000119:2019": [
+"Hansi Flick",
+2024
+],
+"1000119:2020": [
+"Hansi Flick",
+2024
+],
+"1000119:2021": [
+"Hansi Flick",
+2024
+],
+"1000120:2005": [
+"Mikel Arteta",
+2019
+],
+"1000120:2006": [
+"Mikel Arteta",
+2019
+],
+"1000120:2007": [
+"Mikel Arteta",
+2019
+],
+"1000120:2008": [
+"Mikel Arteta",
+2019
+],
+"1000120:2009": [
+"Mikel Arteta",
+2019
+],
+"1000120:2010": [
+"Mikel Arteta",
+2019
+],
+"1000120:2011": [
+"Mikel Arteta",
+2019
+],
+"1000120:2012": [
+"Mikel Arteta",
+2019
+],
+"1000120:2013": [
+"Mikel Arteta",
+2019
+],
+"1000120:2014": [
+"Mikel Arteta",
+2019
+],
+"1000120:2015": [
+"Mikel Arteta",
+2019
+],
+"1000120:2016": [
+"Mikel Arteta",
+2019
+],
+"1000120:2017": [
+"Mikel Arteta",
+2019
+],
+"1000120:2018": [
+"Mikel Arteta",
+2019
+],
+"1000123:2005": [
+"Didier Deschamps",
+2012
+],
+"1000123:2006": [
+"Didier Deschamps",
+2012
+],
+"1000123:2007": [
+"Didier Deschamps",
+2012
+],
+"1000123:2008": [
+"Didier Deschamps",
+2012
+],
+"1000123:2009": [
+"Didier Deschamps",
+2012
+],
+"1000123:2010": [
+"Didier Deschamps",
+2012
+],
+"1000123:2011": [
+"Didier Deschamps",
+2012
+]
+},
+"test": {
+"250:2014": [
+"10th",
+2017
+],
+"250:2015": [
+"10th",
+2017
+],
+"250:2016": [
+"10th",
+2017
+],
+"602:2014": [
+"0",
+2020
+],
+"602:2015": [
+"0",
+2020
+],
+"602:2016": [
+"0",
+2020
+],
+"602:2018": [
+"0",
+2020
+],
+"1312:2014": [
+"2019–20",
+2019
+],
+"1312:2015": [
+"2019–20",
+2019
+],
+"1312:2016": [
+"2019–20",
+2019
+],
+"1312:2018": [
+"2019–20",
+2019
+],
+"1556:2014": [
+"19th Congress",
+2022
+],
+"1556:2015": [
+"19th Congress",
+2022
+],
+"1556:2016": [
+"19th Congress",
+2022
+],
+"1556:2018": [
+"19th Congress",
+2022
+],
+"1556:2020": [
+"19th Congress",
+2022
+],
+"1724:2014": [
+"Alfa Romeo Racing",
+2019
+],
+"1724:2015": [
+"Alfa Romeo Racing",
+2019
+],
+"1724:2016": [
+"Alfa Romeo Racing",
+2019
+],
+"1724:2018": [
+"Alfa Romeo Racing",
+2019
+],
+"1727:2014": [
+"Deadpool",
+2016
+],
+"1727:2015": [
+"Deadpool",
+2016
+],
+"1728:2014": [
+"Wade Wilson film character / Deadpool",
+2016
+],
+"1728:2015": [
+"Wade Wilson film character / Deadpool",
+2016
+],
+"1774:2014": [
+"Scottie Scheffler",
+2022
+],
+"1774:2015": [
+"Scottie Scheffler",
+2022
+],
+"1774:2016": [
+"Scottie Scheffler",
+2022
+],
+"1774:2018": [
+"Scottie Scheffler",
+2022
+],
+"1774:2020": [
+"Scottie Scheffler",
+2022
+],
+"1794:2014": [
+"Cody Rhodes",
+2023
+],
+"1794:2015": [
+"Cody Rhodes",
+2023
+],
+"1794:2016": [
+"Cody Rhodes",
+2023
+],
+"1794:2018": [
+"Cody Rhodes",
+2023
+],
+"1794:2020": [
+"Cody Rhodes",
+2023
+],
+"1846:2014": [
+"FW44",
+2022
+],
+"1846:2015": [
+"FW44",
+2022
+],
+"1846:2016": [
+"FW44",
+2022
+],
+"1846:2018": [
+"FW44",
+2022
+],
+"1846:2020": [
+"FW44",
+2022
+],
+"1958:2014": [
+"Iga Świątek",
+2022
+],
+"1958:2015": [
+"Iga Świątek",
+2022
+],
+"1958:2016": [
+"Iga Świątek",
+2022
+],
+"1958:2018": [
+"Iga Świątek",
+2022
+],
+"1958:2020": [
+"Iga Świątek",
+2022
+],
+"2125:2014": [
+"Cody Rhodes",
+2023
+],
+"2125:2015": [
+"Cody Rhodes",
+2023
+],
+"2125:2016": [
+"Cody Rhodes",
+2023
+],
+"2125:2018": [
+"Cody Rhodes",
+2023
+],
+"2125:2020": [
+"Cody Rhodes",
+2023
+],
+"2190:2014": [
+"Golden State Warriors",
+2015
+],
+"2243:2014": [
+"Nikola Jokić",
+2023
+],
+"2243:2015": [
+"Nikola Jokić",
+2023
+],
+"2243:2016": [
+"Nikola Jokić",
+2023
+],
+"2243:2018": [
+"Nikola Jokić",
+2023
+],
+"2243:2020": [
+"Nikola Jokić",
+2023
+],
+"2283:2014": [
+"Taylor Swift",
+2015
+],
+"2415:2014": [
+"Norway Erling Haaland",
+2023
+],
+"2415:2015": [
+"Norway Erling Haaland",
+2023
+],
+"2415:2016": [
+"Norway Erling Haaland",
+2023
+],
+"2415:2018": [
+"Norway Erling Haaland",
+2023
+],
+"2415:2020": [
+"Norway Erling Haaland",
+2023
+],
+"2421:2014": [
+"Karaiskakis Stadium, Athens, Greece",
+2023
+],
+"2421:2015": [
+"Karaiskakis Stadium, Athens, Greece",
+2023
+],
+"2421:2016": [
+"Karaiskakis Stadium, Athens, Greece",
+2023
+],
+"2421:2018": [
+"Karaiskakis Stadium, Athens, Greece",
+2023
+],
+"2421:2020": [
+"Karaiskakis Stadium, Athens, Greece",
+2023
+],
+"2488:2014": [
+"Måneskin",
+2021
+],
+"2488:2015": [
+"Måneskin",
+2021
+],
+"2488:2016": [
+"Måneskin",
+2021
+],
+"2488:2018": [
+"Måneskin",
+2021
+],
+"2488:2020": [
+"Måneskin",
+2021
+],
+"2586:2014": [
+"Max Verstappen",
+2022
+],
+"2586:2015": [
+"Max Verstappen",
+2022
+],
+"2586:2016": [
+"Max Verstappen",
+2022
+],
+"2586:2018": [
+"Max Verstappen",
+2022
+],
+"2586:2020": [
+"Max Verstappen",
+2022
+],
+"2621:2014": [
+"Eden Alene",
+2020
+],
+"2621:2015": [
+"Eden Alene",
+2020
+],
+"2621:2016": [
+"Eden Alene",
+2020
+],
+"2621:2018": [
+"Eden Alene",
+2020
+],
+"2681:2014": [
+"Giorgia Meloni",
+2023
+],
+"2681:2015": [
+"Giorgia Meloni",
+2023
+],
+"2681:2016": [
+"Giorgia Meloni",
+2023
+],
+"2681:2018": [
+"Giorgia Meloni",
+2023
+],
+"2681:2020": [
+"Giorgia Meloni",
+2023
+],
+"2704:2014": [
+"Kansas City Chiefs",
+2021
+],
+"2704:2015": [
+"Kansas City Chiefs",
+2021
+],
+"2704:2016": [
+"Kansas City Chiefs",
+2021
+],
+"2704:2018": [
+"Kansas City Chiefs",
+2021
+],
+"2704:2020": [
+"Kansas City Chiefs",
+2021
+],
+"2771:2014": [
+"Virat Kohli",
+2017
+],
+"2771:2015": [
+"Virat Kohli",
+2017
+],
+"2771:2016": [
+"Virat Kohli",
+2017
+],
+"2774:2014": [
+"India",
+2018
+],
+"2774:2015": [
+"India",
+2018
+],
+"2774:2016": [
+"India",
+2018
+],
+"2889:2014": [
+"The Mamas",
+2020
+],
+"2889:2015": [
+"The Mamas",
+2020
+],
+"2889:2016": [
+"The Mamas",
+2020
+],
+"2889:2018": [
+"The Mamas",
+2020
+],
+"2928:2020": [
+"Halloween Horror Nights 30: Never Go Alone",
+2021
+],
+"3035:2014": [
+"Eliteserien",
+2017
+],
+"3035:2015": [
+"Eliteserien",
+2017
+],
+"3035:2016": [
+"Eliteserien",
+2017
+],
+"3256:2014": [
+"Jack Antonoff",
+2022
+],
+"3256:2015": [
+"Jack Antonoff",
+2022
+],
+"3256:2016": [
+"Jack Antonoff",
+2022
+],
+"3256:2018": [
+"Jack Antonoff",
+2022
+],
+"3256:2020": [
+"Jack Antonoff",
+2022
+],
+"3269:2014": [
+"Vissel Kobe",
+2023
+],
+"3269:2015": [
+"Vissel Kobe",
+2023
+],
+"3269:2016": [
+"Vissel Kobe",
+2023
+],
+"3269:2018": [
+"Vissel Kobe",
+2023
+],
+"3269:2020": [
+"Vissel Kobe",
+2023
+],
+"3402:2014": [
+"NASCAR Cup Series",
+2017
+],
+"3402:2015": [
+"NASCAR Cup Series",
+2017
+],
+"3402:2016": [
+"NASCAR Cup Series",
+2017
+],
+"3449:2014": [
+"Donald Trump/ Mike Pence  Y",
+2016
+],
+"3449:2015": [
+"Donald Trump/ Mike Pence  Y",
+2016
+],
+"3464:2014": [
+"Sweden Sweden",
+2023
+],
+"3464:2015": [
+"Sweden Sweden",
+2023
+],
+"3464:2016": [
+"Sweden Sweden",
+2023
+],
+"3464:2018": [
+"Sweden Sweden",
+2023
+],
+"3464:2020": [
+"Sweden Sweden",
+2023
+],
+"3502:2014": [
+"Kyren Wilson",
+2019
+],
+"3502:2015": [
+"Kyren Wilson",
+2019
+],
+"3502:2016": [
+"Kyren Wilson",
+2019
+],
+"3502:2018": [
+"Kyren Wilson",
+2019
+],
+"3613:2014": [
+"border San Juan",
+2017
+],
+"3613:2015": [
+"border San Juan",
+2017
+],
+"3613:2016": [
+"border San Juan",
+2017
+],
+"3701:2014": [
+"Triplemanía XXX: Monterrey",
+2022
+],
+"3701:2015": [
+"Triplemanía XXX: Monterrey",
+2022
+],
+"3701:2016": [
+"Triplemanía XXX: Monterrey",
+2022
+],
+"3701:2018": [
+"Triplemanía XXX: Monterrey",
+2022
+],
+"3701:2020": [
+"Triplemanía XXX: Monterrey",
+2022
+],
+"3740:2014": [
+"Los Angeles Dodgers",
+2017
+],
+"3740:2015": [
+"Los Angeles Dodgers",
+2017
+],
+"3740:2016": [
+"Los Angeles Dodgers",
+2017
+],
+"3741:2014": [
+"Los Angeles Dodgers",
+2020
+],
+"3741:2015": [
+"Los Angeles Dodgers",
+2020
+],
+"3741:2016": [
+"Los Angeles Dodgers",
+2020
+],
+"3741:2018": [
+"Los Angeles Dodgers",
+2020
+],
+"3744:2014": [
+"Toyota Gazoo Racing",
+2018
+],
+"3744:2015": [
+"Toyota Gazoo Racing",
+2018
+],
+"3744:2016": [
+"Toyota Gazoo Racing",
+2018
+],
+"3777:2014": [
+"Doc Rivers",
+2021
+],
+"3777:2015": [
+"Doc Rivers",
+2021
+],
+"3777:2016": [
+"Doc Rivers",
+2021
+],
+"3777:2018": [
+"Doc Rivers",
+2021
+],
+"3777:2020": [
+"Doc Rivers",
+2021
+],
+"3936:2014": [
+"Aaron D. Ford",
+2019
+],
+"3936:2015": [
+"Aaron D. Ford",
+2019
+],
+"3936:2016": [
+"Aaron D. Ford",
+2019
+],
+"3936:2018": [
+"Aaron D. Ford",
+2019
+],
+"4009:2014": [
+"Tadej Pogačar",
+2021
+],
+"4009:2015": [
+"Tadej Pogačar",
+2021
+],
+"4009:2016": [
+"Tadej Pogačar",
+2021
+],
+"4009:2018": [
+"Tadej Pogačar",
+2021
+],
+"4009:2020": [
+"Tadej Pogačar",
+2021
+],
+"4061:2014": [
+"Toyota",
+2021
+],
+"4061:2015": [
+"Toyota",
+2021
+],
+"4061:2016": [
+"Toyota",
+2021
+],
+"4061:2018": [
+"Toyota",
+2021
+],
+"4061:2020": [
+"Toyota",
+2021
+],
+"4094:2014": [
+"Tony Evers",
+2019
+],
+"4094:2015": [
+"Tony Evers",
+2019
+],
+"4094:2016": [
+"Tony Evers",
+2019
+],
+"4094:2018": [
+"Tony Evers",
+2019
+],
+"4125:2014": [
+"Josh Shapiro",
+2023
+],
+"4125:2015": [
+"Josh Shapiro",
+2023
+],
+"4125:2016": [
+"Josh Shapiro",
+2023
+],
+"4125:2018": [
+"Josh Shapiro",
+2023
+],
+"4125:2020": [
+"Josh Shapiro",
+2023
+],
+"4227:2014": [
+"Sabrina Ionescu",
+2020
+],
+"4227:2015": [
+"Sabrina Ionescu",
+2020
+],
+"4227:2016": [
+"Sabrina Ionescu",
+2020
+],
+"4227:2018": [
+"Sabrina Ionescu",
+2020
+],
+"4238:2014": [
+"Denny Hamlin",
+2020
+],
+"4238:2015": [
+"Denny Hamlin",
+2020
+],
+"4238:2016": [
+"Denny Hamlin",
+2020
+],
+"4238:2018": [
+"Denny Hamlin",
+2020
+],
+"4301:2014": [
+"Parasite",
+2020
+],
+"4301:2015": [
+"Parasite",
+2020
+],
+"4301:2016": [
+"Parasite",
+2020
+],
+"4301:2018": [
+"Parasite",
+2020
+],
+"4449:2014": [
+"Mike Dunleavy",
+2019
+],
+"4449:2015": [
+"Mike Dunleavy",
+2019
+],
+"4449:2016": [
+"Mike Dunleavy",
+2019
+],
+"4449:2018": [
+"Mike Dunleavy",
+2019
+],
+"4582:2014": [
+"Wout van Aert",
+2022
+],
+"4582:2015": [
+"Wout van Aert",
+2022
+],
+"4582:2016": [
+"Wout van Aert",
+2022
+],
+"4582:2018": [
+"Wout van Aert",
+2022
+],
+"4582:2020": [
+"Wout van Aert",
+2022
+],
+"4707:2014": [
+"Kyle Larson , Alex Bowman ,  Chase Elliott , William Byron",
+2018
+],
+"4707:2015": [
+"Kyle Larson , Alex Bowman ,  Chase Elliott , William Byron",
+2018
+],
+"4707:2016": [
+"Kyle Larson , Alex Bowman ,  Chase Elliott , William Byron",
+2018
+],
+"4707:2018": [
+"William Byron , Kyle Larson",
+2023
+],
+"4707:2020": [
+"William Byron , Kyle Larson",
+2023
+],
+"4763:2014": [
+"Laura Kelly",
+2019
+],
+"4763:2015": [
+"Laura Kelly",
+2019
+],
+"4763:2016": [
+"Laura Kelly",
+2019
+],
+"4763:2018": [
+"Laura Kelly",
+2019
+],
+"4858:2014": [
+"Tones and I",
+2020
+],
+"4858:2015": [
+"Tones and I",
+2020
+],
+"4858:2016": [
+"Tones and I",
+2020
+],
+"4858:2018": [
+"Tones and I",
+2020
+],
+"4926:2014": [
+"NLD Max Verstappen",
+2023
+],
+"4926:2015": [
+"NLD Max Verstappen",
+2023
+],
+"4926:2016": [
+"NLD Max Verstappen",
+2023
+],
+"4926:2018": [
+"NLD Max Verstappen",
+2023
+],
+"4926:2020": [
+"NLD Max Verstappen",
+2023
+],
+"5004:2014": [
+"Kansas 81",
+2016
+],
+"5004:2015": [
+"Kansas 81",
+2016
+],
+"5004:2020": [
+"Kansas 74",
+2022
+],
+"5140:2014": [
+"Pennsylvania",
+2023
+],
+"5140:2015": [
+"Pennsylvania",
+2023
+],
+"5140:2016": [
+"Pennsylvania",
+2023
+],
+"5140:2018": [
+"Pennsylvania",
+2023
+],
+"5140:2020": [
+"Pennsylvania",
+2023
+],
+"5176:2014": [
+"The Weeknd",
+2016
+],
+"5176:2015": [
+"The Weeknd",
+2016
+],
+"5296:2014": [
+"Cardiff",
+2019
+],
+"5296:2015": [
+"Cardiff",
+2019
+],
+"5296:2016": [
+"Cardiff",
+2019
+],
+"5296:2018": [
+"Cardiff",
+2019
+],
+"5545:2014": [
+"BTS",
+2020
+],
+"5545:2015": [
+"BTS",
+2020
+],
+"5545:2016": [
+"BTS",
+2020
+],
+"5545:2018": [
+"BTS",
+2020
+],
+"5952:2014": [
+"North Dakota State College of Science",
+2021
+],
+"5952:2016": [
+"North Dakota State College of Science",
+2021
+],
+"5952:2018": [
+"North Dakota State College of Science",
+2021
+],
+"5953:2014": [
+"Justify + 30 points",
+2018
+],
+"5953:2015": [
+"Justify + 30 points",
+2018
+],
+"5953:2016": [
+"Justify + 30 points",
+2018
+],
+"5999:2014": [
+"GYM Jong Kook, Running Man, My Little Old Boy, Problem Child in House, I Can See Your Voice",
+2023
+],
+"5999:2015": [
+"GYM Jong Kook, Running Man, My Little Old Boy, Problem Child in House, I Can See Your Voice",
+2023
+],
+"5999:2016": [
+"GYM Jong Kook, Running Man, My Little Old Boy, Problem Child in House, I Can See Your Voice",
+2023
+],
+"5999:2018": [
+"GYM Jong Kook, Running Man, My Little Old Boy, Problem Child in House, I Can See Your Voice",
+2023
+],
+"5999:2020": [
+"GYM Jong Kook, Running Man, My Little Old Boy, Problem Child in House, I Can See Your Voice",
+2023
+],
+"6159:2014": [
+"Germany  :Nico Walther Christian Poser",
+2016
+],
+"6159:2015": [
+"Germany  :Nico Walther Christian Poser",
+2016
+],
+"6159:2018": [
+"Germany  :Johannes Lochner Christian Rasp",
+2019
+],
+"6159:2020": [
+"Germany  :Johannes Lochner Eric Franke",
+2021
+],
+"6161:2014": [
+"Germany  :Maximilian Arndt Kevin Korona Martin Putze Ben Heber",
+2016
+],
+"6161:2015": [
+"Germany  :Maximilian Arndt Kevin Korona Martin Putze Ben Heber",
+2016
+],
+"6162:2014": [
+"Germany  :Francesco Friedrich Candy Bauer Martin Grothkopp Thorsten Margis",
+2015
+],
+"6162:2016": [
+"Germany  :Nico Walther Kevin Kuske Kevin Korona Eric Franke",
+2017
+],
+"6362:2015": [
+"Northern Ireland",
+2019
+],
+"6362:2016": [
+"Northern Ireland",
+2019
+],
+"6362:2018": [
+"Northern Ireland",
+2019
+],
+"6445:2014": [
+"T-Mobile Park",
+2021
+],
+"6445:2015": [
+"T-Mobile Park",
+2021
+],
+"6445:2016": [
+"T-Mobile Park",
+2021
+],
+"6445:2018": [
+"T-Mobile Park",
+2021
+],
+"6445:2020": [
+"T-Mobile Park",
+2021
+],
+"6453:2014": [
+"Wout van Aert",
+2019
+],
+"6453:2015": [
+"Wout van Aert",
+2019
+],
+"6453:2016": [
+"Wout van Aert",
+2019
+],
+"6453:2018": [
+"Wout van Aert",
+2019
+],
+"6896:2014": [
+"Oakland Coliseum",
+2016
+],
+"6896:2015": [
+"Oakland Coliseum",
+2016
+],
+"6911:2014": [
+"Berlin",
+2019
+],
+"6911:2015": [
+"Berlin",
+2019
+],
+"6911:2016": [
+"Berlin",
+2019
+],
+"6911:2018": [
+"Berlin",
+2019
+],
+"6916:2014": [
+"Madrid",
+2018
+],
+"6916:2015": [
+"Madrid",
+2018
+],
+"6916:2016": [
+"Madrid",
+2018
+],
+"7215:2015": [
+"Achvala Stadium, Tbilisi",
+2023
+],
+"7625:2014": [
+"Matthew Stafford",
+2021
+],
+"7625:2015": [
+"Matthew Stafford",
+2021
+],
+"7625:2016": [
+"Matthew Stafford",
+2021
+],
+"7625:2018": [
+"Matthew Stafford",
+2021
+],
+"7625:2020": [
+"Matthew Stafford",
+2021
+],
+"7669:2014": [
+"NLD Max Verstappen",
+2021
+],
+"7669:2015": [
+"NLD Max Verstappen",
+2021
+],
+"7669:2016": [
+"NLD Max Verstappen",
+2021
+],
+"7669:2018": [
+"NLD Max Verstappen",
+2021
+],
+"7669:2020": [
+"NLD Max Verstappen",
+2021
+],
+"7689:2014": [
+"Patrick Mahomes",
+2017
+],
+"7689:2015": [
+"Patrick Mahomes",
+2017
+],
+"7689:2016": [
+"Patrick Mahomes",
+2017
+],
+"7883:2014": [
+"*The Mitchells vs. the Machines",
+2021
+],
+"7883:2015": [
+"*The Mitchells vs. the Machines",
+2021
+],
+"7883:2016": [
+"*The Mitchells vs. the Machines",
+2021
+],
+"7883:2018": [
+"*The Mitchells vs. the Machines",
+2021
+],
+"7883:2020": [
+"*The Mitchells vs. the Machines",
+2021
+],
+"7934:2014": [
+"The Handmaiden",
+2016
+],
+"7934:2015": [
+"The Handmaiden",
+2016
+],
+"8007:2014": [
+"Bad Bunny",
+2020
+],
+"8007:2015": [
+"Bad Bunny",
+2020
+],
+"8007:2016": [
+"Bad Bunny",
+2020
+],
+"8007:2018": [
+"Bad Bunny",
+2020
+],
+"8010:2014": [
+"Bad Bunny",
+2020
+],
+"8010:2015": [
+"Bad Bunny",
+2020
+],
+"8010:2016": [
+"Bad Bunny",
+2020
+],
+"8010:2018": [
+"Bad Bunny",
+2020
+],
+"8047:2014": [
+"New York Liberty",
+2023
+],
+"8047:2015": [
+"New York Liberty",
+2023
+],
+"8047:2016": [
+"New York Liberty",
+2023
+],
+"8047:2018": [
+"New York Liberty",
+2023
+],
+"8047:2020": [
+"New York Liberty",
+2023
+],
+"8182:2014": [
+"Venetian Theatre, The Venetian Las Vegas, Las Vegas, Nevada",
+2016
+],
+"8182:2015": [
+"Venetian Theatre, The Venetian Las Vegas, Las Vegas, Nevada",
+2016
+],
+"8420:2014": [
+"Josh Allen",
+2018
+],
+"8420:2015": [
+"Josh Allen",
+2018
+],
+"8420:2016": [
+"Josh Allen",
+2018
+],
+"8425:2014": [
+"Derek Carr",
+2023
+],
+"8425:2015": [
+"Derek Carr",
+2023
+],
+"8425:2016": [
+"Derek Carr",
+2023
+],
+"8425:2018": [
+"Derek Carr",
+2023
+],
+"8425:2020": [
+"Derek Carr",
+2023
+],
+"8461:2014": [
+"Maxime Guyon",
+2019
+],
+"8461:2015": [
+"Maxime Guyon",
+2019
+],
+"8461:2016": [
+"Maxime Guyon",
+2019
+],
+"8461:2018": [
+"Maxime Guyon",
+2019
+],
+"8473:2014": [
+"Justin Herbert",
+2020
+],
+"8473:2015": [
+"Justin Herbert",
+2020
+],
+"8473:2016": [
+"Justin Herbert",
+2020
+],
+"8473:2018": [
+"Justin Herbert",
+2020
+],
+"8649:2014": [
+"Flamengo",
+2019
+],
+"8649:2015": [
+"Flamengo",
+2019
+],
+"8649:2016": [
+"Flamengo",
+2019
+],
+"8649:2018": [
+"Flamengo",
+2019
+],
+"8751:2014": [
+"Max Verstappen",
+2022
+],
+"8751:2015": [
+"Max Verstappen",
+2022
+],
+"8751:2016": [
+"Max Verstappen",
+2022
+],
+"8751:2018": [
+"Max Verstappen",
+2022
+],
+"8751:2020": [
+"Max Verstappen",
+2022
+],
+"8817:2014": [
+"Iga Świątek",
+2022
+],
+"8817:2015": [
+"Iga Świątek",
+2022
+],
+"8817:2016": [
+"Iga Świątek",
+2022
+],
+"8817:2018": [
+"Iga Świątek",
+2022
+],
+"8817:2020": [
+"Iga Świątek",
+2022
+],
+"9153:2014": [
+"India",
+2015
+],
+"9657:2014": [
+"Elden Ring",
+2022
+],
+"9657:2015": [
+"Elden Ring",
+2022
+],
+"9657:2016": [
+"Elden Ring",
+2022
+],
+"9657:2018": [
+"Elden Ring",
+2022
+],
+"9657:2020": [
+"Elden Ring",
+2022
+],
+"9658:2014": [
+"Baldur's Gate 3",
+2023
+],
+"9658:2015": [
+"Baldur's Gate 3",
+2023
+],
+"9658:2016": [
+"Baldur's Gate 3",
+2023
+],
+"9658:2018": [
+"Baldur's Gate 3",
+2023
+],
+"9658:2020": [
+"Baldur's Gate 3",
+2023
+],
+"9963:2014": [
+"Justin Trudeau",
+2015
+],
+"10167:2014": [
+"Joe Burrow  / Brandon Allen  / Ryan Finley",
+2020
+],
+"10167:2015": [
+"Joe Burrow  / Brandon Allen  / Ryan Finley",
+2020
+],
+"10167:2016": [
+"Joe Burrow  / Brandon Allen  / Ryan Finley",
+2020
+],
+"10167:2018": [
+"Joe Burrow  / Brandon Allen  / Ryan Finley",
+2020
+],
+"10404:2014": [
+"BTS",
+2017
+],
+"10404:2015": [
+"BTS",
+2017
+],
+"10404:2016": [
+"BTS",
+2017
+],
+"10539:2014": [
+"Max Verstappen",
+2021
+],
+"10539:2015": [
+"Max Verstappen",
+2021
+],
+"10539:2016": [
+"Max Verstappen",
+2021
+],
+"10539:2018": [
+"Max Verstappen",
+2021
+],
+"10539:2020": [
+"Max Verstappen",
+2021
+],
+"10933:2014": [
+"Case Keenum  / Sam Bradford",
+2017
+],
+"10933:2015": [
+"Case Keenum  / Sam Bradford",
+2017
+],
+"10933:2016": [
+"Case Keenum  / Sam Bradford",
+2017
+],
+"11233:2014": [
+"Al Ahly",
+2015
+],
+"11235:2014": [
+"Jalen Hurts",
+2020
+],
+"11235:2015": [
+"Jalen Hurts",
+2020
+],
+"11235:2016": [
+"Jalen Hurts",
+2020
+],
+"11235:2018": [
+"Jalen Hurts",
+2020
+],
+"11236:2014": [
+"Cristiano Ronaldo",
+2019
+],
+"11236:2015": [
+"Cristiano Ronaldo",
+2019
+],
+"11236:2016": [
+"Cristiano Ronaldo",
+2019
+],
+"11236:2018": [
+"Cristiano Ronaldo",
+2019
+],
+"11464:2014": [
+"Las Vegas Aces",
+2022
+],
+"11464:2015": [
+"Las Vegas Aces",
+2022
+],
+"11464:2016": [
+"Las Vegas Aces",
+2022
+],
+"11464:2018": [
+"Las Vegas Aces",
+2022
+],
+"11464:2020": [
+"Las Vegas Aces",
+2022
+],
+"11465:2014": [
+"Las Vegas Aces",
+2020
+],
+"11465:2015": [
+"Las Vegas Aces",
+2020
+],
+"11465:2016": [
+"Las Vegas Aces",
+2020
+],
+"11465:2018": [
+"Las Vegas Aces",
+2020
+],
+"11466:2014": [
+"A'ja Wilson",
+2023
+],
+"11466:2015": [
+"A'ja Wilson",
+2023
+],
+"11466:2016": [
+"A'ja Wilson",
+2023
+],
+"11466:2018": [
+"A'ja Wilson",
+2023
+],
+"11466:2020": [
+"A'ja Wilson",
+2023
+],
+"11499:2014": [
+"Puma",
+2019
+],
+"11499:2015": [
+"Puma",
+2019
+],
+"11499:2016": [
+"Puma",
+2019
+],
+"11499:2018": [
+"Puma",
+2019
+],
+"11573:2014": [
+"Hakeem Jeffries",
+2023
+],
+"11573:2015": [
+"Hakeem Jeffries",
+2023
+],
+"11573:2016": [
+"Hakeem Jeffries",
+2023
+],
+"11573:2018": [
+"Hakeem Jeffries",
+2023
+],
+"11573:2020": [
+"Hakeem Jeffries",
+2023
+],
+"11574:2014": [
+"— GOP Majority –Mike Johnson",
+2023
+],
+"11574:2015": [
+"— GOP Majority –Mike Johnson",
+2023
+],
+"11574:2016": [
+"— GOP Majority –Mike Johnson",
+2023
+],
+"11574:2018": [
+"— GOP Majority –Mike Johnson",
+2023
+],
+"11574:2020": [
+"— GOP Majority –Mike Johnson",
+2023
+],
+"11576:2014": [
+"Joe Biden",
+2021
+],
+"11576:2015": [
+"Joe Biden",
+2021
+],
+"11576:2016": [
+"Joe Biden",
+2021
+],
+"11576:2018": [
+"Joe Biden",
+2021
+],
+"11576:2020": [
+"Joe Biden",
+2021
+],
+"11580:2014": [
+"Chuck Schumer",
+2017
+],
+"11580:2015": [
+"Chuck Schumer",
+2017
+],
+"11580:2016": [
+"Chuck Schumer",
+2017
+],
+"11680:2014": [
+"Mayor",
+2023
+],
+"11680:2015": [
+"Mayor",
+2023
+],
+"11680:2016": [
+"Mayor",
+2023
+],
+"11680:2018": [
+"Mayor",
+2023
+],
+"11680:2020": [
+"Mayor",
+2023
+],
+"11887:2014": [
+"Bola Tinubu",
+2023
+],
+"11887:2015": [
+"Bola Tinubu",
+2023
+],
+"11887:2016": [
+"Bola Tinubu",
+2023
+],
+"11887:2018": [
+"Bola Tinubu",
+2023
+],
+"11887:2020": [
+"Bola Tinubu",
+2023
+],
+"12227:2014": [
+"Chrystia Freeland",
+2021
+],
+"12227:2015": [
+"Chrystia Freeland",
+2021
+],
+"12227:2016": [
+"Chrystia Freeland",
+2021
+],
+"12227:2018": [
+"Chrystia Freeland",
+2021
+],
+"12227:2020": [
+"Chrystia Freeland",
+2021
+],
+"13102:2014": [
+"Luis Rubiales",
+2018
+],
+"13102:2015": [
+"Luis Rubiales",
+2018
+],
+"13102:2016": [
+"Luis Rubiales",
+2018
+],
+"13117:2014": [
+"Whitmer",
+2019
+],
+"13117:2015": [
+"Whitmer",
+2019
+],
+"13117:2016": [
+"Whitmer",
+2019
+],
+"13117:2018": [
+"Whitmer",
+2019
+],
+"13119:2014": [
+"Toyota Prius PHV  Lexus LC  Honda N-Box  Toyota  Takuma Sato",
+2017
+],
+"13119:2015": [
+"Toyota Prius PHV  Lexus LC  Honda N-Box  Toyota  Takuma Sato",
+2017
+],
+"13119:2016": [
+"Toyota Prius PHV  Lexus LC  Honda N-Box  Toyota  Takuma Sato",
+2017
+],
+"13134:2014": [
+"Zainab Ahmed",
+2018
+],
+"13134:2015": [
+"Zainab Ahmed",
+2018
+],
+"13134:2016": [
+"Zainab Ahmed",
+2018
+],
+"13253:2014": [
+"Antony Blinken",
+2021
+],
+"13253:2015": [
+"Antony Blinken",
+2021
+],
+"13253:2016": [
+"Antony Blinken",
+2021
+],
+"13253:2018": [
+"Antony Blinken",
+2021
+],
+"13253:2020": [
+"Antony Blinken",
+2021
+],
+"13646:2014": [
+"Great Expectations",
+2023
+],
+"13646:2015": [
+"Great Expectations",
+2023
+],
+"13646:2016": [
+"Great Expectations",
+2023
+],
+"13646:2018": [
+"Great Expectations",
+2023
+],
+"13646:2020": [
+"Great Expectations",
+2023
+],
+"14594:2014": [
+"Web series, Amazon Prime Video",
+2023
+],
+"14594:2015": [
+"Web series, Amazon Prime Video",
+2023
+],
+"14594:2016": [
+"Web series, Amazon Prime Video",
+2023
+],
+"14594:2018": [
+"Web series, Amazon Prime Video",
+2023
+],
+"14594:2020": [
+"Web series, Amazon Prime Video",
+2023
+],
+"14754:2014": [
+"Adidas",
+2020
+],
+"14754:2015": [
+"Adidas",
+2020
+],
+"14754:2016": [
+"Adidas",
+2020
+],
+"14754:2018": [
+"Adidas",
+2020
+],
+"15104:2014": [
+"James Comer",
+2023
+],
+"15104:2015": [
+"James Comer",
+2023
+],
+"15104:2016": [
+"James Comer",
+2023
+],
+"15104:2018": [
+"James Comer",
+2023
+],
+"15104:2020": [
+"James Comer",
+2023
+],
+"15291:2014": [
+"Alabama",
+2022
+],
+"15291:2015": [
+"Alabama",
+2022
+],
+"15291:2016": [
+"Alabama",
+2022
+],
+"15291:2018": [
+"Alabama",
+2022
+],
+"15291:2020": [
+"Alabama",
+2022
+],
+"15462:2014": [
+"Rishabh Pant",
+2018
+],
+"15462:2015": [
+"Rishabh Pant",
+2018
+],
+"15462:2016": [
+"Rishabh Pant",
+2018
+],
+"15550:2014": [
+"Shane Steichen",
+2023
+],
+"15550:2015": [
+"Shane Steichen",
+2023
+],
+"15550:2016": [
+"Shane Steichen",
+2023
+],
+"15550:2018": [
+"Shane Steichen",
+2023
+],
+"15550:2020": [
+"Shane Steichen",
+2023
+],
+"15557:2014": [
+"Michael McCaul",
+2023
+],
+"15557:2015": [
+"Michael McCaul",
+2023
+],
+"15557:2016": [
+"Michael McCaul",
+2023
+],
+"15557:2018": [
+"Michael McCaul",
+2023
+],
+"15557:2020": [
+"Michael McCaul",
+2023
+],
+"15677:2014": [
+"Theatre Royal",
+2016
+],
+"15677:2015": [
+"Theatre Royal",
+2016
+],
+"15687:2014": [
+"Liga 2",
+2017
+],
+"15687:2015": [
+"Liga 2",
+2017
+],
+"15687:2016": [
+"Liga 2",
+2017
+],
+"15971:2014": [
+"Cape Town, South Africa",
+2022
+],
+"15971:2015": [
+"Cape Town, South Africa",
+2022
+],
+"15971:2016": [
+"Cape Town, South Africa",
+2022
+],
+"15971:2018": [
+"Cape Town, South Africa",
+2022
+],
+"15971:2020": [
+"Cape Town, South Africa",
+2022
+],
+"16113:2014": [
+"Italy",
+2019
+],
+"16113:2015": [
+"Italy",
+2019
+],
+"16113:2016": [
+"Italy",
+2019
+],
+"16113:2018": [
+"Italy",
+2019
+],
+"16168:2014": [
+"Tap Dance, \"Proud Mary\"",
+2015
+],
+"16316:2014": [
+"Dance",
+2023
+],
+"16316:2015": [
+"Dance",
+2023
+],
+"16316:2016": [
+"Dance",
+2023
+],
+"16316:2018": [
+"Dance",
+2023
+],
+"16316:2020": [
+"Dance",
+2023
+],
+"16401:2014": [
+"Netflix Animation",
+2021
+],
+"16401:2015": [
+"Netflix Animation",
+2021
+],
+"16401:2016": [
+"Netflix Animation",
+2021
+],
+"16401:2018": [
+"Netflix Animation",
+2021
+],
+"16401:2020": [
+"Netflix Animation",
+2021
+],
+"16407:2014": [
+"Disney Television Animation",
+2020
+],
+"16407:2015": [
+"Disney Television Animation",
+2020
+],
+"16407:2016": [
+"Disney Television Animation",
+2020
+],
+"16407:2018": [
+"Disney Television Animation",
+2020
+],
+"16477:2014": [
+"Pete Ricketts",
+2023
+],
+"16477:2015": [
+"Pete Ricketts",
+2023
+],
+"16477:2016": [
+"Pete Ricketts",
+2023
+],
+"16477:2018": [
+"Pete Ricketts",
+2023
+],
+"16477:2020": [
+"Pete Ricketts",
+2023
+],
+"16565:2014": [
+"Panamá Este",
+2020
+],
+"16565:2015": [
+"Panamá Este",
+2020
+],
+"16565:2018": [
+"Panamá Este",
+2020
+],
+"16801:2014": [
+"Rachel Levine",
+2017
+],
+"16801:2015": [
+"Rachel Levine",
+2017
+],
+"16801:2016": [
+"Rachel Levine",
+2017
+],
+"16987:2014": [
+"Bogotá, Colombia",
+2023
+],
+"16987:2015": [
+"Bogotá, Colombia",
+2023
+],
+"16987:2016": [
+"Bogotá, Colombia",
+2023
+],
+"16987:2018": [
+"Bogotá, Colombia",
+2023
+],
+"16987:2020": [
+"Bogotá, Colombia",
+2023
+],
+"17280:2014": [
+"Chip Ganassi Racing",
+2019
+],
+"17280:2015": [
+"Chip Ganassi Racing",
+2019
+],
+"17280:2016": [
+"Chip Ganassi Racing",
+2019
+],
+"17280:2018": [
+"Chip Ganassi Racing",
+2019
+],
+"17301:2014": [
+"Mac Jones",
+2019
+],
+"17301:2015": [
+"Mac Jones",
+2019
+],
+"17301:2016": [
+"Mac Jones",
+2019
+],
+"17301:2018": [
+"Mac Jones",
+2019
+],
+"17416:2014": [
+"Luciano Spalletti",
+2023
+],
+"17416:2015": [
+"Luciano Spalletti",
+2023
+],
+"17416:2016": [
+"Luciano Spalletti",
+2023
+],
+"17416:2018": [
+"Luciano Spalletti",
+2023
+],
+"17416:2020": [
+"Luciano Spalletti",
+2023
+],
+"17702:2014": [
+"United States",
+2019
+],
+"17702:2015": [
+"United States",
+2019
+],
+"17702:2016": [
+"United States",
+2019
+],
+"17702:2018": [
+"United States",
+2019
+],
+"18138:2014": [
+"Don Mattingly",
+2016
+],
+"18138:2015": [
+"Don Mattingly",
+2016
+],
+"18398:2014": [
+"Luis Suárez",
+2015
+],
+"18459:2014": [
+"Erling Haaland",
+2022
+],
+"18459:2015": [
+"Erling Haaland",
+2022
+],
+"18459:2016": [
+"Erling Haaland",
+2022
+],
+"18459:2018": [
+"Erling Haaland",
+2022
+],
+"18459:2020": [
+"Erling Haaland",
+2022
+],
+"18495:2014": [
+"Süper Lig",
+2020
+],
+"18495:2015": [
+"Süper Lig",
+2020
+],
+"18495:2016": [
+"Süper Lig",
+2020
+],
+"18495:2018": [
+"Süper Lig",
+2020
+],
+"18858:2014": [
+"Saarbrücken",
+2021
+],
+"18858:2015": [
+"Saarbrücken",
+2021
+],
+"18858:2016": [
+"Saarbrücken",
+2021
+],
+"18858:2018": [
+"Saarbrücken",
+2021
+],
+"18858:2020": [
+"Saarbrücken",
+2021
+],
+"18921:2014": [
+"Elche",
+2019
+],
+"18921:2015": [
+"Elche",
+2019
+],
+"18921:2016": [
+"Elche",
+2019
+],
+"18921:2018": [
+"Elche",
+2019
+],
+"19058:2014": [
+"Robert Lewandowski",
+2020
+],
+"19058:2015": [
+"Robert Lewandowski",
+2020
+],
+"19058:2016": [
+"Robert Lewandowski",
+2020
+],
+"19058:2018": [
+"Robert Lewandowski",
+2020
+],
+"19089:2014": [
+"La Liga",
+2017
+],
+"19089:2015": [
+"La Liga",
+2017
+],
+"19089:2016": [
+"La Liga",
+2017
+],
+"19103:2014": [
+"Zenit Saint Petersburg   34 Hulk  55 Kokorin  69 Yusupov",
+2015
+],
+"19103:2018": [
+"Zenit Saint Petersburg  84 Dzyuba",
+2019
+],
+"19300:2014": [
+"Stephen Curry^000GSW",
+2018
+],
+"19300:2015": [
+"Stephen Curry^000GSW",
+2018
+],
+"19300:2016": [
+"Stephen Curry^000GSW",
+2018
+],
+"19359:2014": [
+"Juventus",
+2018
+],
+"19359:2015": [
+"Juventus",
+2018
+],
+"19359:2016": [
+"Juventus",
+2018
+],
+"19511:2014": [
+"Panathinaikos",
+2020
+],
+"19511:2015": [
+"Panathinaikos",
+2020
+],
+"19511:2016": [
+"Panathinaikos",
+2020
+],
+"19511:2018": [
+"Panathinaikos",
+2020
+],
+"19933:2014": [
+"Luis Suárez  Suarez, Luis",
+2015
+],
+"20001:2014": [
+"Vardar",
+2021
+],
+"20001:2015": [
+"Vardar",
+2021
+],
+"20001:2016": [
+"Vardar",
+2021
+],
+"20001:2018": [
+"Vardar",
+2021
+],
+"20001:2020": [
+"Vardar",
+2021
+],
+"20127:2014": [
+"Sliema Wanderers",
+2022
+],
+"20127:2015": [
+"Sliema Wanderers",
+2022
+],
+"20127:2016": [
+"Sliema Wanderers",
+2022
+],
+"20127:2018": [
+"Sliema Wanderers",
+2022
+],
+"20127:2020": [
+"Sliema Wanderers",
+2022
+],
+"20179:2014": [
+"Jason Kidd",
+2021
+],
+"20179:2015": [
+"Jason Kidd",
+2021
+],
+"20179:2016": [
+"Jason Kidd",
+2021
+],
+"20179:2018": [
+"Jason Kidd",
+2021
+],
+"20179:2020": [
+"Jason Kidd",
+2021
+],
+"20182:2014": [
+"Michael Malone",
+2015
+],
+"20192:2014": [
+"Tyronn Lue",
+2020
+],
+"20192:2015": [
+"Tyronn Lue",
+2020
+],
+"20192:2016": [
+"Tyronn Lue",
+2020
+],
+"20192:2018": [
+"Tyronn Lue",
+2020
+],
+"20194:2014": [
+"Tom Thibodeau",
+2020
+],
+"20194:2015": [
+"Tom Thibodeau",
+2020
+],
+"20194:2016": [
+"Tom Thibodeau",
+2020
+],
+"20194:2018": [
+"Tom Thibodeau",
+2020
+],
+"20200:2014": [
+"Joe Mazzulla",
+2022
+],
+"20200:2015": [
+"Joe Mazzulla",
+2022
+],
+"20200:2016": [
+"Joe Mazzulla",
+2022
+],
+"20200:2018": [
+"Joe Mazzulla",
+2022
+],
+"20200:2020": [
+"Joe Mazzulla",
+2022
+],
+"20422:2014": [
+"Leeds United",
+2019
+],
+"20422:2015": [
+"Leeds United",
+2019
+],
+"20422:2016": [
+"Leeds United",
+2019
+],
+"20422:2018": [
+"Leeds United",
+2019
+],
+"20438:2014": [
+"Madrid",
+2017
+],
+"20438:2015": [
+"Madrid",
+2017
+],
+"20438:2016": [
+"Madrid",
+2017
+],
+"20534:2014": [
+"Kylian Mbappé",
+2018
+],
+"20534:2015": [
+"Kylian Mbappé",
+2018
+],
+"20534:2016": [
+"Kylian Mbappé",
+2018
+],
+"20767:2014": [
+"Robert Lewandowski",
+2019
+],
+"20767:2015": [
+"Robert Lewandowski",
+2019
+],
+"20767:2016": [
+"Robert Lewandowski",
+2019
+],
+"20767:2018": [
+"Robert Lewandowski",
+2019
+],
+"20890:2014": [
+"Rudy Gobert",
+2017
+],
+"20890:2015": [
+"Rudy Gobert",
+2017
+],
+"20890:2016": [
+"Rudy Gobert",
+2017
+],
+"20904:2014": [
+"Nikola Jokić",
+2020
+],
+"20904:2015": [
+"Nikola Jokić",
+2020
+],
+"20904:2016": [
+"Nikola Jokić",
+2020
+],
+"20904:2018": [
+"Nikola Jokić",
+2020
+]
+}
+}

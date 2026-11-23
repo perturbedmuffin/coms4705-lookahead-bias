@@ -1,0 +1,16 @@
+run_id: lookahead_fin_q4_grpo_mixed_s2_famous
+seed: 0
+max_tokens: 32
+sample_batch: 64
+model: Qwen/Qwen3-4B
+backend: hf
+gpu_fraction: 0.6
+sample_dtype: bfloat16
+enforce_eager: true
+vllm_kwargs:
+  max_num_batched_tokens: 2048
+prompt: asof
+adapter: results/lookahead_fin_train_q4_grpo_mixed_s2/adapter
+split: famous_test
+known_from: results/lookahead_r3_q4_base_famous
+recent_year: 2024

@@ -1,0 +1,16 @@
+run_id: lookahead_fin_q8_givenyear_famous
+seed: 0
+max_tokens: 32
+sample_batch: 64
+model: Qwen/Qwen3-8B
+backend: vllm
+gpu_fraction: 0.85
+sample_dtype: float16
+enforce_eager: true
+vllm_kwargs:
+  max_num_batched_tokens: 2048
+prompt: asof
+split: famous_test
+known_from: results/lookahead_r3_q8_base_famous
+notes_file: data/lookahead/given_year_q8.json
+note: year

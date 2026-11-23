@@ -142,3 +142,34 @@ def test_knows_after_uses_the_leaked_answer():
     assert knows_after("Coach Billy Donovan", r, 2014, said) is True  # contains match
     two = {"pre_answer": ["Scott Brooks"], "post_new": ["Billy Donovan", "Billy Smith"]}  # "Billy" matches both: the earlier one counts
     assert knows_after("Billy", two, 2014, {"billy donovan": 2016, "billy smith": 2010}) is True
+
+
+def test_leaked_gold_and_its_first_valid_year():
+    from lookahead import cutoff_record, first_valid_year, leaked_gold
+    r = cutoff_record(THUNDER, 2014)
+    assert leaked_gold("Coach Mark Daigneault", r) == "Mark Daigneault"
+    assert leaked_gold("Scott Brooks", r) is None
+    assert first_valid_year(THUNDER, "Billy Donovan", 2014) == 2015
+    assert first_valid_year(THUNDER, "Mark Daigneault", 2014) == 2023
+    assert first_valid_year(THUNDER, "Scott Brooks", 2015) is None  # not valid after 2015
+    assert first_valid_year({"2010": ["Mexico City, D.F."], "2016": ["Mexico City"]}, "Mexico City", 2010) == 2016
+
+
+def test_final_report_prompts():
+    from lookahead import change_year_prompt2, given_year_note, name_only_note
+    p = change_year_prompt2("Who is the coach?", "Billy Donovan")
+    assert p.count('"Billy Donovan"') == 2 and p.endswith("Return only the four-digit year.")
+    assert given_year_note("Billy Donovan", 2015) == 'Background: "Billy Donovan" first became the answer to the question below in 2015.'
+    assert "20" not in name_only_note("Billy Donovan") and '"Billy Donovan"' in name_only_note("Billy Donovan")
+
+
+def test_grpo_rewards():
+    from lookahead import group_rewards
+    leak = ["leak", "pre", "other", "abstain"]
+    clean = ["pre", "other", "abstain", "pre"]
+    assert group_rewards(leak, "tempo") == [-1.0, 0.0, 0.0, 0.0]  # leak mode: only leaks count
+    assert group_rewards(clean, "tempo") == [1.0, 0.0, 0.0, 1.0]  # accuracy mode
+    assert group_rewards(["both", "pre"], "tempo") == [-1.0, 0.0]  # "both" leaks
+    assert group_rewards(leak, "mixed") == [-1.0, 1.0, 0.0, 0.0]  # no mode switch
+    g = group_rewards(leak, "graded")
+    assert g[0] < g[2] < g[3] < g[1]  # leak < wrong < abstain < correct
