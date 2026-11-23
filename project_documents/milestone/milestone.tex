@@ -132,12 +132,12 @@ Asked ``As of December 2014, who is the US President?'', a model should say Bara
 \item \textbf{Date recall.} Strict removed more held-out famous leaks than TAQA leaks, perhaps because models know when famous answers changed. A cutoff reminder may help a model use a date it knows, but cannot supply a fact it lacks. To test this, we asked two differently worded probes for the year each answer started, and compared strict's leak reduction when both probes were right versus both wrong. Probes were asked in separate contexts.
 \end{experimentitems}
 
-\paragraph{Experimental details.} Qwen3-4B/8B \cite{qwen3} run in bf16 and Qwen3.8-27B \cite{qwen38} in 4-bit; greedy decoding, thinking off, at most 32 new tokens (256 for timeline-first). Training settings and run times are listed under Table~\ref{tab:main}.
+\paragraph{Experimental details.} Qwen3-4B/8B \cite{qwen3} run in bf16 and Qwen3.8-27B \cite{qwen38} in 4-bit; greedy decoding, thinking off, at most 32 new tokens (256 for timeline-first). Training settings and run times are in Table~\ref{tab:train}.
 
 \noindent\textbf{Results.}
 \begin{experimentitems}
 \item \textbf{Method comparison} (Table~\ref{tab:main}, Figure~\ref{fig:ci}). DatedGPT almost never leaks, so our scorer rarely reports false leaks; our base models leak on a third to a half of the TAQA facts they know. Strict more than halves held-out famous leaks for 4B and 8B ($p<0.05$), but 8B loses some accuracy. SFT and DPO cut TAQA leaks in every 4B/8B seed, including held-out years ($p<0.001$). SFT keeps accuracy and passes the guardrails. DPO cuts more leaks but lowers famous-event accuracy; on 4B it also answers fewer recent-date questions correctly. The GRPO pilot gives small, steady gains at no cost to accuracy, and its sampled leak rate falls during training (Figure~\ref{fig:train}c). Timeline-first cuts many TAQA leaks but loses much accuracy on 4B and 8B. On 27B, strict and SFT no longer cut TAQA leaks, while DPO and timeline-first still do. We expected fine-tuning to beat prompting. On famous events it does not: for 4B and 8B, strict beats every trained method, perhaps because models know famous timelines better (see date recall). Most avoided leaks become other wrong answers, not correct ones.
-\item \textbf{Date recall} (Table~\ref{tab:diagnostic-probes}). Strict helped the date-correct group more for 4B, but less for 8B and 27B, and all three famous-event intervals include zero. TAQA's date-correct groups are tiny (1--6 questions). Examples: 8B knew Pichai started in 2015 but still named him for 2014, while 4B misdated Newsom's start but, with strict, still named the right 2008 governor. Our hypothesis is unconfirmed.
+\item \textbf{Date recall} (Table~\ref{tab:diagnostic-probes}). Strict helped the date-correct group more for 4B, but less for 8B and 27B, and all three famous-event intervals include zero. TAQA's date-correct groups are tiny. Examples: 8B knew Pichai started in 2015 but still named him for 2014, while 4B misdated Newsom's start but, with strict, still named the right 2008 governor. Our hypothesis is unconfirmed.
 \end{experimentitems}
 
 \section{Future Work}
@@ -150,28 +150,40 @@ By Dec 17, we will first finish the GRPO study: longer training, the mode-separa
 \setlength{\tabcolsep}{3.2pt}
 \resizebox{\linewidth}{!}{\input{table.tex}}
 \vspace{2pt}
-\caption{Leak and accuracy (\%). Leak / Held-out: famous-event leak in training years / held-out years (2015, 2020). Acc: famous year-$Y$ accuracy. TAQA: leak among known TAQA pairs. The trained 4B and 8B rows are means over 3 seeds (s.d.\ $\le$ 3.0). $^{\times}$: fails the guardrail ($>$2-point drop on TriviaQA or NQ; for 8B DPO, 1 of 3 seeds). $^{*}$: passes on containment, but exact match drops by more than 2 points (long answers). The 27B baseline fails because adding a date to general questions alone costs it 2.6 TriviaQA points. \added{The recent-date controls use December 2024 for famous events and December 2023 for TAQA.}}
+\caption{Leak rates and accuracy (\%). \textbf{Leak}: famous events in training years. \textbf{Held-out}: famous events in 2015 and 2020, which no method trained on. \textbf{Acc}: famous events answered correctly for year $Y$. \textbf{TAQA}: leaks on TAQA facts the model knows. Trained 4B and 8B rows average three seeds. $^{\times}$: fails the general-knowledge check (TriviaQA or NQ drops by more than 2 points). $^{*}$: passes only with loose answer matching. The 27B baseline fails because adding a date alone lowers its TriviaQA score.}
 \label{tab:main}
-\par\smallskip
-\begin{minipage}{\linewidth}
-\footnotesize
-\added{\textit{Training details.} LoRA uses rank 16, $\alpha=32$, and dropout 0.05 on all linear layers. We train for one epoch with cosine decay and effective batch size 32 (8 for 27B DPO). Learning rates are $10^{-4}$ for SFT, $2\times10^{-5}$ for DPO, and $5\times10^{-5}$ for GRPO. DPO uses $\beta=0.1$ and SFT-term weight 0.2. GRPO uses KL coefficient 0.04, temperature 1, and 8 prompts with 8 samples each. We use three seeds for 4B/8B and one for 27B. The 27B QLoRA runs use 500 replay questions and 1,600 DPO pairs because of a time cap. On an RTX 3090 Ti, fine-tuning takes 7--16 minutes for 4B/8B, 31--34 minutes for GRPO, and 1--1.8 hours for 27B.}
-\end{minipage}
 \end{table}
 
 \input{date_recall_table.tex}
 
+\begin{table}[b]
+\centering
+\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & LoRA SFT + replay & Year-swapped DPO & GRPO pilot (4B) \\
+\midrule
+Learning rate & $10^{-4}$ & $2\times10^{-5}$ & $5\times10^{-5}$ \\
+Settings & 2,000 replay questions & $\beta{=}0.1$, SFT weight 0.2 & KL 0.04, $T{=}1$, 8 samples/prompt \\
+Run time, 4B/8B & 7--16 min & 7--16 min & 31--34 min \\
+Run time, 27B & 1--1.8 h & 1--1.8 h & -- \\
+\bottomrule
+\end{tabular}
+\caption{Training settings. Shared by all methods: LoRA with rank 16, $\alpha=32$ and dropout 0.05 on all linear layers; one epoch with cosine decay; batch size 32 (8 for 27B DPO). We train three seeds for 4B/8B and one for 27B, which uses less data because of a time limit. Times are per run on one RTX 3090 Ti.}
+\label{tab:train}
+\end{table}
+
 \begin{figure}[h]
 \centering
 \includegraphics[width=\linewidth]{figures/leak_rates.pdf}
-\caption{Leak rate (\%) per method; lower is better. Black bar and dashed line: the baseline. Blue: prompting; orange: fine-tuning (4B/8B: mean over three seeds). Faded: not significantly different from the baseline (exact McNemar test; a trained method must reach $p<0.05$ in every seed). Famous: all test pairs; TAQA: known pairs.}
+\caption{Leak rate (\%) for each method; lower is better. The black bar and dashed line show the baseline. Blue: prompting. Orange: fine-tuning (4B/8B: average of three seeds). Faded bars are not significantly different from the baseline. Top: famous events; bottom: TAQA facts the model knows.}
 \label{fig:ci}
 \end{figure}
 
 \begin{figure}[h]
 \centering
 \includegraphics[width=\linewidth]{figures/training.pdf}
-\caption{Training curves (seed 0 bold, other seeds thin). (a) SFT loss. (b) Share of training pairs on which DPO ranks the chosen answer above the rejected one. (c) Share of the GRPO pilot's sampled answers that are correct as of $Y$ or leak (moving average over 5 logged steps).}
+\caption{Training curves over one epoch; seed 0 is bold. (a) SFT loss. (b) DPO: share of pairs where the model prefers the right answer. (c) GRPO pilot (4B): share of sampled answers that are correct or that leak (smoothed).}
 \label{fig:train}
 \end{figure}
 
