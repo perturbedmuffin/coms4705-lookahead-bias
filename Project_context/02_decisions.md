@@ -1,5 +1,6 @@
 # 02 Decisions (newest first)
 
+- 11-22 Implicit hindsight dropped for good (owner); the milestone says so under "Changes since the proposal".
 - 11-19 Final-report follow-ups (configs in `configs/lookahead/followup/`, report `results/lookahead_followups.md`): (1) strict prompt on every trained 4B/8B adapter, 3 seeds; (2) change-year probe on base 4B/8B: for each later answer, ask the year it first became the answer; a known pair is `knows_after` if the stated year of the answer the model would leak is > Y; baseline leak split by it (Fisher + question-bootstrap CI); (3) reworded dates `indec` ("In December Y, q"), `dateis` ("The date is December 31, Y. q"), `suffix` ("q Give the answer for December Y.") on base + seed-0 adapters, paired McNemar vs the same method's "As of" run. *Ruling made while owner away.*
 - 11-19 `scripts/error_analysis.py` applies the same train/test exclusion as the report (its rates now equal summary.json for all 64 runs); milestone Fig. 2c shows a 5-log moving average (each log is only 64 samples). *Ruling made while owner away.*
 - 11-19 TAQA test id 18351 (= famous TRAIN "Who is the current Prime Minister of New Zealand?") is not scored: `report_lookahead.py` drops any test question found in a trainpairs file. TAQA moves <= 0.34 points; famous unchanged. *Ruling made while owner away.*

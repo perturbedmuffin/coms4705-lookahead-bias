@@ -135,7 +135,7 @@ Asked ``As of December 2014, who is the US President?'', a model should say Bara
 \end{experimentitems}
 
 \section{Future Work}
-By Dec 17, we will run GRPO longer, test the mode-separation rule and reward variants (e.g., leak $<$ wrong $<$ abstain $<$ correct), give the model the year an answer changed, validate the date probes, check exact-match guardrails, and finish the error analysis. \textbf{Changes since the proposal:} implicit hindsight \cite{jia2026hindsight} is now a stretch goal; we added 27B fine-tuning and three training seeds; DPO uses all training-year pairs, because nearest-year pairs gave too few training steps. \textbf{Proposal feedback:} Section~1 now explains TEMPO and our reward.
+By Dec 17, we will run GRPO longer, test the mode-separation rule and reward variants (e.g., leak $<$ wrong $<$ abstain $<$ correct), give the model the year an answer changed, validate the date probes, check exact-match guardrails, and finish the error analysis. \textbf{Changes since the proposal:} we dropped the implicit-hindsight stretch goal \cite{jia2026hindsight} to focus on explicit leaks; we added 27B fine-tuning and three training seeds; DPO uses all training-year pairs, because nearest-year pairs gave too few training steps. \textbf{Proposal feedback:} Section~1 now explains TEMPO and our reward.
 
 \clearpage
 \begin{table}[t]

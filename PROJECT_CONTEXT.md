@@ -3,6 +3,7 @@ _Last updated: 2026-11-22 (line charts)_
 
 ## What We're Working On
 ### 11-22 evening: repo cleanup, one branch
+- Implicit hindsight dropped (owner, 11-22). Milestone text: plain language, fewer numbers; Figure 1 = bars (make_figures.py).
 - **Branch rule (owner, 11-22): `main` only, zero other branches.** Teammates' branches get merged into main right away, after questions are answered.
   Old local branches kept only as tags: `archive/local-main-2026-11-22`, `archive/lookahead-2026-11-22`.
 - Deliverables live in `project_documents/` (proposal/, milestone/: PDF, LaTeX, figures, generators; README lists versions).
