@@ -1,0 +1,15 @@
+run_id: lookahead_fin_train_q4_grpo_mixed_s1
+model: Qwen/Qwen3-4B
+seed: 1
+method: grpo
+pairs_file: data/lookahead/trainpairs_q4.json
+lora_r: 16
+epochs: 1
+batch_size: 16
+grad_accum: 4
+lr: 5.0e-05
+num_generations: 8
+temperature: 1.0
+max_completion_length: 32
+beta: 0.04
+reward: mixed

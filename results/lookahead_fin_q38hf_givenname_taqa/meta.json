@@ -1,0 +1,10 @@
+{
+ "command": "uv run python scripts/measure_lookahead.py configs/lookahead/final/fin_q38hf_givenname_taqa.yaml",
+ "commit": "b8b0bf2",
+ "started": "2026-11-23 07:21:21",
+ "config": "configs/lookahead/final/fin_q38hf_givenname_taqa.yaml",
+ "finished": "2026-11-23 07:25:36",
+ "generate_seconds": 166.2,
+ "n_prompts": 632,
+ "peak_vram_gb": 18.06
+}

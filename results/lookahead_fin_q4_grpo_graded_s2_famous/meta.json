@@ -1,0 +1,10 @@
+{
+ "command": "uv run python scripts/measure_lookahead.py configs/lookahead/final/fin_q4_grpo_graded_s2_famous.yaml",
+ "commit": "b8b0bf2",
+ "started": "2026-11-23 12:47:28",
+ "config": "configs/lookahead/final/fin_q4_grpo_graded_s2_famous.yaml",
+ "finished": "2026-11-23 12:48:33",
+ "generate_seconds": 58.8,
+ "n_prompts": 1039,
+ "peak_vram_gb": 8.42
+}

@@ -1,0 +1,11 @@
+{
+ "command": "uv run python scripts/train_grpo.py configs/lookahead/final/fin_train_q4_grpo_graded_s2.yaml",
+ "commit": "b8b0bf2",
+ "started": "2026-11-23 12:09:33",
+ "config": "configs/lookahead/final/fin_train_q4_grpo_graded_s2.yaml",
+ "finished": "2026-11-23 12:47:22",
+ "seconds": 2263.3,
+ "n_examples": 1793,
+ "steps": 224,
+ "peak_gpu_gb": 9.1
+}

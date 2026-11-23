@@ -1,10 +1,13 @@
 # 08 Open problems
 
-- Owed per proposal by Dec 17: GRPO write-up (3 seeds done 11-19; next: longer training, mode-separation ablation); error analysis write-up (analysis done: `results/lookahead_errors.md`).
-- Milestone: confirm TA name ("Tianyi" from the proposal) and any proposal-feedback items; compile on Overleaf (no TeX locally) and check 2 pages.
-- Hypothesis to test: models follow the date only when they know when the answer changed (probe: ask the change year).
-
-- Guardrail metric: "contains" favors long answers; decide whether pass needs exact match too (flips 4B strict, 27B DPO to fail).
+- Owed by Dec 17, 11:59 PM: the final report (NLP/deep-learning paper style). Its instructions were not posted as of 11-23 afternoon
+  (course site lists "Final Project Report assigned" Nov 23 with no link; nothing on Ed). The experiments promised in the milestone's
+  Future Work are done and verified: `results/lookahead_final.md`.
+- Answered 11-23: supplying the change year does not stop leaks, and it helps most where the model already knows the date, so
+  missing date knowledge is not the main cause. GRPO variants (no mode separation, graded reward, 2 epochs) do not beat round-3 GRPO
+  beyond seed noise.
+- Guardrail metric: report both "contains" and exact match (`results/lookahead_final.md` section 5).
+- Backend: base/prompting runs are vLLM fp16, adapters HF bf16; measured 11-23, no difference in leaks or accuracy (section 4).
 - Famous test is small (62 series; 94 held-out-year pairs): wide CIs.
 - Training data is small after the known-only filter (~1,800 SFT pairs).
 - One learning rate per method; no sweep.

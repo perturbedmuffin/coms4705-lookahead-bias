@@ -13,3 +13,6 @@
 - 11-22 Milestone finished on Overleaf (plain wording, bar Figure 1, Table 3 training settings); repo leaned, `main` only.
 - 11-23 Milestone submitted. Final-report queue `run_final.sh` started 03:01 (GRPO variants x 3 seeds, supplied change year,
   second probe wording, HF backend control); analysis `scripts/final_report.py` -> `results/lookahead_final.md`.
+- 11-23 Final-report queues done (`run_final.sh` 03:01-15:03, `run_final2.sh` 15:04-15:12; no FAILED). `results/lookahead_final.md`
+  verified (every cell recomputed independently from raw outputs, 0 mismatches); docs and README updated; pushed. Final-report
+  instructions not posted yet.

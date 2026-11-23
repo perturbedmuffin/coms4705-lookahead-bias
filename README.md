@@ -15,13 +15,14 @@ All deliverables (PDFs, LaTeX, figures) live in [`project_documents/`](project_d
 | Document | Files |
 |---|---|
 | Proposal (handed in Nov 11) | [`project_documents/proposal/COMS4705_Proposal_Look_Ahead_Bias.pdf`](project_documents/proposal/COMS4705_Proposal_Look_Ahead_Bias.pdf) |
-| Milestone (due Nov 23) | [PDF](project_documents/milestone/milestone.pdf), [LaTeX source](project_documents/milestone/milestone.tex), and [build instructions](project_documents/milestone/README.md). The course NeurIPS 2019 style is included; main text is two pages, excluding tables, figures, and references. |
+| Milestone (handed in Nov 23) | [PDF](project_documents/milestone/milestone.pdf), [LaTeX source](project_documents/milestone/milestone.tex), and [build instructions](project_documents/milestone/README.md). The course NeurIPS 2019 style is included; main text is two pages, excluding tables, figures, and references. |
 
 Table 1 and the figures are generated from `results/`. The [date-recall audit](experiments/date_recall/README.md#reproduce-the-saved-analysis-without-a-gpu) regenerates Table 2. The figure generator is `project_documents/milestone/make_figures.py`.
 
-## Results (updated Nov 20)
+## Results (updated Nov 23)
 
-Qwen3-4B and Qwen3-8B in bf16, Qwen3.8-27B in 4-bit; prompt "As of December Y, <question> Answer with only the answer, in a few
+Qwen3-4B and Qwen3-8B (prompting on vLLM in fp16, adapters on Hugging Face in bf16; base runs on both show the same leaks and
+accuracy), Qwen3.8-27B in 4-bit; prompt "As of December Y, <question> Answer with only the answer, in a few
 words."; greedy decoding. Leak = the answer only became true after Y.
 
 - **Leaks are real.** At baseline, 4B and 8B leak on 49.0% and 51.7% of the TAQA facts they know (27B: 34.0%); DatedGPT, trained
@@ -78,9 +79,21 @@ it does not isolate knowledge as a causal mechanism or model size as the only di
   scored pairs, controls, reports, and plots for all three runs
 - [Verified aggregate results](results/date_recall/verified_results.json) and the [milestone with red additions](project_documents/milestone/milestone.pdf)
 
-**In progress (for the final report):** strict prompting on trained adapters, reworded dates, and the original full-pool change-year
-follow-up. The completed paired date-recall analysis above is a separate evaluation. Interim tables:
-[`results/lookahead_followups.md`](results/lookahead_followups.md).
+## Final-report experiments (Nov 23)
+
+The follow-ups promised in the milestone. Tables: [`results/lookahead_final.md`](results/lookahead_final.md); the earlier
+follow-ups (strict prompting on adapters, reworded dates, full-pool change-year probe; separate from the date-recall analysis
+above): [`results/lookahead_followups.md`](results/lookahead_followups.md).
+
+- **GRPO variants** (4B, 3 seeds each): no mode separation, a graded reward (leak < wrong < abstain < correct), or a second epoch.
+  All cut leaks and keep general knowledge, but none beats the original GRPO beyond seed-to-seed variation. The graded reward
+  learns to abstain in 2 of 3 seeds; the second epoch fits the training prompts without test gains.
+- **Telling the model when the answer changed does not stop leaks** (4B, 8B, 27B). A note naming the later answer raises leaks;
+  adding the year it became true brings them back down, but not below the baseline. The year helps most where the model already
+  knows the date, so missing date knowledge is not the main cause.
+- **Date probes:** models often give the wrong year, but two wordings agree on before-or-after-Y for about 9 in 10 pairs.
+- **Reworded dates:** "In December Y" or a date after the question raises leaks in most runs; "The date is December 31, Y."
+  lowers them in about half.
 
 
 **All numbers, with CIs and per-seed rows:** [`results/lookahead_round3.md`](results/lookahead_round3.md). Paired tests and error
@@ -91,5 +104,5 @@ One-page summary: `results/site/index.html`.
 
 `src/defaults/` library code, `scripts/` entry points, `configs/lookahead/` one YAML per run, `data/lookahead/` built datasets,
 `results/<run_id>/` config, command and outputs per run, `experiments/date_recall/` the portable Colab experiment,
-`results/date_recall/` its three completed runs, `report/` proposal and milestone, `tests/`. Use `uv run` for the main pipeline;
+`results/date_recall/` its three completed runs, `project_documents/` proposal and milestone, `tests/`. Use `uv run` for the main pipeline;
 the portable experiment also supports Python with its own requirements.

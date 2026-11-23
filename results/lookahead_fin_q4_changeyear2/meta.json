@@ -1,0 +1,10 @@
+{
+ "command": "uv run python scripts/change_year_probe.py configs/lookahead/final/fin_q4_changeyear2.yaml",
+ "commit": "4695ecc",
+ "started": "2026-11-23 03:01:23",
+ "config": "configs/lookahead/final/fin_q4_changeyear2.yaml",
+ "finished": "2026-11-23 03:05:51",
+ "generate_seconds": 226.4,
+ "n_prompts": 30665,
+ "peak_vram_gb": 0.0
+}

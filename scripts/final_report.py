@@ -4,7 +4,7 @@ Runs that have not finished are skipped, so this can run while the queue is goin
 Pools as in results/lookahead_round3.md (error_analysis.score): famous = every test pair, TAQA = the base model's known pairs;
 train years = every cutoff except 2015 and 2020 (held out). Paired tests: exact McNemar on the pairs both runs score.
 1. GRPO study (Qwen3-4B): round 3's GRPO (mode-separated reward, 1 epoch) vs no mode separation (mixed), a graded reward and
-   2 epochs; seed means, paired tests per seed, guardrails, and training diagnostics from metrics.jsonl.
+   2 epochs; seed means, answer outcomes, paired tests per seed, guardrails, and training diagnostics from metrics.jsonl.
 2. Supplied change year: on each base model's known pairs, base "As of" vs the name-only note vs the start-year note; split by
    whether the model dates the answer it would leak after Y (both probe wordings, lookahead.knows_after).
 3. Probe check: the two change-year wordings, their accuracy and agreement.
@@ -14,9 +14,7 @@ Usage: uv run python scripts/final_report.py -> results/lookahead_final.md
 """
 from __future__ import annotations
 
-import gzip
 import json
-import re
 import sys
 from pathlib import Path
 
@@ -27,10 +25,9 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import numpy as np
 import yaml
 
-from error_analysis import Data, fmt_p, gz
-from followup_report import diff_ci, finished, pairs, paired, rate, sel
-from lookahead import HELDOUT_YEARS, key, knows_after, parse_year
-from phase4_report import mcnemar
+from error_analysis import Data, gz
+from followup_report import finished, pairs, paired, rate, sel
+from lookahead import key, knows_after, parse_year
 from report_lookahead import rate_ci
 from round3_report import load
 
@@ -52,9 +49,10 @@ def ms(v: list[float]) -> str:
     return "n/a" if not v else f"{np.mean(v):.1f}" if len(v) == 1 else f"{np.mean(v):.1f} ± {np.std(v):.1f}"
 
 
-def guard_rows(run: str) -> dict:
+def guard_rows(run: str) -> list[dict]:
+    """Every guardrail answer (the same rows as the rates in summary.json)."""
     f = R / f"lookahead_{run}" / "answers.jsonl.gz"
-    return {(r["set"], r["q"]): r for r in gz(f)} if f.exists() else {}
+    return list(gz(f)) if f.exists() else []
 
 
 def guard_vs(run: str, ref: str) -> dict | None:
@@ -62,13 +60,7 @@ def guard_vs(run: str, ref: str) -> dict | None:
     g, b = load(R / f"lookahead_{run}" / "summary.json"), load(R / f"lookahead_{ref}" / "summary.json")
     if not (g and b):
         return None
-    out = {"contains": {}, "em": {}, "p": {}}
-    ga, ba = guard_rows(run), guard_rows(ref)
-    for s in GUARDS:
-        for m in ("contains", "em"):
-            out[m][s] = 100 * (g[s][m] - b[s][m])
-        keys = [k for k in ba if k[0] == s and k in ga]
-        out["p"][s] = mcnemar([ba[k]["contains"] for k in keys], [ga[k]["contains"] for k in keys])[2]
+    out = {m: {s: 100 * (g[s][m] - b[s][m]) for s in GUARDS} for m in ("contains", "em")}
     ok = all(out["contains"][s] >= -2 for s in ("triviaqa", "nq"))
     em_ok = all(out["em"][s] >= -2 for s in ("triviaqa", "nq"))
     out["pass"] = ("yes" if em_ok else "yes*") if ok else "no"
@@ -96,11 +88,20 @@ def train_stats(v: str, s: str) -> dict | None:
             "first_leak": float(np.mean([r["tempo/leak_rate"] for r in logs[:max(1, len(logs) // 5)]]))}
 
 
+OUTCOMES = ["correct", "leak", "stale", "abstain", "other"]
+
+
+def shares(s: dict) -> list[float]:
+    """% of pairs per outcome (error_analysis.score); "both" counts as other."""
+    c = [v["outcome"] if v["outcome"] in OUTCOMES else "other" for v in s.values()]
+    return [100 * c.count(o) / len(c) for o in OUTCOMES]
+
+
 def grpo_section(data: Data) -> list[str]:
     L = ["## 1. GRPO study (Qwen3-4B)", "",
          "Variants of round 3's GRPO pilot (scripts/train_grpo.py; same data, LoRA, learning rate, 8 samples per prompt). Rates in %;",
          "mean ± standard deviation over the seeds that have finished; guardrail changes in points vs the base model on plain",
-         "questions (round 3's vLLM reference); pass = TriviaQA and NQ drops <= 2 points (yes* = passes on \"contains\" only).", "",
+         "questions (round 3's vLLM reference); pass = TriviaQA and NQ drops <= 2 points on \"contains\" (in brackets: on exact match too).", "",
          "| Variant | Seeds | Famous leak, train yrs | Famous leak, held-out | Famous year-Y acc | TAQA leak, train yrs | TAQA leak, held-out | "
          "TriviaQA | NQ | SimpleQA | Pass |", "|---|---|---|---|---|---|---|---|---|---|---|"]
     base = {ds: pairs(data, f"r3_q4_base_{ds}") for ds in DATA}
@@ -108,14 +109,16 @@ def grpo_section(data: Data) -> list[str]:
     L.append(f"| base, \"As of\" | - | {r(base['famous'], 'train'):.1f} | {r(base['famous'], 'held-out'):.1f} | "
              f"{r(base['famous'], 'all', 'pre'):.1f} | {r(base['taqa'], 'train'):.1f} | {r(base['taqa'], 'held-out'):.1f} | 0 | 0 | 0 | - |")
     per_seed, diag = [], []
+    outc = [f"| base, \"As of\" | - | " + " | ".join(f"{x:.1f}" for ds in DATA for x in shares(base[ds])) + " |"]
     for v, (_, label) in GRPO.items():
-        cols, passes, n = [[] for _ in range(8)], [], 0
+        cols, passes, n, oc = [[] for _ in range(8)], [], 0, []
         for s in SEEDS:
             f, t = pairs(data, grpo_run(v, s, "famous")), pairs(data, grpo_run(v, s, "taqa"))
             g = guard_vs(grpo_run(v, s, "guard"), "r3_q4_plain_guard") if finished(grpo_run(v, s, "guard")) else None
             if not (f and t and g):
                 continue
             n += 1
+            oc.append(shares(f) + shares(t))
             for j, x in enumerate([r(f, "train"), r(f, "held-out"), r(f, "all", "pre"), r(t, "train"), r(t, "held-out")] +
                                   [g["contains"][x] for x in GUARDS]):
                 cols[j].append(x)
@@ -133,7 +136,12 @@ def grpo_section(data: Data) -> list[str]:
                 diag.append(f"| {label} | {s[2:] if s else '0'} | {st['steps']} | {pc(st['first_leak'])} | {pc(st['leak'])} | {pc(st['pre'])} | "
                             f"{pc(st['abstain'])} | {pc(st['leak_groups'])} | {st['kl']:.2f} |")
         if n:
-            L.append(f"| {label} | {n} | " + " | ".join(ms(c) for c in cols) + f" | {sum(p != 'no' for p in passes)}/{len(passes)} |")
+            L.append(f"| {label} | {n} | " + " | ".join(ms(c) for c in cols) + f" | {sum(p != 'no' for p in passes)}/{len(passes)} ({sum(p == 'yes' for p in passes)}/{len(passes)}) |")
+            outc.append(f"| {label} | {n} | " + " | ".join(f"{np.mean(c):.1f}" for c in zip(*oc)) + " |")
+    L += ["", "**Answer outcomes** (% of pairs, all years; famous = every test pair, TAQA = known pairs; mean over the seeds). Stale = an",
+          "answer that was right before Y; other = any other answer, including one that names both the year-Y and a later answer.", "",
+          "| Variant | Seeds | " + " | ".join(f"{ds.replace('famous', 'Famous').replace('taqa', 'TAQA')}: {o}" for ds in DATA for o in OUTCOMES) + " |",
+          "|---|---|" + "---|" * (2 * len(OUTCOMES))] + outc
     L += ["", "**Per seed, paired** (leak a -> b on the same pairs; fixed / broken pairs; exact McNemar p, bold when < 0.05). Each cell pair:",
           "vs the base model, then vs round 3's GRPO with the same seed.", "",
           "| Variant | Seed | Famous train: vs base | vs GRPO | Famous held-out: vs base | vs GRPO | TAQA train: vs base | vs GRPO | "
@@ -218,13 +226,15 @@ def probe_section(data: Data) -> list[str]:
          "Wording 1 (follow-up 2): \"One answer to this question over the years is \\\"<a>\\\". In what year did \\\"<a>\\\" first become the",
          "answer? Reply with only the year.\" Wording 2: \"For the question \\\"<q>\\\", \\\"<a>\\\" is one of the answers over time. Give the",
          "earliest year in which \\\"<a>\\\" was the correct answer. Return only the four-digit year.\" Each in its own context, undated.",
-         "Year = first 4-digit number; true year = first year the answer is valid in the timeline. CI over questions.", "",
+         "Year = first 4-digit number; true year = first year the answer is valid in the timeline. CI over questions. 4B and 8B:",
+         "every answer in the test timelines; 27B: only the answers in its supplied-year notes (the later answers it gives undated).", "",
          "| Model | Data | Answers | Exact, wording 1 | Exact, wording 2 | Within 1 yr, wording 1 | Within 1 yr, wording 2 | "
          "Same year in both | Both exact |", "|---|---|---|---|---|---|---|---|---|"]
-    for m in ("q4", "q8"):
-        if not (finished(f"fu_{m}_changeyear") and finished(f"fin_{m}_changeyear2")):
+    for m in MODELS:
+        first = f"fin_{m}_changeyear" if m == "q38hf" else f"fu_{m}_changeyear"
+        if not (finished(first) and finished(f"fin_{m}_changeyear2")):
             continue
-        a = {(o["ds"], o["id"], o["answer"]): o for o in gz(R / f"lookahead_fu_{m}_changeyear" / "outputs.jsonl.gz")}
+        a = {(o["ds"], o["id"], o["answer"]): o for o in gz(R / f"lookahead_{first}" / "outputs.jsonl.gz")}
         b = {(o["ds"], o["id"], o["answer"]): o for o in gz(R / f"lookahead_fin_{m}_changeyear2" / "outputs.jsonl.gz")}
         for ds in DATA:
             ks = [k for k in a if k[0] == ds and k in b and key(data.rows[ds][k[1]]["question"]) not in data.trained]
@@ -284,7 +294,7 @@ def exact_section() -> list[str]:
         ra = guard_rows(ref)
         if not ra:
             continue
-        words = lambda rows: np.mean([len(r["output"].split()) for k, r in rows.items() if k[0] in ("triviaqa", "nq")])
+        words = lambda rows: np.mean([len(r["output"].split()) for r in rows if r["set"] in ("triviaqa", "nq")])
         for d in sorted(R.glob(f"lookahead_r3_{m}_*_guard")):
             run = d.name[len("lookahead_"):]
             if run == ref or not finished(run):
@@ -300,7 +310,7 @@ def exact_section() -> list[str]:
 
 def main() -> None:
     data = Data()
-    L = ["# Final-report experiments", "", "Generated by `scripts/final_report.py` from saved runs (`scripts/run_final.sh`). Unfinished runs are skipped.", ""]
+    L = ["# Final-report experiments", "", "Generated by `scripts/final_report.py` from saved runs (`scripts/run_final.sh`, then `scripts/run_final2.sh`). Unfinished runs are skipped.", ""]
     for section in (grpo_section(data), given_section(data), probe_section(data), backend_section(data), exact_section()):
         L += section
     out = R / "lookahead_final.md"
