@@ -5,7 +5,7 @@ Deliverables for the COMS 4705 project. Each folder holds the PDF, its LaTeX sou
 | Deliverable | Due | Version | Files |
 |---|---|---|---|
 | Proposal | Nov 11, 2026 | v1, handed in Nov 11 | [`proposal/COMS4705_Proposal_Look_Ahead_Bias.pdf`](proposal/COMS4705_Proposal_Look_Ahead_Bias.pdf) (LaTeX source is in the Overleaf project "COMS4705 Proposal - Look-Ahead Bias") |
-| Milestone | Nov 23, 2026 | v2, Nov 22 (TA feedback, question/input/output paragraph, red markup removed) | [`milestone/milestone.pdf`](milestone/milestone.pdf), [`milestone/milestone.tex`](milestone/milestone.tex), figures in [`milestone/figures/`](milestone/figures/), build steps in [`milestone/README.md`](milestone/README.md) |
+| Milestone | Nov 23, 2026 | v3, Nov 22 (TA feedback, question/input/output paragraph, changes since proposal, red removed) | [`milestone/milestone.pdf`](milestone/milestone.pdf), [`milestone/milestone.tex`](milestone/milestone.tex), figures in [`milestone/figures/`](milestone/figures/), build steps in [`milestone/README.md`](milestone/README.md) |
 | Final report | Dec 17, 2026 | not started | |
 
 The Overleaf project "COMS4705 Project Milestone" is the working copy for the milestone. After editing there, copy the
