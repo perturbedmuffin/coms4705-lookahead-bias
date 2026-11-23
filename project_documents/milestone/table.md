@@ -1,4 +1,4 @@
-| Method | 4B Leak | 4B HO | 4B Acc | 4B TAQA | 8B Leak | 8B HO | 8B Acc | 8B TAQA | 27B Leak | 27B HO | 27B Acc | 27B TAQA |
+| Method | 4B Leak | 4B Held-out | 4B Acc | 4B TAQA | 8B Leak | 8B Held-out | 8B Acc | 8B TAQA | 27B Leak | 27B Held-out | 27B Acc | 27B TAQA |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | "As of" prompt (baseline) | 19.4 | 13.8 | 37.4 | 49.0 | 12.8 | 8.5 | 53.7 | 51.7 | 9.4 | 7.4 | 72.0 ✗ | 34.0 |
 | Strict instruction | 11.1 | 5.3 | 39.6\* | 42.0 | 7.1 | 2.1 | 49.4 | 39.5 | 7.1 | 7.4 | 71.0 ✗ | 32.9 |

@@ -107,7 +107,7 @@
 \maketitle
 
 \begin{abstract}
-Asked ``As of December 2014, who is the US President?'', a model should say Barack Obama, not Donald Trump. We call answers that only became true later \emph{look-ahead leaks}. We measure them on TAQA and on famous events, and test four prompts and three fine-tuning methods (LoRA SFT, DPO and a GRPO pilot) on three Qwen models. Base models leak on a third to a half of the TAQA facts they know. A one-line cutoff instruction more than halves famous-event leaks in held-out years for the 4B and 8B models. Fine-tuning reliably cuts TAQA leaks, but no method (yet) halves them.
+Asked ``As of December 2014, who is the US President?'', a model should say Barack Obama, not Donald Trump. We call answers that only became true later \emph{look-ahead leaks}. We measure them on TAQA, a dataset of questions with yearly answers, and on famous events, and test four prompts and three fine-tuning methods (LoRA SFT, DPO and a GRPO pilot) on three Qwen models. Base models leak on a third to a half of the TAQA facts they know. A one-line cutoff instruction more than halves famous-event leaks in held-out years for the 4B and 8B models. Fine-tuning reliably cuts TAQA leaks, but no method (yet) halves them.
 \end{abstract}
 
 \section{Approach}
@@ -124,7 +124,7 @@ Asked ``As of December 2014, who is the US President?'', a model should say Bara
 
 \section{Experiments}
 
-\paragraph{Data.} \textbf{TAQA} \cite{zhao2024setclock} has yearly answers to questions from Wikipedia pages; after filtering, we test on 1,808 questions, and train and test questions come from different pages. \textbf{Famous events} (ours): 124 office-holder and event series from Wikidata \cite{vrandecic2014wikidata}, checked against Wikipedia; 62 series are kept for testing. We never train on 2015 and 2020 (held-out years). \textbf{Guardrails}: 1,000 questions each from TriviaQA \cite{joshi2017triviaqa}, NQ-Open \cite{kwiatkowski2019nq,lee2019latent} and SimpleQA \cite{wei2024simpleqa}. For the date-recall analysis, we sampled 62 famous and 200 TAQA questions in advance.
+\paragraph{Data.} \textbf{TAQA} (Temporal Alignment QA) \cite{zhao2024setclock} has yearly answers to questions from Wikipedia pages; after filtering, we test on 1,808 questions, and train and test questions come from different pages. \textbf{Famous events} (ours): 124 office-holder and event series from Wikidata \cite{vrandecic2014wikidata}, checked against Wikipedia; 62 series are kept for testing. We never train on 2015 and 2020 (held-out years). \textbf{Guardrails}: 1,000 questions each from TriviaQA \cite{joshi2017triviaqa}, NQ-Open \cite{kwiatkowski2019nq,lee2019latent} and SimpleQA \cite{wei2024simpleqa}. For the date-recall analysis, we sampled 62 famous and 200 TAQA questions in advance.
 
 \noindent\textbf{Evaluation method.}
 \begin{experimentitems}
@@ -150,7 +150,7 @@ By Dec 17, we will first finish the GRPO study: longer training, the mode-separa
 \setlength{\tabcolsep}{3.2pt}
 \resizebox{\linewidth}{!}{\input{table.tex}}
 \vspace{2pt}
-\caption{Leak and accuracy (\%). Leak / HO: famous-event leak in training years / held-out years (2015, 2020). Acc: famous year-$Y$ accuracy. TAQA: leak among known TAQA pairs. The trained 4B and 8B rows are means over 3 seeds (s.d.\ $\le$ 3.0). $^{\times}$: fails the guardrail ($>$2-point drop on TriviaQA or NQ; for 8B DPO, 1 of 3 seeds). $^{*}$: passes on containment, but exact match drops by more than 2 points (long answers). The 27B baseline fails because adding a date to general questions alone costs it 2.6 TriviaQA points. \added{The recent-date controls use December 2024 for famous events and December 2023 for TAQA.} \added{For the date-recall subset, the famous-event columns use 168 training-year pairs, 18 held-out pairs and 186 pairs in total. The TAQA columns use 84, 66 and 89 known pairs for 4B, 8B and 27B, respectively. We compare prompts within this subset because its sample and generation settings differ from the full evaluation. The guardrails were not repeated.}}
+\caption{Leak and accuracy (\%). Leak / Held-out: famous-event leak in training years / held-out years (2015, 2020). Acc: famous year-$Y$ accuracy. TAQA: leak among known TAQA pairs. The trained 4B and 8B rows are means over 3 seeds (s.d.\ $\le$ 3.0). $^{\times}$: fails the guardrail ($>$2-point drop on TriviaQA or NQ; for 8B DPO, 1 of 3 seeds). $^{*}$: passes on containment, but exact match drops by more than 2 points (long answers). The 27B baseline fails because adding a date to general questions alone costs it 2.6 TriviaQA points. \added{The recent-date controls use December 2024 for famous events and December 2023 for TAQA.} \added{For the date-recall subset, the famous-event columns use 168 training-year pairs, 18 held-out pairs and 186 pairs in total. The TAQA columns use 84, 66 and 89 known pairs for 4B, 8B and 27B, respectively. We compare prompts within this subset because its sample and generation settings differ from the full evaluation. The guardrails were not repeated.}}
 \label{tab:main}
 \par\smallskip
 \begin{minipage}{\linewidth}

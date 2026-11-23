@@ -62,10 +62,10 @@ def main() -> None:
     lines = [r"\begin{tabular}{l" + "rrrr" * len(MODELS) + "}", r"\toprule",
              " & " + " & ".join(rf"\multicolumn{{4}}{{c}}{{{n}}}" for n in MODELS.values()) + r" \\",
              " ".join(rf"\cmidrule(lr){{{2 + 4 * i}-{5 + 4 * i}}}" for i in range(len(MODELS))),
-             "Method & " + " & ".join(["Leak$\\downarrow$ & HO$\\downarrow$ & Acc$\\uparrow$ & TAQA$\\downarrow$"] * len(MODELS)) + r" \\", r"\midrule"]
+             "Method & " + " & ".join(["Leak$\\downarrow$ & Held-out$\\downarrow$ & Acc$\\uparrow$ & TAQA$\\downarrow$"] * len(MODELS)) + r" \\", r"\midrule"]
     text = []
     short = {"q4": "4B", "q8": "8B", "q38hf": "27B"}
-    md = ["| Method | " + " | ".join(f"{short[m]} {k}" for m in MODELS for k in ("Leak", "HO", "Acc", "TAQA")) + " |",
+    md = ["| Method | " + " | ".join(f"{short[m]} {k}" for m in MODELS for k in ("Leak", "Held-out", "Acc", "TAQA")) + " |",
           "|---" * (1 + 4 * len(MODELS)) + "|"]  # same cells as table.tex, for the repo README
     for meth, name in METHODS.items():
         if not any(data[m][meth] for m in MODELS):
