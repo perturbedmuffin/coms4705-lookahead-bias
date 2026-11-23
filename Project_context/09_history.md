@@ -10,3 +10,6 @@
 - 11-19 GRPO pilot done (lr 5e-5, 3 seeds; queue 18:18-20:55); milestone updated (Table 1 row, Fig. 2c, Results sentence), every number re-checked, text fits 2 pages by ~1 line (estimate).
 - 11-22 TA feedback answered on top of Jae's PRs #1-#2 (branch milestone-feedback, bold red); results page (results/site/overview.html) redesigned around input -> output; Overleaf zip at top level; not compiled (no TeX).
 - 11-22 Results page charts -> line charts over the asked year + date-recall slope chart (owner request); not committed.
+- 11-22 Milestone finished on Overleaf (plain wording, bar Figure 1, Table 3 training settings); repo leaned, `main` only.
+- 11-23 Milestone submitted. Final-report queue `run_final.sh` started 03:01 (GRPO variants x 3 seeds, supplied change year,
+  second probe wording, HF backend control); analysis `scripts/final_report.py` -> `results/lookahead_final.md`.

@@ -1,7 +1,14 @@
 # Project Context
-_Last updated: 2026-11-22 (line charts)_
+_Last updated: 2026-11-23 (final-report queue)_
 
 ## What We're Working On
+### 11-23: final-report experiments (milestone submitted 11-23; final report due Dec 17, 11:59 PM; its instructions come out 11-23)
+- Queue `scripts/run_final.sh` (started 03:01, ~11 h; log `results/logs/run_final.log`; resume command in `Project_context/07`).
+  Covers the milestone's Future Work: GRPO study (no mode separation, graded reward, 2 epochs; 3 seeds each), supplied change
+  year (start-year note vs name-only note, 4B/8B/27B), a second change-year probe wording, HF bf16 base runs (backend control).
+- Analysis: `uv run python scripts/final_report.py` -> `results/lookahead_final.md` (skips unfinished runs; also exact-match guardrails).
+- Next: check results, update 06/08, README; draft the final report once its instructions are posted.
+
 ### 11-22 evening: repo cleanup, one branch
 - Implicit hindsight dropped (owner, 11-22). Milestone text: plain language, fewer numbers; Figure 1 = bars (make_figures.py).
 - **Branch rule (owner, 11-22): `main` only, zero other branches.** Teammates' branches get merged into main right away, after questions are answered.

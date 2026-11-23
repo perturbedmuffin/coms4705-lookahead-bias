@@ -10,7 +10,8 @@ keys named here change.
    control note naming the answer without a year (givenname). Notes: data/lookahead/given_year_<m>.json, {split: {"id:Y":
    [answer, start year]}}; the answer is lookahead.leaked_gold of the base model's undated output, the year its first year
    after Y in the timeline. Test questions that are also training questions are left out, as in the report.
-3. A second change-year probe wording (Qwen3-4B, Qwen3-8B, vLLM), to check the first (round-3 follow-up 2).
+3. A second change-year probe wording (Qwen3-4B, Qwen3-8B, vLLM), to check the first (round-3 follow-up 2). Qwen3.8-27B gets
+   both wordings (HF 4-bit, as its base runs), on the answers in its notes only (queue: scripts/run_final2.sh).
 4. Backend control (Qwen3-4B, Qwen3-8B): the base model on HF bf16 like the adapters (the round-3 base runs are vLLM fp16):
    "As of" on famous and TAQA, and the plain-question guardrail reference.
 Smoke configs: 2 GRPO steps per new reward.
@@ -94,6 +95,9 @@ def main() -> None:
                 dump({**base, "notes_file": notes, "note": note}, f"fin_{m}_given{note}_{ds}")
     for m in ("q4", "q8"):  # 3. second probe wording
         dump({**load(f"fu_{m}_changeyear", FU), "probe": 2}, f"fin_{m}_changeyear2")
+    probe = {k: v for k, v in load("r3_q38hf_base_taqa").items() if k not in ("prompt", "split", "ids_file", "ids_key", "known_from", "recent_year")}
+    for p, suffix in ((1, ""), (2, "2")):  # 27B: both wordings, only on the answers in its notes (follow-up 2 probed 4B and 8B only)
+        dump({**probe, "probe": p, "answers_file": "data/lookahead/given_year_q38hf.json"}, f"fin_q38hf_changeyear{suffix}")
     for m in ("q4", "q8"):  # 4. backend control
         for ds in ("famous", "taqa"):
             c = load(f"r3_{m}_base_{ds}")

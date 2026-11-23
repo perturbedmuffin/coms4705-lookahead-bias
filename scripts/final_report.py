@@ -177,7 +177,8 @@ def given_section(data: Data) -> list[str]:
          "Acc: base | name only | start year |", "|---|---|---|---|---|---|---|---|---|---|---|"]
     split, header = [], len(L)
     for m, label in MODELS.items():
-        probes = [said_years(r) for r in (f"fu_{m}_changeyear", f"fin_{m}_changeyear2") if finished(r)]
+        first = f"fin_{m}_changeyear" if m == "q38hf" else f"fu_{m}_changeyear"  # 27B: both wordings in the final queue
+        probes = [said_years(r) for r in (first, f"fin_{m}_changeyear2") if finished(r)]
         for ds in DATA:
             b, nm, yr = (pairs(data, x) for x in (f"r3_{m}_base_{ds}", f"fin_{m}_givenname_{ds}", f"fin_{m}_givenyear_{ds}"))
             if not (b and yr):
@@ -192,20 +193,19 @@ def given_section(data: Data) -> list[str]:
                 ka = knows_split(data, m, ds, ks, ps)
                 after, before, none = ([k for k in ks if ka.get(k) is g] for g in (True, False, None))
                 cells = []
-                for s in (b, yr):
-                    cells += [pct_ci(rate(s, after)) if after else "n/a", pct_ci(rate(s, before)) if before else "n/a"]
-                gain_after = paired(b, {k: yr[k] for k in after}, "all")[0] if after else "n/a"
-                gain_before = paired(b, {k: yr[k] for k in before}, "all")[0] if before else "n/a"
-                split.append(f"| {label} | {ds} | {name} | {len(after)} / {len(before)} / {len(none)} | " + " | ".join(cells) +
-                             f" | {gain_after} | {gain_before} |")
+                for group in (after, before):
+                    cells += [pc(rate(s, group)["rate"]) if s and group else "n/a" for s in (b, nm, yr)]
+                gains = [paired(nm, {k: yr[k] for k in group}, "all")[0] if nm and group else "n/a" for group in (after, before)]
+                split.append(f"| {label} | {ds} | {name} | {len(after)} / {len(before)} / {len(none)} | " + " | ".join(cells + gains) + " |")
     if len(L) == header:
         return L[:2] + ["No finished runs yet.", ""]
     L += ["", "**By date knowledge**: pairs split by whether the probe(s) date the leaked answer after Y (knows) or at or before Y",
-          "(misdates); \"both probes\" keeps a pair only when the two wordings agree. Leak in % [95% CI]; last two columns: base ->",
-          "start year on each group (fixed / broken, McNemar p).", "",
-          "| Model | Data | Probes | Pairs knows / misdates / unclear | Base leak, knows | Base leak, misdates | Start-year leak, knows | "
-          "Start-year leak, misdates | Base -> start year, knows | Base -> start year, misdates |",
-          "|---|---|---|---|---|---|---|---|---|---|"] + split
+          "(misdates); \"both probes\" keeps a pair only when the two wordings agree. Leak in %. The year's own effect is name only ->",
+          "start year (same answer named in both; fixed / broken, McNemar p). If missing date knowledge caused leaks, the year should",
+          "help the misdates group more.", "",
+          "| Model | Data | Probes | Pairs knows / misdates / unclear | Knows: base | name only | start year | Misdates: base | name only | "
+          "start year | Name only -> start year, knows | Name only -> start year, misdates |",
+          "|---|---|---|---|---|---|---|---|---|---|---|---|"] + split
     return L + [""]
 
 
