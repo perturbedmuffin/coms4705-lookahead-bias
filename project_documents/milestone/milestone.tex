@@ -152,6 +152,13 @@ Asked ``As of December 2014, who is the US President?'', a model should say Bara
 By Dec 17, we will first finish the GRPO study: longer training, the mode-separation rule, and reward variants (e.g., leak $<$ wrong $<$ abstain $<$ correct). Second, we will give the model the year each answer changed, to test whether missing date knowledge causes leaks. Last, we will validate the date probes, check exact-match guardrails, and finish the error analysis. \textbf{Changes since the proposal:} we dropped implicit hindsight \cite{jia2026hindsight} to focus on explicit leaks, added 27B fine-tuning and three seeds, and train DPO on all training-year pairs (nearest-year pairs gave too few steps).
 
 \clearpage
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/leak_rates.pdf}
+\caption{Leak rate (\%) for each method; lower is better. The black bar and dashed line show the baseline. Blue: prompting. Orange: fine-tuning (4B/8B: average of three seeds). An asterisk marks a result that is not significantly different from the baseline. Top: famous events; bottom: TAQA facts the model knows.}
+\label{fig:ci}
+\end{figure}
+
 \begin{table}[t]
 \centering
 \footnotesize
@@ -181,12 +188,6 @@ Run time, 27B & 1--1.8 h & 1--1.8 h & -- \\
 \label{tab:train}
 \end{table}
 
-\begin{figure}[h]
-\centering
-\includegraphics[width=\linewidth]{figures/leak_rates.pdf}
-\caption{Leak rate (\%) for each method; lower is better. The black bar and dashed line show the baseline. Blue: prompting. Orange: fine-tuning (4B/8B: average of three seeds). An asterisk marks a result that is not significantly different from the baseline. Top: famous events; bottom: TAQA facts the model knows.}
-\label{fig:ci}
-\end{figure}
 
 
 \clearpage
