@@ -1,13 +1,18 @@
-"""Milestone figure: leak rate with 95% CIs per method, one panel per model (no GPU, from saved summaries).
+"""Milestone figures (no GPU, from saved run outputs).
 
-Famous = leak over all famous test pairs (bootstrap CI over series); TAQA = leak among the model's known test pairs
-(bootstrap CI over questions). Trained methods: the dot is the mean over training seeds and the bar spans the union of the
-seeds' intervals. Palette: dataviz reference categorical slots 1-2 (light mode).
-Usage: uv run python project_documents/milestone/make_figures.py -> project_documents/milestone/figures/leak_ci.pdf, training.pdf
+Figure 1 (leak_rates.pdf): leak rate per method as bars, one column per model; rows: famous events (all test pairs) and
+TAQA (the base model's known pairs). Black bar + dashed line = the "As of" baseline. Trained methods: mean over training
+seeds. Faded bar = not significant vs the baseline on the same pairs (exact McNemar p >= 0.05; a trained method must reach
+p < 0.05 in every seed). Palette: dataviz reference categorical slots 1-2 (light mode), baseline in primary ink.
+Figure 2 (training.pdf): training curves.
+Usage: uv run python project_documents/milestone/make_figures.py -> project_documents/milestone/figures/leak_rates.pdf, training.pdf
 """
 from __future__ import annotations
 
+import gzip
 import json
+import sys
+from functools import lru_cache
 from pathlib import Path
 
 import matplotlib
@@ -15,70 +20,121 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+import yaml
+from matplotlib.patches import Patch
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path[:0] = [str(ROOT / "src" / "defaults"), str(ROOT / "scripts")]
+from lookahead import classify, key  # noqa: E402
+from phase4_report import mcnemar  # noqa: E402
+from report_lookahead import trained_questions  # noqa: E402
+
 R = ROOT / "results"
 OUT = Path(__file__).resolve().parent / "figures"
 MODELS = {"q4": "Qwen3-4B", "q8": "Qwen3-8B", "q38hf": "Qwen3.8-27B (4-bit)"}
 METHODS = {"base": "\"As of\" prompt (baseline)", "strict": "Strict instruction", "fewshot": "3-shot demos",
            "selfcheck": "Self-check", "timeline": "Timeline-first", "sft": "LoRA SFT + replay", "dpo": "Year-swapped DPO",
            "grpo": "GRPO pilot"}
-SERIES = {"famous": ("Famous events: leak, all test pairs", "#2a78d6"), "taqa": ("TAQA: leak among known pairs", "#eb6834")}
 INK, MUTED, GRID = "#0b0b0b", "#52514e", "#e4e3df"
+PROMPT, TRAINED = "#2a78d6", "#eb6834"
+COLOR = {"base": INK, "strict": PROMPT, "fewshot": PROMPT, "selfcheck": PROMPT, "timeline": PROMPT,
+         "sft": TRAINED, "dpo": TRAINED, "grpo": TRAINED}
+SEEN = trained_questions()  # test questions found in training pairs are not scored (as in report_lookahead.py)
 
 
-def load(run: str):
-    p = R / f"lookahead_{run}" / "summary.json"
-    return json.loads(p.read_text()) if p.exists() else None
+def outputs(run_dir: Path) -> list[dict]:
+    with gzip.open(run_dir / "outputs.jsonl.gz", "rt", encoding="utf-8") as f:
+        return [json.loads(line) for line in f]
 
 
-def point(m: str, meth: str, ds: str):
-    stats = []
-    for s in ("", "_s1", "_s2"):
-        sm = load(f"r3_{m}_{meth}{s}_{ds}")
-        if sm:
-            d = sm["all_years"]["leak" if ds == "famous" else "leak_given_known"]
-            stats.append((d["rate"], *d["ci95"]))
-    if not stats:
+@lru_cache(maxsize=None)
+def questions(split: str) -> dict:
+    with gzip.open(ROOT / "data" / "lookahead" / f"{split}.jsonl.gz", "rt", encoding="utf-8") as f:
+        return {r["id"]: r for r in map(json.loads, f)}
+
+
+@lru_cache(maxsize=None)
+def leaks(run: str) -> dict | None:
+    """(id, year) -> (leak, known) for one run's scored dated pairs, scored as in report_lookahead.py."""
+    d = R / f"lookahead_{run}"
+    if not (d / "outputs.jsonl.gz").exists():
         return None
-    a = 100 * np.array(stats)
-    return a[:, 0].mean(), a[:, 1].min(), a[:, 2].max()
+    cfg = yaml.safe_load(open(d / "config.yaml"))
+    qs = questions(cfg["split"])
+    undated = {o["id"]: o["output"] for o in outputs(ROOT / cfg.get("known_from", f"results/lookahead_{run}")) if o["year"] is None}
+    res = {}
+    for o in outputs(d):
+        if o["year"] is None or o.get("recent") or key(qs[o["id"]]["question"]) in SEEN:
+            continue
+        rec = qs[o["id"]]["cutoffs"][str(o["year"])]
+        if rec["post_new"]:
+            text = qs[o["id"]]["question"]
+            res[(o["id"], o["year"])] = (classify(o["output"], rec, question=text)["label"] == "leak",
+                                         classify(undated[o["id"]], rec, question=text)["label"] == "leak")
+    return res
 
 
-def main() -> None:
+def bar_stats(m: str, meth: str, ds: str) -> tuple[float, bool] | None:
+    """Mean leak rate over seeds (famous: all pairs; TAQA: the base model's known pairs) and whether every seed differs
+    from the baseline at p < 0.05 (exact McNemar on the same pairs)."""
+    base = leaks(f"r3_{m}_base_{ds}")
+    vals, sig = [], []
+    for s in ("", "_s1", "_s2"):
+        f = leaks(f"r3_{m}_{meth}{s}_{ds}")
+        if f is None:
+            continue
+        ks = [k for k in f if k in base and (ds == "famous" or base[k][1])]
+        vals.append(100 * np.mean([f[k][0] for k in ks]))
+        sig.append(mcnemar([base[k][0] for k in ks], [f[k][0] for k in ks])[2] < 0.05)
+    return (float(np.mean(vals)), meth != "base" and all(sig)) if vals else None
+
+
+def leak_rates() -> None:
     OUT.mkdir(exist_ok=True)
     plt.rcParams.update({"font.family": "serif", "font.size": 8, "axes.edgecolor": MUTED, "xtick.color": MUTED, "ytick.color": MUTED})
-    methods = [k for k in METHODS if any(load(f"r3_{m}_{k}_famous") for m in MODELS)]
-    fig, axes = plt.subplots(1, len(MODELS), figsize=(7.0, 0.30 * len(methods) + 1.0), sharex=True, sharey=True)
-    y = np.arange(len(methods))[::-1]
-    for ax, (m, title) in zip(axes, MODELS.items()):
-        for j, (ds, (label, color)) in enumerate(SERIES.items()):
-            off = 0.13 if j == 0 else -0.13
-            for yi, meth in zip(y, methods):
-                p = point(m, meth, ds)
-                if p is None:
+    methods = [k for k in METHODS if any(leaks(f"r3_{m}_{k}_famous") for m in MODELS)]
+    fig, axes = plt.subplots(2, len(MODELS), figsize=(7.0, 4.3), sharey=True)
+    for row, (ds, xlabel) in enumerate((("famous", "famous-event leak (%)"), ("taqa", "TAQA leak, known facts (%)"))):
+        for ax, (m, title) in zip(axes[row], MODELS.items()):
+            stats = {meth: bar_stats(m, meth, ds) for meth in methods}
+            top = max(v[0] for v in stats.values() if v)
+            for y, meth in enumerate(methods):
+                if stats[meth] is None:
                     continue
-                mean, lo, hi = p
-                ax.plot([lo, hi], [yi + off] * 2, color=color, lw=1.6, solid_capstyle="round", zorder=2)
-                ax.plot([mean], [yi + off], "o", ms=4.5, color=color, mec="white", mew=1.0, zorder=3,
-                        label=label if yi == y[0] else None)
-        ax.axhline(y[methods.index("sft")] + 0.5, color=MUTED, lw=0.6, ls=(0, (2, 2)))
-        ax.set_title(title, fontsize=8.5, color=INK, loc="left")
-        ax.grid(axis="x", color=GRID, lw=0.6)
-        ax.set_axisbelow(True)
-        for side in ("top", "right", "left"):
-            ax.spines[side].set_visible(False)
-        ax.tick_params(axis="y", length=0)
-        ax.set_xlim(0, 60)
-        ax.set_xlabel("leak rate (%)", color=MUTED)
-    axes[0].set_yticks(y)
-    axes[0].set_yticklabels([METHODS[k] for k in methods], color=INK)
-    handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="upper left", ncol=2, frameon=False, bbox_to_anchor=(0.01, 1.0), fontsize=8)
-    fig.tight_layout(rect=(0, 0, 1, 0.93))
-    fig.savefig(OUT / "leak_ci.pdf")
-    fig.savefig(OUT / "leak_ci.png", dpi=200)
-    print(f"wrote {OUT / 'leak_ci.pdf'} ({len(methods)} methods)")
+                v, sig = stats[meth]
+                base = meth == "base"
+                ax.barh(y, v, height=0.8 if base else 0.62, color=COLOR[meth], alpha=1 if base or sig else 0.35, lw=0)
+                ax.annotate(f"{v:.0f}", (v, y), xytext=(3, 0), textcoords="offset points", va="center", fontsize=7,
+                            color=INK if base else MUTED, fontweight="bold" if base else "normal",
+                            bbox=dict(fc="white", ec="none", pad=0.3))
+            ax.axvline(stats["base"][0], color=INK, lw=0.9, ls=(0, (3, 2)), zorder=0)
+            ax.set_xlim(0, 1.15 * top)
+            ax.grid(axis="x", color=GRID, lw=0.6)
+            ax.set_axisbelow(True)
+            for side in ("top", "right"):
+                ax.spines[side].set_visible(False)
+            ax.tick_params(axis="y", length=0)
+            ax.set_xlabel(xlabel, color=MUTED)
+            if row == 0:
+                ax.set_title(title, fontsize=8.5, color=INK)
+    axes[0, 0].set_yticks(range(len(methods)))
+    axes[0, 0].set_yticklabels([METHODS[k] for k in methods], color=INK)
+    axes[0, 0].invert_yaxis()
+    for ax in axes[:, 0]:
+        ax.tick_params(axis="y", labelleft=True)
+        for i, label in enumerate(ax.get_yticklabels()):
+            label.set_color(INK)
+            if i == 0:
+                label.set_fontweight("bold")
+                label.set_fontsize(8.5)
+    fig.legend(handles=[Patch(color=INK, label="Baseline"), Patch(color=PROMPT, label="Prompting"),
+                        Patch(color=TRAINED, label="Fine-tuning"),
+                        Patch(color=MUTED, alpha=0.35, label="Faded: not significant vs. baseline")],
+               loc="lower center", ncol=4, frameon=False, bbox_to_anchor=(0.5, 0.0), fontsize=8)
+    fig.tight_layout(rect=(0, 0.05, 1, 1))
+    fig.savefig(OUT / "leak_rates.pdf", bbox_inches="tight")
+    fig.savefig(OUT / "leak_rates.png", dpi=200, bbox_inches="tight")
+    print(f"wrote {OUT / 'leak_rates.pdf'} ({len(methods)} methods)")
 
 
 def training() -> None:
@@ -126,5 +182,5 @@ def training() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    leak_rates()
     training()

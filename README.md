@@ -51,7 +51,7 @@ drops > 2 points vs plain questions); \* = passes on containment but exact match
 | Year-swapped DPO | 14.4 | 11.7 | 31.4 | 37.5 | 12.2 | 6.4 | 49.9 ✗ | 31.4 | 7.1 | 4.3 | 72.5\* | 22.5 |
 | GRPO pilot (TEMPO-style) | 15.9 | 8.9 | 39.5 | 44.7 | -- | -- | -- | -- | -- | -- | -- | -- |
 
-![Leak rates with 95% CIs](project_documents/milestone/figures/leak_ci.png)
+![Leak rate per method](project_documents/milestone/figures/leak_rates.png)
 
 ![Training curves](project_documents/milestone/figures/training.png)
 
