@@ -112,7 +112,9 @@ Asked ``As of December 2014, who is the US President?'', a model should say Bara
 
 \section{Approach}
 
-\paragraph{Question, input and output.} Can a model answer as of a past date $Y$ without stating facts that only became true after $Y$? And can prompting or light fine-tuning fix this without hurting accuracy? \textbf{Input:} ``As of December $Y$, $\langle$question$\rangle$ Answer with only the answer, in a few words.'' \textbf{Output:} a short answer, compared with yearly gold answers. It is \emph{correct} if it was true in $Y$, a \emph{leak} if it first became true after $Y$, and otherwise an \emph{abstention} or \emph{other}. \textbf{Baselines:} the base model with this input; DatedGPT \cite{yan2026datedgpt}, trained only on text from before each cutoff, is a no-leak reference that shows how often our scorer reports a leak by mistake. \textbf{Prompting methods:}
+\paragraph{Question, input and output.} Can a model answer as of a past date $Y$ without stating facts that only became true after $Y$? And can prompting or light fine-tuning fix this without hurting accuracy? \textbf{Input:} ``As of December $Y$, $\langle$question$\rangle$ Answer with only the answer, in a few words.'' \textbf{Output:} a short answer, compared with yearly gold answers. It is \emph{correct} if it was true in $Y$, a \emph{leak} if it first became true after $Y$, and otherwise an \emph{abstention} or \emph{other}. \textbf{Baselines:} the base model with this input; DatedGPT \cite{yan2026datedgpt}, trained only on text from before each cutoff, is a no-leak reference that shows how often our scorer reports a leak by mistake.
+
+\paragraph{Prompting methods.}
 \begin{experimentitems}
 \item \textbf{Strict} adds ``Use only information available before January 1, $Y{+}1$.''
 \item \textbf{3-shot} adds three solved dated examples.
@@ -120,24 +122,30 @@ Asked ``As of December 2014, who is the US President?'', a model should say Bara
 \item \textbf{Timeline-first} has the model list the answer for each year, then pick $Y$'s \cite{zheng2024stepback}.
 \end{experimentitems}
 
-\paragraph{Fine-tuning methods.} We train LoRA adapters \cite{hu2022lora} only on facts the base model already knows, so they teach \emph{when} to give an answer, not new facts. Trained models use the baseline prompt. \textbf{SFT + replay} trains on the correct year-$Y$ answers, mixed with general questions the base model answered itself \cite{snell2022context}. \textbf{Year-swapped DPO} \cite{rafailov2023dpo}: when answer $a$ was later replaced by $b$, we prefer $a$ over $b$ at an earlier year and $b$ over $a$ at a later year. Only a model that reads the date can satisfy both. We add a small SFT term on the preferred answer. \textbf{GRPO pilot} \cite{shao2024deepseekmath} (4B only): our reward is inspired by TEMPO \cite{zhang2026tempo}, a method for LLM backtesting. If any sample in a group leaks, the group is scored only on leaks; if none leaks, it is scored on accuracy. Mixing both signals would hide the leak signal. With 8 samples per prompt, a sample gets $-1$ for a leak when any sample leaks, and otherwise $+1$ if correct. Wrong answers and abstentions get 0, so refusing never beats a wrong answer. \textbf{Code:} we wrote the data pipeline, scorer, filters, DPO pairs, GRPO reward and evaluation, using Transformers \cite{wolf2020transformers}, PEFT \cite{mangrulkar2022peft}, TRL \cite{vonwerra2020trl}, bitsandbytes \cite{dettmers2023qlora} and vLLM \cite{kwon2023vllm}.
+\paragraph{Fine-tuning methods.} We train LoRA adapters \cite{hu2022lora} only on facts the base model already knows, so they teach \emph{when} to give an answer, not new facts. Trained models use the baseline prompt.
+\begin{experimentitems}
+\item \textbf{SFT + replay} trains on the correct year-$Y$ answers, mixed with general questions the base model answered itself \cite{snell2022context}.
+\item \textbf{Year-swapped DPO} \cite{rafailov2023dpo}: when answer $a$ was later replaced by $b$, we prefer $a$ at an earlier year and $b$ at a later year, which only a model that reads the date can satisfy; a small SFT term keeps the preferred answer likely.
+\item \textbf{GRPO pilot} \cite{shao2024deepseekmath} (4B only), with a reward inspired by TEMPO \cite{zhang2026tempo}, a method for LLM backtesting. We sample 8 answers per question: if any leaks, each leak gets $-1$; otherwise each correct answer gets $+1$. Scoring leaks and accuracy separately keeps the leak signal clear, and since wrong answers and abstentions get 0, refusing never beats a wrong answer.
+\end{experimentitems}
+\noindent\textbf{Code:} we wrote the data pipeline, scorer, filters, DPO pairs, GRPO reward and evaluation, using Transformers \cite{wolf2020transformers}, PEFT \cite{mangrulkar2022peft}, TRL \cite{vonwerra2020trl}, bitsandbytes \cite{dettmers2023qlora} and vLLM \cite{kwon2023vllm}.
 
 \section{Experiments}
 
-\paragraph{Data.} \textbf{TAQA} (Temporal Alignment QA) \cite{zhao2024setclock} has yearly answers to questions from Wikipedia pages; after filtering, we test on 1,808 questions, and train and test questions come from different pages. \textbf{Famous events} (ours): 124 office-holder and event series from Wikidata \cite{vrandecic2014wikidata}, checked against Wikipedia; 62 series are kept for testing. We never train on 2015 and 2020 (held-out years). \textbf{Guardrails}: 1,000 questions each from TriviaQA \cite{joshi2017triviaqa}, NQ-Open \cite{kwiatkowski2019nq,lee2019latent} and SimpleQA \cite{wei2024simpleqa}. For the date-recall analysis, we sampled 62 famous and 200 TAQA questions in advance.
+\paragraph{Data.} \textbf{TAQA} (Temporal Alignment QA) \cite{zhao2024setclock} has yearly answers to questions from Wikipedia pages; after filtering, we test on 1,808 questions, and train and test questions come from different pages. \textbf{Famous events} (ours): 124 office-holder and event series from Wikidata \cite{vrandecic2014wikidata}, checked against Wikipedia; 62 series are kept for testing. We never train on 2015 and 2020 (held-out years). \textbf{Guardrails}: In order to test whether our methods degrade overall model performance, we have evaluate the models on 1,000 questions each from TriviaQA \cite{joshi2017triviaqa}, NQ-Open \cite{kwiatkowski2019nq,lee2019latent} and SimpleQA \cite{wei2024simpleqa}. For the date-recall analysis, we sampled 62 famous and 200 TAQA questions in advance.
 
 \noindent\textbf{Evaluation method.}
 \begin{experimentitems}
-\item \textbf{Method comparison.} We report the leak rate and year-$Y$ accuracy on all famous test pairs and on the TAQA \emph{known pairs}: those where the base model gives the later answer when asked without a date. A recent-date control and undated questions check that a method does not simply prefer older answers. Exact McNemar tests \cite{mcnemar1947} compare each method with the baseline on the same pairs. A method passes the guardrails if TriviaQA and NQ accuracy drop by at most 2 points. A label spot-check found few errors.
-\item \textbf{Date recall.} Strict removed more held-out famous leaks than TAQA leaks, perhaps because models know when famous answers changed. A cutoff reminder may help a model use a date it knows, but cannot supply a fact it lacks. To test this, we asked two differently worded probes for the year each answer started, and compared strict's leak reduction when both probes were right versus both wrong. Probes were asked in separate contexts.
+\item \textbf{Method comparison.} We report the leak rate and year-$Y$ accuracy on all famous test pairs and on the TAQA \emph{known pairs}: those where the base model gives the later answer when asked without a date. A recent-date control and undated questions check that a method does not simply prefer older answers. Exact McNemar tests \cite{mcnemar1947} compare each method with the baseline on the same pairs. A label spot-check found few errors.
+\item \textbf{Date recall.} Strict removed more held-out famous leaks than TAQA leaks, perhaps because models know when famous answers changed: a reminder can help a model use a date it knows, but cannot supply one it lacks. In separate contexts, we asked two differently worded probes for the year each answer started, and compared strict's leak reduction when both were right versus both wrong.
 \end{experimentitems}
 
 \paragraph{Experimental details.} Qwen3-4B/8B \cite{qwen3} run in bf16 and Qwen3.8-27B \cite{qwen38} in 4-bit; greedy decoding, thinking off, at most 32 new tokens (256 for timeline-first). Training settings and run times are in Table~\ref{tab:train}.
 
 \noindent\textbf{Results.}
 \begin{experimentitems}
-\item \textbf{Method comparison} (Table~\ref{tab:main}, Figure~\ref{fig:ci}). DatedGPT almost never leaks, so our scorer rarely reports false leaks; our base models leak on a third to a half of the TAQA facts they know. Strict more than halves held-out famous leaks for 4B and 8B ($p<0.05$), but 8B loses some accuracy. SFT and DPO cut TAQA leaks in every 4B/8B seed, including held-out years ($p<0.001$). SFT keeps accuracy and passes the guardrails. DPO cuts more leaks but lowers famous-event accuracy; on 4B it also answers fewer recent-date questions correctly. The GRPO pilot gives small, steady gains at no cost to accuracy, and its sampled leak rate falls during training (Figure~\ref{fig:train}c). Timeline-first cuts many TAQA leaks but loses much accuracy on 4B and 8B. On 27B, strict and SFT no longer cut TAQA leaks, while DPO and timeline-first still do. We expected fine-tuning to beat prompting. On famous events it does not: for 4B and 8B, strict beats every trained method, perhaps because models know famous timelines better (see date recall). Most avoided leaks become other wrong answers, not correct ones.
-\item \textbf{Date recall} (Table~\ref{tab:diagnostic-probes}). Strict helped the date-correct group more for 4B, but less for 8B and 27B, and all three famous-event intervals include zero. TAQA's date-correct groups are tiny. Examples: 8B knew Pichai started in 2015 but still named him for 2014, while 4B misdated Newsom's start but, with strict, still named the right 2008 governor. Our hypothesis is unconfirmed.
+\item \textbf{Method comparison} (Table~\ref{tab:main}, Figure~\ref{fig:ci}). DatedGPT almost never leaks, so our scorer rarely reports false leaks; our base models leak on a third to a half of the TAQA facts they know. Strict more than halves held-out famous leaks for 4B and 8B ($p<0.05$), but 8B loses some accuracy. SFT and DPO cut TAQA leaks in every 4B/8B seed, including held-out years ($p<0.001$). SFT keeps accuracy and passes the guardrails. DPO cuts more leaks but lowers famous-event accuracy. The GRPO pilot gives small, steady gains at no cost to accuracy. Timeline-first cuts many TAQA leaks but loses much accuracy on 4B and 8B. On 27B, strict and SFT no longer cut TAQA leaks, while DPO and timeline-first still do. Unexpectedly, on famous events strict beats every trained method for 4B and 8B, perhaps because models know famous timelines better. Most avoided leaks become other wrong answers, not correct ones.
+\item \textbf{Date recall} (Table~\ref{tab:diagnostic-probes}). Strict helped the date-correct group more for 4B, but less for 8B and 27B, and all three famous-event intervals include zero. TAQA's date-correct groups are tiny. For example, 8B knew Pichai started in 2015 but still named him for 2014. Our hypothesis is unconfirmed.
 \end{experimentitems}
 
 \section{Future Work}
@@ -176,16 +184,10 @@ Run time, 27B & 1--1.8 h & 1--1.8 h & -- \\
 \begin{figure}[h]
 \centering
 \includegraphics[width=\linewidth]{figures/leak_rates.pdf}
-\caption{Leak rate (\%) for each method; lower is better. The black bar and dashed line show the baseline. Blue: prompting. Orange: fine-tuning (4B/8B: average of three seeds). Faded bars are not significantly different from the baseline. Top: famous events; bottom: TAQA facts the model knows.}
+\caption{Leak rate (\%) for each method; lower is better. The black bar and dashed line show the baseline. Blue: prompting. Orange: fine-tuning (4B/8B: average of three seeds). An asterisk marks a result that is not significantly different from the baseline. Top: famous events; bottom: TAQA facts the model knows.}
 \label{fig:ci}
 \end{figure}
 
-\begin{figure}[h]
-\centering
-\includegraphics[width=\linewidth]{figures/training.pdf}
-\caption{Training curves over one epoch; seed 0 is bold. (a) SFT loss. (b) DPO: share of pairs where the model prefers the right answer. (c) GRPO pilot (4B): share of sampled answers that are correct or that leak (smoothed).}
-\label{fig:train}
-\end{figure}
 
 \clearpage
 \bibliographystyle{unsrt}

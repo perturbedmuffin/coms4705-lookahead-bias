@@ -2,10 +2,9 @@
 
 Figure 1 (leak_rates.pdf): leak rate per method as bars, one column per model; rows: famous events (all test pairs) and
 TAQA (the base model's known pairs). Black bar + dashed line = the "As of" baseline. Trained methods: mean over training
-seeds. Faded bar = not significant vs the baseline on the same pairs (exact McNemar p >= 0.05; a trained method must reach
-p < 0.05 in every seed). Palette: dataviz reference categorical slots 1-2 (light mode), baseline in primary ink.
-Figure 2 (training.pdf): training curves.
-Usage: uv run python project_documents/milestone/make_figures.py -> project_documents/milestone/figures/leak_rates.pdf, training.pdf
+seeds. A "*" after the value = not significant vs the baseline on the same pairs (exact McNemar p >= 0.05; a trained method
+must reach p < 0.05 in every seed). Palette: dataviz reference categorical slots 1-2 (light mode), baseline in primary ink.
+Usage: uv run python project_documents/milestone/make_figures.py -> project_documents/milestone/figures/leak_rates.pdf
 """
 from __future__ import annotations
 
@@ -103,8 +102,8 @@ def leak_rates() -> None:
                     continue
                 v, sig = stats[meth]
                 base = meth == "base"
-                ax.barh(y, v, height=0.8 if base else 0.62, color=COLOR[meth], alpha=1 if base or sig else 0.35, lw=0)
-                ax.annotate(f"{v:.0f}", (v, y), xytext=(3, 0), textcoords="offset points", va="center", fontsize=7,
+                ax.barh(y, v, height=0.8 if base else 0.62, color=COLOR[meth], lw=0)
+                ax.annotate(f"{v:.0f}" + ("" if base or sig else "*"), (v, y), xytext=(3, 0), textcoords="offset points", va="center", fontsize=7,
                             color=INK if base else MUTED, fontweight="bold" if base else "normal",
                             bbox=dict(fc="white", ec="none", pad=0.3))
             ax.axvline(stats["base"][0], color=INK, lw=0.9, ls=(0, (3, 2)), zorder=0)
@@ -129,7 +128,7 @@ def leak_rates() -> None:
                 label.set_fontsize(8.5)
     fig.legend(handles=[Patch(color=INK, label="Baseline"), Patch(color=PROMPT, label="Prompting"),
                         Patch(color=TRAINED, label="Fine-tuning"),
-                        Patch(color=MUTED, alpha=0.35, label="Faded: not significant vs. baseline")],
+                        Patch(color="none", label="* not significant vs. baseline")],
                loc="lower center", ncol=4, frameon=False, bbox_to_anchor=(0.5, 0.0), fontsize=8)
     fig.tight_layout(rect=(0, 0.05, 1, 1))
     fig.savefig(OUT / "leak_rates.pdf", bbox_inches="tight")
@@ -137,50 +136,5 @@ def leak_rates() -> None:
     print(f"wrote {OUT / 'leak_rates.pdf'} ({len(methods)} methods)")
 
 
-def training() -> None:
-    """Training curves: SFT loss and DPO preference accuracy per model (every seed drawn), and the GRPO pilot's own samples."""
-    colors = {"q4": "#2a78d6", "q8": "#eb6834", "q38hf": "#1baf7a"}
-    fig, axes = plt.subplots(1, 3, figsize=(7.0, 2.3))
-    for ax, (meth, key, ylabel) in zip(axes[:2], (("sft", "loss", "training loss"), ("dpo", "rewards/accuracies", "pairs ranked correctly"))):
-        for m, color in colors.items():
-            for i, s in enumerate(("", "_s1", "_s2")):
-                f = R / f"lookahead_r3_train_{m}_{meth}{s}" / "metrics.jsonl"
-                if not f.exists():
-                    continue
-                recs = [json.loads(line) for line in f.open() if key in line]
-                recs = [r for r in recs if key in r and "epoch" in r]
-                ax.plot([r["epoch"] for r in recs], [r[key] for r in recs], color=color, lw=1.4 if i == 0 else 0.8,
-                        alpha=1 if i == 0 else 0.6, label=MODELS[m] if i == 0 else None)
-        ax.set_title(f"({'ab'[meth == 'dpo']}) {'SFT + replay' if meth == 'sft' else 'Year-swapped DPO'}", fontsize=8.5, color=INK, loc="left")
-        ax.set_ylabel(ylabel, color=MUTED)
-    ax = axes[2]
-    for i, s in enumerate(("", "_s1", "_s2")):
-        f = R / f"lookahead_r3_train_q4_grpo{s}" / "metrics.jsonl"
-        if not f.exists():
-            continue
-        recs = [r for r in map(json.loads, f.open()) if "tempo/leak_rate" in r]
-        w = 5  # moving average over 5 logged steps: each log covers only 64 samples
-        x = np.convolve([r["epoch"] for r in recs], np.ones(w) / w, mode="valid")
-        for key, ls, label in (("tempo/pre_rate", "-", "correct"), ("tempo/leak_rate", (0, (3, 2)), "leak")):
-            ax.plot(x, np.convolve([100 * r[key] for r in recs], np.ones(w) / w, mode="valid"), color=INK, ls=ls,
-                    lw=1.4 if i == 0 else 0.8, alpha=1 if i == 0 else 0.5, label=label if i == 0 else None)
-    ax.set_title("(c) GRPO pilot (4B samples)", fontsize=8.5, color=INK, loc="left")
-    ax.set_ylabel("share of samples (%)", color=MUTED)
-    for ax in axes:
-        ax.grid(color=GRID, lw=0.6)
-        ax.set_axisbelow(True)
-        for side in ("top", "right"):
-            ax.spines[side].set_visible(False)
-        ax.set_xlabel("epoch", color=MUTED)
-    for ax in (axes[0], axes[2]):  # (a) and (b) share the model legend
-        if ax.get_legend_handles_labels()[0]:
-            ax.legend(frameon=False, fontsize=7)
-    fig.tight_layout()
-    fig.savefig(OUT / "training.pdf")
-    fig.savefig(OUT / "training.png", dpi=200)
-    print(f"wrote {OUT / 'training.pdf'}")
-
-
 if __name__ == "__main__":
     leak_rates()
-    training()

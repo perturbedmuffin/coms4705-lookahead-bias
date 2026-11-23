@@ -53,8 +53,6 @@ drops > 2 points vs plain questions); \* = passes on containment but exact match
 
 ![Leak rate per method](project_documents/milestone/figures/leak_rates.png)
 
-![Training curves](project_documents/milestone/figures/training.png)
-
 ## Date recall and strict prompting (completed Colab runs)
 
 **Hypothesis:** prompting helps models apply temporal knowledge they already have, but cannot reliably supply missing facts.
