@@ -84,7 +84,6 @@ def main() -> None:
                         f"guard={c['guard']} (fails in {c['n_guard_fail']} seed(s))")
         lines.append(f"{name} & " + " & ".join(cells) + r" \\")
         md.append(f"| {name.replace(chr(96) * 2, chr(34)).replace(chr(39) * 2, chr(34))} | " + " | ".join(c.replace("$^{*}$", "\\*").replace("$^{\\times}$", " ✗").replace("$^{?}$", "?") for c in cells) + " |")
-    lines.extend((OUT / "date_recall_rows.tex").read_text().splitlines())
     lines += [r"\bottomrule", r"\end{tabular}"]
     (OUT / "table.tex").write_text("\n".join(lines) + "\n")
     (OUT / "table.md").write_text("\n".join(md) + "\n")

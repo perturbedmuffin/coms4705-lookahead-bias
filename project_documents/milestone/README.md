@@ -19,7 +19,6 @@ cp build/milestone.pdf milestone.pdf
 
 Use a standard LaTeX installation with `latexmk`, BibTeX, `microtype`, and `nicefrac`, or upload this folder to Overleaf.
 The course's `neurips_2019.sty` is included. The existing figure generator is `make_figures.py`; those figures continue to show
-the original larger evaluation, while the added date-recall subset is reported separately in Tables 1 and 2.
+the original larger evaluation, while the date-recall analysis is reported in Table 2.
 
-`make_tables.py` includes `date_recall_rows.tex`; the audit regenerates that fragment plus `diagnostic_probes.tex` and the
-supplementary `diagnostic_overall.tex`. The latter remains available as an aggregate summary but is not included as an extra page.
+The audit regenerates `diagnostic_probes.tex` (Table 2) and the supplementary `diagnostic_overall.tex`. The latter remains available as an aggregate summary but is not included as an extra page.

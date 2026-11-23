@@ -148,15 +148,6 @@ def main():
             probe.append(r'\midrule')
     (REPORT / 'diagnostic_overall.tex').write_text('\n'.join(overall) + '\n' + r'\bottomrule' + '\n')
     (REPORT / 'diagnostic_probes.tex').write_text('\n'.join(probe) + '\n' + r'\bottomrule' + '\n')
-    block = [r'\midrule',
-             r'\multicolumn{13}{l}{\added{\textit{Date-recall subset (4B/8B FP16; 27B NF4)}}} \\']
-    for method, label in [('baseline', "``As of'' (subset)"), ('strict', 'Strict (subset)')]:
-        cells = [r'\added{' + label + '}']
-        for run in runs:
-            cells.extend(r'\added{' + rounded(run['main_table_study'][method][metric]) + '}'
-                         for metric in ['leak', 'ho', 'acc', 'taqa'])
-        block.append(' & '.join(cells) + r' \\')
-    (REPORT / 'date_recall_rows.tex').write_text('\n'.join(block) + '\n')
     print('Verified complete cached outputs, identical sampled inputs, scoring, group counts, rates, and primary bootstrap intervals for all three models.')
     for run in runs:
         print(run['run'], run['responses'], 'responses;', run['token_limit_hits'])

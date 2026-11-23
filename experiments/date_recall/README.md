@@ -67,8 +67,7 @@ python3 project_documents/milestone/make_tables.py
 
 The audit uses only saved files and NumPy. It verifies all prompts, responses, script/scorer hashes, identical sampled inputs,
 labels, group counts, rates, and primary bootstrap intervals. It writes `results/date_recall/verified_results.json` and the
-milestone's `date_recall_rows.tex`, `diagnostic_probes.tex`, and `diagnostic_overall.tex`. The existing table generator includes
-the subset rows, so regenerating Table 1 preserves the additions. Recorded per-run outputs remain unchanged.
+milestone's `diagnostic_probes.tex` (Table 2) and `diagnostic_overall.tex`. Recorded per-run outputs remain unchanged.
 
 Run the offline tests and check the sample plan:
 

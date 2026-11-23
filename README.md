@@ -17,7 +17,7 @@ All deliverables (PDFs, LaTeX, figures) live in [`project_documents/`](project_d
 | Proposal (handed in Nov 11) | [`project_documents/proposal/COMS4705_Proposal_Look_Ahead_Bias.pdf`](project_documents/proposal/COMS4705_Proposal_Look_Ahead_Bias.pdf) |
 | Milestone (due Nov 23) | [PDF](project_documents/milestone/milestone.pdf), [LaTeX source](project_documents/milestone/milestone.tex), and [build instructions](project_documents/milestone/README.md). The course NeurIPS 2019 style is included; main text is two pages, excluding tables, figures, and references. |
 
-Table 1 and the figures are generated from `results/`. Run the [date-recall audit](experiments/date_recall/README.md#reproduce-the-saved-analysis-without-a-gpu) before `python project_documents/milestone/make_tables.py`; it regenerates the date-recall subset rows and Table 2. The original figure generator is `project_documents/milestone/make_figures.py`.
+Table 1 and the figures are generated from `results/`. The [date-recall audit](experiments/date_recall/README.md#reproduce-the-saved-analysis-without-a-gpu) regenerates Table 2. The figure generator is `project_documents/milestone/make_figures.py`.
 
 ## Results (updated Nov 20)
 
