@@ -1089,7 +1089,9 @@ def main() -> None:
     sha = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
     specs = json.dumps({**mspecs, **dr_specs, **lr_specs}).replace("</", "<\\/")
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light"><title>Look-Ahead Project Guide</title><style>{CSS}</style></head><body><main id="top">
+<meta name="color-scheme" content="light"><title>Look-Ahead Project Guide</title>
+<meta name="claude:search" content="A one-page study guide to a course NLP project on look-ahead leaks: language models asked about a past date answer with facts that only became true later. Readers scroll through the task, data, methods, scoring, results and limitations, with line charts, dot charts and tables. Works like a project report or results handbook.">
+<style>{CSS}</style></head><body><main id="top">
 <h1>Never Say Today What You Only Learned Tomorrow</h1>
 <p class="sub">COMS 4705 project guide · Eduardo Barrera, Jaehyung Park, Nabeil Kizilbash · TA mentor: Yenna Hwang<br>
 Everything we did, in plain words, with every result. Generated {date.today()} (commit {sha}) by <code>scripts/build_guide.py</code>

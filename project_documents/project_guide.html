@@ -1,5 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light"><title>Look-Ahead Project Guide</title><style>
+<meta name="color-scheme" content="light"><title>Look-Ahead Project Guide</title>
+<meta name="claude:search" content="A one-page study guide to a course NLP project on look-ahead leaks: language models asked about a past date answer with facts that only became true later. Readers scroll through the task, data, methods, scoring, results and limitations, with line charts, dot charts and tables. Works like a project report or results handbook.">
+<style>
 :root{--bg:#fcfcfb;--card:#fff;--ink:#0b0b0b;--muted:#52514e;--line:#e4e3df;--track:#f1f0ec;
 --prompt:#2a78d6;--ok:#0b7a52;--bad:#c23b3a;--meh:#8a6a00}
 *{box-sizing:border-box}html{background:var(--bg)}
@@ -110,7 +112,7 @@ dl.gl{display:grid;grid-template-columns:minmax(150px,230px) 1fr;gap:8px 18px;ma
 </style></head><body><main id="top">
 <h1>Never Say Today What You Only Learned Tomorrow</h1>
 <p class="sub">COMS 4705 project guide · Eduardo Barrera, Jaehyung Park, Nabeil Kizilbash · TA mentor: Yenna Hwang<br>
-Everything we did, in plain words, with every result. Generated 2026-12-07 (commit a02b067) by <code>scripts/build_guide.py</code>
+Everything we did, in plain words, with every result. Generated 2026-12-07 (commit 6ac595e) by <code>scripts/build_guide.py</code>
 from <code>results/</code>; no number on this page is typed by hand.</p>
 <nav class="toc"><b>Contents</b><ol><li><a href="#start">The project in one minute</a></li><li><a href="#claims">What we need to show</a></li><li><a href="#goal">Did we reach our goal?</a></li><li><a href="#task">The task: what goes in, what comes out</a></li><li><a href="#data">Data</a></li><li><a href="#setup">Models and setup</a></li><li><a href="#methods">Methods</a></li><li><a href="#scoring">How we score and test</a></li><li><a href="#results">Main results</a></li><li><a href="#errors">Where leaks go and which remain</a></li><li><a href="#followups">Follow-ups after the milestone draft</a></li><li><a href="#final">Final-report experiments</a><ol><li><a href="#grpo">GRPO study: other rewards and longer training</a></li><li><a href="#year">Supplied change year: does knowing the date stop leaks?</a></li><li><a href="#probes">Checking the change-year probe</a></li><li><a href="#backend">Backend check</a></li><li><a href="#exact">Exact-match check</a></li><li><a href="#lr">Learning-rate check</a></li></ol></li><li><a href="#meaning">What it all means</a></li><li><a href="#limits">Limitations</a></li><li><a href="#ta">For the TA meeting</a></li><li><a href="#timeline">Timeline</a></li><li><a href="#glossary">Glossary</a></li><li><a href="#files">Where things live</a></li></ol></nav>
 <section><h2 id="start"><span class="n">1</span>The project in one minute</h2><div class="status">

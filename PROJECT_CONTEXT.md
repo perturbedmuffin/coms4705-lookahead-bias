@@ -7,6 +7,7 @@ _Last updated: 2026-12-07 (project guide built)_
   every result with charts, final-report experiments, limitations, TA questions, timeline, glossary, file map.
 - Built by `uv run python scripts/build_guide.py` (reuses `scripts/build_overview.py` charts/CSS; no hand-typed numbers; asserts
   check each prose claim against `results/*.md`). Rebuild after any results change. Checked in Chrome at desktop width.
+- Private claude.ai copy (owner only; share from its page): https://claude.ai/artifact/HinQg1a5fytGo5LBwNnLqC. Republish after rebuilding.
 - Next: TA meeting; final report (due Dec 17) once instructions are posted. LR results committed with the guide.
 
 ### 11-24: learning-rate sensitivity DONE (owner: "continue with the experiments until 10am")
