@@ -330,8 +330,9 @@ one gold answer per year. Most of it is obscure (sports leagues, small offices),
 Train and test questions come from different Wikipedia pages.</div>
 <div><b>Famous events (ours)</b>Office holders and recurring events from Wikidata (presidents, CEOs, champions), checked against
 Wikipedia. Models know these well. Split by series, so a test series never appears in training.</div>
-<div><b>Training pairs (ours)</b>Dated questions from the training splits, kept only if the base model already knows the
-later answer (&ldquo;known-only&rdquo;), so fine-tuning teaches <i>when</i> to give an answer, not new facts.</div>
+<div><b>Training pairs (ours)</b>Dated questions from the training splits with their year-Y answers. Every famous pair is kept;
+a TAQA pair is kept only if the base model already gives its year-Y answer under one of our prompts (&ldquo;known-only&rdquo;),
+so fine-tuning teaches <i>when</i> to give an answer, not new facts.</div>
 <div><b>General-knowledge checks</b>TriviaQA, NQ-Open and SimpleQA, without dates, to catch methods that damage the model.</div></div>
 <div class="callout"><b>Two ideas used everywhere.</b> <i>Held-out years</i>: no method ever trained on 2015 or 2020, so results in those
 years show whether a method generalizes. <i>Known pairs</i>: on TAQA we score only question-years where the base model, asked
