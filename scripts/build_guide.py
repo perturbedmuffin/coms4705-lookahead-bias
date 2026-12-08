@@ -208,13 +208,22 @@ def goal_html() -> tuple[str, dict]:
             g = "passes" if k == n else f"fails in {n - k} of {n} seeds"
             rows.append((m, r[1].replace(", strict", "") + " + strict instruction", base[m][0], num(r[ix["famous leak, held-out yrs"]]),
                          base[m][1], num(r[ix["TAQA leak (known), held-out yrs"]]), g, k == n, n))
-    body = []
-    for m, name, fa, fb, ta, tb, g, ok, n in rows:
-        cf, ct = pct_change(fa, fb), pct_change(ta, tb)
-        hit = lambda c: ' class="hit"' if c <= -50 else ""
-        body.append(f"<tr><td>{SHORT[m]}</td><td>{e(name)}{' (' + str(n) + ' seeds)' if n > 1 else ''}</td>"
-                    f"<td>{fa:.1f} → {fb:.1f}</td><td{hit(cf)}>{signed(cf, 0)}%</td><td>{ta:.1f} → {tb:.1f}</td><td{hit(ct)}>{signed(ct, 0)}%</td>"
-                    f"<td{'' if ok else ' class=bad'}>{e(g)}</td></tr>")
+    hit = lambda c: ' class="hit"' if c <= -50 else ""
+    tabs = []
+    for mm in O.MODELS:
+        body = [f"<tr><td>{e(NAME['base'])}</td><td>{base[mm][0]:.1f}</td><td>–</td><td>{base[mm][1]:.1f}</td><td>–</td><td>–</td></tr>"]
+        for m, name, fa, fb, ta, tb, g, ok, n in rows:
+            if m != mm:
+                continue
+            cf, ct = pct_change(fa, fb), pct_change(ta, tb)
+            body.append(f"<tr><td>{e(name)}{' (' + str(n) + ' seeds)' if n > 1 else ''}</td>"
+                        f"<td>{fb:.1f}</td><td{hit(cf)}>{signed(cf, 0)}%</td><td>{tb:.1f}</td><td{hit(ct)}>{signed(ct, 0)}%</td>"
+                        f"<td{'' if ok else ' class=bad'}>{e(g)}</td></tr>")
+        tabs.append(f'<div class="goaltab" data-m="{mm}"{"" if mm == "q4" else " hidden"}><div class="tablewrap"><table class="goal"><thead><tr>'
+                    "<th>Method</th><th>Famous events, held-out leak (%)</th><th>Change</th><th>TAQA known facts, held-out leak (%)</th>"
+                    f'<th>Change</th><th>General-knowledge check</th></tr></thead><tbody>{"".join(body)}</tbody></table></div></div>')
+    switch = ('<div class="controls"><div><span>Model</span>' + "".join(
+        f'<button data-goal="{m}" aria-pressed="{str(m == "q4").lower()}">{e(nm)}</button>' for m, nm in O.MODELS.items()) + "</div></div>")
     fam_half = [(m, name) for m, name, fa, fb, *_, ok, n in rows if pct_change(fa, fb) <= -50 and ok]
     taqa_half = [(m, name, ok) for m, name, fa, fb, ta, tb, g, ok, n in rows if pct_change(ta, tb) <= -50]
     fails = [(m, name, g) for m, name, *_, g, ok, n in rows if not ok]
@@ -229,18 +238,20 @@ def goal_html() -> tuple[str, dict]:
     n_ho = T.load("r3_q4_base_famous")["heldout_years"]["n"]
     html_ = f"""<p class="lede">Our proposal set three targets: halve leaks on held-out data, keep TriviaQA and NQ accuracy within 2
 points of the base model, and do not &ldquo;win&rdquo; by refusing to answer. Held-out data here means the years 2015 and 2020, which
-no method trained on. Bold cells are drops of half or more.</p>
-<ul class="take">
-<li><b>Halve held-out leaks: on famous events, yes.</b> Methods that halve them and keep general knowledge:
-{e(", ".join(f"{SHORT[m]} {n}" for m, n in fam_half))}. Only {n_ho} famous pairs fall in the held-out years, so these
-rates are noisy.</li>
-<li><b>On TAQA, no.</b> Only {e(", ".join(f"{SHORT[m]} {n}" for m, n, _ in taqa_half))} halves held-out TAQA leaks, and it fails the
-general-knowledge check.</li>
-<li><b>Keep general knowledge: mostly.</b> Runs that fail the check: {e("; ".join(f"{SHORT[m]} {n} ({g})" for m, n, g in fails))}.</li>
-<li><b>No winning by refusing: met.</b> No main run abstains on more than {ab[0]:.1f}% of questions (highest: {e(ab[1])}). The graded
-GRPO variant, which rewards abstaining over wrong answers, abstains on {graded_abstain:.1f}% of famous questions.</li></ul>
-<div class="tablewrap"><table class="goal"><thead><tr><th>Model</th><th>Method</th><th>Famous held-out leak, base → method (%)</th><th>Change</th>
-<th>TAQA known facts, held-out leak, base → method (%)</th><th>Change</th><th>General-knowledge check</th></tr></thead><tbody>{"".join(body)}</tbody></table></div>
+no method trained on.</p>
+<div class="defs">
+<div><b>Halve held-out leaks <span class="chip warn">Famous: yes · TAQA: no</span></b>On famous events, these methods halve them and keep
+general knowledge: {e(", ".join(f"{SHORT[m]} {n}" for m, n in fam_half))}. Only {n_ho} famous pairs fall in the held-out years, so
+these rates are noisy. On TAQA, only {e(", ".join(f"{SHORT[m]} {n}" for m, n, _ in taqa_half))} halves leaks, and it fails the
+general-knowledge check.</div>
+<div><b>Keep general knowledge <span class="chip warn">Mostly</span></b>{len(fails)} of the {len(rows)} method and model combinations
+fail the check in at least one seed. They are red in the tables below.</div>
+<div><b>No winning by refusing <span class="chip ok">Met</span></b>No main run abstains on more than {ab[0]:.1f}% of questions
+(highest: {e(ab[1])}). The graded GRPO variant, which rewards abstaining over wrong answers, abstains on {graded_abstain:.1f}% of
+famous questions.</div></div>
+<h3 class="sub">Held-out leaks by method</h3>
+<p class="lede">Pick a model. Change is relative to the baseline row; bold cells are drops of half or more.</p>
+{switch}{"".join(tabs)}
 <p class="note">Trained rows are means over seeds. &ldquo;+ strict instruction&rdquo; rows are fine-tuned models asked with the strict
 instruction added. The general-knowledge check fails when TriviaQA or NQ accuracy drops by more than 2 points in any seed.</p>"""
     return html_, {"fam_half": fam_half, "taqa_half": taqa_half}
@@ -601,18 +612,24 @@ pre.x{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-heig
 .tlkeys i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;border:1px solid}
 .tlkeys i.seg-ok{background:#e3f4ec;border-color:#1baf7a}.tlkeys i.seg-leak{background:#fbe7e6;border-color:#c23b3a}.tlkeys i.seg-stale{background:#f1f0ec;border-color:#c9c8c3}
 table.narrow{min-width:0}table.narrow td{white-space:normal;text-align:left}table.narrow th{text-align:left}
-table.goal th{white-space:normal;vertical-align:bottom}table.goal td:nth-child(2),table.goal td:last-child{white-space:normal;text-align:left}
-table.goal th:nth-child(2),table.goal th:last-child{text-align:left}.toc ol ol{columns:auto;list-style:none;padding-left:14px;margin:2px 0}
+table.goal th{white-space:normal;vertical-align:bottom}table.goal td:first-child,table.goal td:last-child{white-space:normal;text-align:left}
+table.goal th:first-child,table.goal th:last-child{text-align:left}table.goal tbody tr:first-child{background:var(--track)}
+table.goal{table-layout:fixed}table.goal th:nth-child(1){width:26%}table.goal th:nth-child(2),table.goal th:nth-child(4){width:15%}
+table.goal th:nth-child(3),table.goal th:nth-child(5){width:9%}.toc ol ol{columns:auto;list-style:none;padding-left:14px;margin:2px 0}
 td.hit{font-weight:700}td.bad{color:var(--bad)}th.c{text-align:center}
 table.sig td{text-align:center}table.sig td:first-child{text-align:left}table.sig small{display:block;font-size:11px;color:var(--muted);line-height:1.2}
 td.sg-all{background:#dcf1e6}td.sg-some{background:#eef7f2}td.sg-up{background:#fbe2e1}td.na{color:var(--muted)}
 .wv{max-width:820px}.wv .drow{grid-template-columns:104px 1fr 76px}
 .top{position:fixed;right:16px;bottom:16px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;text-decoration:none;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
-@media print{.top,.controls{display:none}main{max-width:none}details{display:block}}
+@media print{.top,.controls{display:none}main{max-width:none}details{display:block}.goaltab[hidden]{display:block}}
 """
 
 JS_EXTRA = """
 document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',drawVisible));
+document.querySelectorAll('[data-goal]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-goal]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  document.querySelectorAll('.goaltab').forEach(t=>{t.hidden=t.dataset.m!==b.dataset.goal;});
+}));
 addEventListener('beforeprint',()=>{document.querySelectorAll('details').forEach(d=>d.open=true);drawVisible();});
 """
 
