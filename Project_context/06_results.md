@@ -8,7 +8,17 @@ Source of truth (generated, never edit by hand):
 - `results/lookahead_claims.md` (`scripts/verify_claims.py`): proposal claims recomputed from data; `results/lookahead_label_check.md`.
 - `results/lookahead_followups.md` (`scripts/followup_report.py`): strict prompt on adapters, change-year probe, reworded dates.
 - `results/lookahead_final.md` (`scripts/final_report.py`): GRPO variants, supplied change year, two probe wordings, backend control, exact-match guardrails.
+- `results/lookahead_lr.md` (`scripts/lr_report.py`): learning-rate sensitivity, 4B SFT and DPO at ~1/3x and 3x the round-3 rate.
 - Milestone: `project_documents/milestone/` (milestone.tex; table and figure from make_tables.py / make_figures.py).
+
+Headline (11-24, learning-rate sensitivity, Qwen3-4B, 3 seeds per rate; cells recomputed from summary.json, 0 mismatches):
+- SFT + replay is flat across a 10x range (3e-5 / 1e-4 round 3 / 3e-4): famous train-year leak 18.6 / 16.6 / 15.9, held-out
+  9.6 / 9.6 / 11.7, TAQA known 42.5 / 39.7 / 40.6; all pass the guardrails. 3e-5 leaks a little more than round 3 (every seed;
+  significant on TAQA train years in 2/3). The round-3 SFT rate is not the bottleneck.
+- DPO's rate sets a leak vs accuracy trade-off (6e-6 / 2e-5 round 3 / 6e-5): famous train-year leak 20.0 / 14.4 / 9.2 and TAQA
+  known 44.5 / 38.1 / 31.4 fall, but famous year-Y accuracy falls too (35.7 / 31.4 / 24.4; base 37.4) and "other" answers rise
+  (famous 25 / 36 / 52%). Famous held-out leak does not move (14.2 / 11.7 / 12.8; base 13.8). 6e-5 drops TriviaQA > 2 points in
+  1/3 seeds. A higher rate removes leaks by turning answers into wrong ones, not into year-Y answers.
 
 Headline (11-23, final-report experiments; every cell recomputed independently from raw outputs, 0 mismatches):
 - GRPO variants (4B, 3 seeds each: no mode separation, graded reward, 2 epochs) all cut leaks vs base and pass the guardrails on

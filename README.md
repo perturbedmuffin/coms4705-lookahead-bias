@@ -4,6 +4,7 @@ Asked "As of December 2014, who is ...?", language models often answer with fact
 measures that explicit temporal leakage and tests methods that reduce it while keeping general knowledge.
 
 **Start at `Project_context/README.md`**: overview, decisions, data, methods, evaluation, results, infrastructure, open problems.
+For a one-page read with charts, open [`project_documents/project_guide.html`](project_documents/project_guide.html) in a browser.
 
 **TA mentor:** Yenna Hwang. **Jaehyung Park:** Department of Industrial Engineering and Operations Research (IEOR), Columbia University.
 

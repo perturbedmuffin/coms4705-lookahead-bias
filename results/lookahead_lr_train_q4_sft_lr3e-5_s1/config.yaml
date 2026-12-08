@@ -1,0 +1,11 @@
+run_id: lookahead_lr_train_q4_sft_lr3e-5_s1
+model: Qwen/Qwen3-4B
+seed: 1
+method: sft
+pairs_file: data/lookahead/trainpairs_q4.json
+lora_r: 16
+epochs: 1
+batch_size: 8
+grad_accum: 4
+lr: 3.0e-05
+n_replay: 2000

@@ -1,0 +1,9 @@
+{
+ "command": "uv run python scripts/train_explicit.py configs/lookahead/lr/lr_train_q4_dpo_lr6e-6.yaml",
+ "commit": "a02b067",
+ "started": "2026-11-24 03:24:49",
+ "config": "configs/lookahead/lr/lr_train_q4_dpo_lr6e-6.yaml",
+ "finished": "2026-11-24 03:37:00",
+ "seconds": 722.9,
+ "n_examples": 5510
+}

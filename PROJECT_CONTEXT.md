@@ -1,7 +1,23 @@
 # Project Context
-_Last updated: 2026-11-23 (final-report experiments done)_
+_Last updated: 2026-12-07 (project guide built)_
 
 ## What We're Working On
+### 12-07: project guide for the TA meeting (owner: "Do not start drafting the final report")
+- `project_documents/project_guide.html` = one page with status, goals, task, data, methods (prompts rendered from code), scoring,
+  every result with charts, final-report experiments, limitations, TA questions, timeline, glossary, file map.
+- Built by `uv run python scripts/build_guide.py` (reuses `scripts/build_overview.py` charts/CSS; no hand-typed numbers; asserts
+  check each prose claim against `results/*.md`). Rebuild after any results change. Checked in Chrome at desktop width.
+- Next: TA meeting; final report (due Dec 17) once instructions are posted. LR results committed with the guide.
+
+### 11-24: learning-rate sensitivity DONE (owner: "continue with the experiments until 10am")
+- Queue `scripts/run_lr.sh` 02:29-08:09, 48 runs + summaries, no FAILED (configs `scripts/make_lr_configs.py` -> `configs/lookahead/lr/`).
+  Qwen3-4B SFT + replay at lr 3e-5 / 3e-4 (round 3: 1e-4) and DPO at 6e-6 / 6e-5 (round 3: 2e-5), 3 seeds each, evaluated like
+  round 3. Logged peak lr matches the config. Sensitivity check, not model selection (round-3 rates stay the headline).
+- Table: `uv run python scripts/lr_report.py` -> `results/lookahead_lr.md` (reuses final_report/followup_report helpers).
+  Checked: round-3 rows equal lookahead_round3.md; all 32 LR cells recomputed from each run's summary.json, 0 mismatches.
+- Findings in `Project_context/06_results.md` (SFT flat across 10x; DPO lr trades leaks for accuracy). Committed 12-07.
+- Note: one manual line in results/COMMANDS.log (02:29, the launch command) differs in format from the automatic entries.
+
 ### 11-23: final-report experiments DONE (milestone submitted 11-23; final report due Dec 17, 11:59 PM)
 - Queues `scripts/run_final.sh` (03:01-15:03) then `scripts/run_final2.sh` (27B change-year probes + report; 15:04-15:12); no FAILED.
   Covers the milestone's Future Work: GRPO study (no mode separation, graded reward, 2 epochs; 3 seeds each), supplied change

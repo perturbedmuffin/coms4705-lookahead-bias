@@ -1,0 +1,10 @@
+{
+ "command": "uv run python scripts/measure_lookahead.py configs/lookahead/lr/lr_q4_dpo_lr6e-5_taqa.yaml",
+ "commit": "a02b067",
+ "started": "2026-11-24 04:06:57",
+ "config": "configs/lookahead/lr/lr_q4_dpo_lr6e-5_taqa.yaml",
+ "finished": "2026-11-24 04:17:16",
+ "generate_seconds": 612.2,
+ "n_prompts": 12433,
+ "peak_vram_gb": 8.79
+}

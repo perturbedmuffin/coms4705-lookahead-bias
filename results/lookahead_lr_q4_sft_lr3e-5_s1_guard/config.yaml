@@ -1,0 +1,15 @@
+run_id: lookahead_lr_q4_sft_lr3e-5_s1_guard
+seed: 0
+max_tokens: 32
+sample_batch: 64
+model: Qwen/Qwen3-4B
+backend: hf
+gpu_fraction: 0.6
+sample_dtype: bfloat16
+enforce_eager: true
+vllm_kwargs:
+  max_num_batched_tokens: 2048
+adapter: results/lookahead_lr_train_q4_sft_lr3e-5_s1/adapter
+guard_prompt: plain
+year: 2018
+n: 1000

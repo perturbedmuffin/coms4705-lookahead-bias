@@ -10,6 +10,6 @@
 - Backend: base/prompting runs are vLLM fp16, adapters HF bf16; measured 11-23, no difference in leaks or accuracy (section 4).
 - Famous test is small (62 series; 94 held-out-year pairs): wide CIs.
 - Training data is small after the known-only filter (~1,800 SFT pairs).
-- One learning rate per method; no sweep.
+- One learning rate per method; no sweep. Partly addressed 11-24: 4B SFT/DPO at ~1/3x and 3x (`results/lookahead_lr.md`); 8B and GRPO not swept.
 - Qwen3.8-27B is slow and near the GPU's memory limit.
 - Not built: "has it happened yet?" questions, dated-writing anachronism test.
