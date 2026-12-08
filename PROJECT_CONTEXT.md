@@ -3,8 +3,8 @@ _Last updated: 2026-12-07 (project guide built)_
 
 ## What We're Working On
 ### 12-07: project guide for the TA meeting (owner: "Do not start drafting the final report")
-- `project_documents/project_guide.html` = one page with status, goals, task, data, methods (prompts rendered from code), scoring,
-  every result with charts, final-report experiments, limitations, TA questions, timeline, glossary, file map.
+- `project_documents/project_guide.html` = intro (status + project in one minute), Methodology (task, data and models, methods, scoring),
+  Results (main charts + significance table, goal table, removed-leak bars, supplied change year). Trimmed 12-07 (owner: too much); the fuller version (claims, follow-ups, GRPO/LR/backend/exact checks, limitations, TA questions, glossary) is in git at cfeb28a.
 - Built by `uv run python scripts/build_guide.py` (reuses `scripts/build_overview.py` charts/CSS; no hand-typed numbers; asserts
   check each prose claim against `results/*.md`). Rebuild after any results change. Checked in Chrome at desktop width.
 - Private claude.ai copy (owner only; share from its page): https://claude.ai/artifact/HinQg1a5fytGo5LBwNnLqC. Republish after rebuilding.

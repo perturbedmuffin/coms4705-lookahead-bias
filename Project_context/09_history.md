@@ -19,3 +19,4 @@
 - 11-24 Learning-rate sensitivity (4B SFT 3e-5/3e-4, DPO 6e-6/6e-5, 3 seeds; queue 02:29-08:09, no FAILED); `results/lookahead_lr.md` from `scripts/lr_report.py`, 0 mismatches vs summary.json; committed 12-07.
 - 12-07 Project guide for the TA meeting: `project_documents/project_guide.html` from `scripts/build_guide.py` (every number read from
   `results/`, prose claims checked by asserts). Final report not started; instructions still not posted.
+- 12-07 Guide trimmed to intro, methodology and results (owner found it too long); full version at commit cfeb28a.
