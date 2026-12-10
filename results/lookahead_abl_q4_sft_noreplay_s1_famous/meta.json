@@ -1,0 +1,10 @@
+{
+ "command": "uv run python scripts/measure_lookahead.py configs/lookahead/abl/abl_q4_sft_noreplay_s1_famous.yaml",
+ "commit": "854da8a",
+ "started": "2026-12-10 02:01:21",
+ "config": "configs/lookahead/abl/abl_q4_sft_noreplay_s1_famous.yaml",
+ "finished": "2026-12-10 02:01:59",
+ "generate_seconds": 32.4,
+ "n_prompts": 1039,
+ "peak_vram_gb": 8.42
+}

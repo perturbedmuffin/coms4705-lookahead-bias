@@ -34,6 +34,15 @@ Headline (11-23, final-report experiments; every cell recomputed independently f
   the two wordings on 89-94% of known pairs.
 - Backend: base runs on HF bf16 match vLLM fp16 (no leak or accuracy difference); 8B DPO fails the guardrail vs the HF reference in 3/3 seeds.
 - Exact match: 4B strict / 3-shot / timeline and 27B DPO / timeline pass on "contains" only (the \* in Table 1).
+- Ablations (12-10, `results/lookahead_ablation.md`; TA feedback). Strict instruction (4B, 8B, all years): without "As of
+  December Y" in the question it has no effect (no lower than baseline; significantly above strict on both datasets); without
+  the year in the instruction it keeps part of the effect (below baseline in 3/4, above strict in 4/4); cutoff moved to Y or Y+2:
+  TAQA same as strict (4/4), famous up in 2/4 by <= 4 points. So the date in the question does the work; the cutoff is not
+  applied literally. SFT + replay (4B, 3 seeds, paired vs round-3 SFT of the same seed): famous-only -> TAQA leaks most of the way
+  back to baseline (all seeds, both year groups); TAQA-only -> famous train-year leaks back to baseline (2/3 seeds), TAQA a bit
+  higher (train years, 3/3); random TAQA pairs instead of known-only -> TAQA leaks lower (33 vs 39-40, all seeds, both year groups),
+  extra removed leaks mostly become "other"; no replay -> guardrail still passes 3/3, leaks barely change (famous held-out back to
+  baseline, not significant). All 44 SFT + 24 prompt leak cells match the runs' summary.json.
 
 Headline (11-19): strict halves famous held-out leaks on 4B/8B (only significant famous held-out drop); SFT/DPO cut TAQA known-pair leaks for every 4B/8B seed incl. held-out years (p < 0.001); DPO costs famous accuracy; fixed TAQA leaks rarely become correct (13.4%). GRPO pilot (4B, 3 seeds, lr 5e-5): famous train-year leak 19.4 -> 15.9 (p <= 0.03 every seed), TAQA known leak 49.0 -> 44.7 (significant in 2/3 seeds), keeps accuracy (39.5), recent-date accuracy (43.5) and guardrails; smaller TAQA gain than SFT (39.5) or DPO (37.5).
 

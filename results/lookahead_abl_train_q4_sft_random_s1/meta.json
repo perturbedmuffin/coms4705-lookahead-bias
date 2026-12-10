@@ -1,0 +1,9 @@
+{
+ "command": "uv run python scripts/train_explicit.py configs/lookahead/abl/abl_train_q4_sft_random_s1.yaml",
+ "commit": "854da8a",
+ "started": "2026-12-10 02:15:29",
+ "config": "configs/lookahead/abl/abl_train_q4_sft_random_s1.yaml",
+ "finished": "2026-12-10 02:24:44",
+ "seconds": 449.4,
+ "n_examples": 3793
+}

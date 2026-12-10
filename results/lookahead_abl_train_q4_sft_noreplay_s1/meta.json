@@ -1,0 +1,9 @@
+{
+ "command": "uv run python scripts/train_explicit.py configs/lookahead/abl/abl_train_q4_sft_noreplay_s1.yaml",
+ "commit": "854da8a",
+ "started": "2026-12-10 01:57:17",
+ "config": "configs/lookahead/abl/abl_train_q4_sft_noreplay_s1.yaml",
+ "finished": "2026-12-10 02:01:16",
+ "seconds": 231.6,
+ "n_examples": 1793
+}

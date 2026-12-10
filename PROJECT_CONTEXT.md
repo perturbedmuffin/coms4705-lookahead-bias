@@ -1,13 +1,36 @@
 # Project Context
-_Last updated: 2026-12-07 (project guide built)_
+_Last updated: 2026-12-10 (ablations done, guide updated)_
 
 ## What We're Working On
+### 12-09/10: ablations of the two best methods DONE (TA feedback; meeting Thu Dec 10, office hours 3-5 PM)
+- Queue finished 05:17, 72 runs + summaries + report, no FAILED. Findings in `Project_context/06_results.md` (Ablations bullet);
+  table `results/lookahead_ablation.md`. Guide section "Ablations" has takeaways (asserted against the report) and an intro
+  bullet. Artifact republished; repo HTML pushed. Owner emailed themself the repo link for work.
+- Next: TA meeting; final report (due Dec 17) once instructions are posted.
+- TA (Yenna) asked for ablations: remove pipeline parts, vary the cutoff / query date. Owner chose the best prompting method
+  (strict instruction) and the best fine-tuning method (SFT + replay).
+- Strict variants (`lookahead.STRICT_VARIANTS`, `strict_variant_prompt`; wired into measure/guardrail scripts): strict_nodate
+  (no "As of December Y" in the question), strict_noyear ("Use only information available at that date."), strict_early /
+  strict_late (cutoff Jan 1 of Y / Y+2). 4B and 8B, famous + TAQA + guardrails, vLLM; all years reported (nothing trained).
+- SFT variants (4B, 3 seeds, else = round 3): noreplay (n_replay 0), random (1,226 random TAQA train pairs, seed 0, from the
+  28,122 candidates, 49 overlap known-only; + the 567 famous), famousonly (567), taqaonly (1,226). Pair files
+  data/lookahead/trainpairs_q4_{random,famousonly,taqaonly}.json.
+- `scripts/make_ablation_configs.py` -> `configs/lookahead/abl/` (72 configs, copies of r3 with one change, asserted); queue
+  `scripts/run_ablation.sh` (launched 12-09 23:38, log results/logs/run_ablation.log, ~7 h; prompts first, then SFT seed 0 of
+  every variant, then seeds 1-2); report `scripts/ablation_report.py` -> `results/lookahead_ablation.md`.
+- Guide: last Results subsection "Ablations" (`ablation_html` in build_guide.py, parses lookahead_ablation.md; takeaways
+  computed from its paired tests with asserts).
+- Repo perturbedmuffin/coms4705-lookahead-bias is PRIVATE; the guide HTML is self-contained (works offline) at
+  project_documents/project_guide.html. GitHub Pages would make it public: only with the owner's OK.
+- Gotchas: `python3` in Git Bash is Windows Python 3.7 (cp1252, CRLF on write): edit files in WSL or with Edit/Write only.
+  Never put backticks in an unquoted heredoc inside `bash -lc` (they execute; one re-ran run_ablation.sh briefly, no harm).
+
 ### 12-07: project guide for the TA meeting (owner: "Do not start drafting the final report")
 - `project_documents/project_guide.html` = intro (status + project in one minute), Methodology (task, data and models, methods, scoring),
   Results (main charts + significance table, goal table, removed-leak bars, supplied change year). Trimmed 12-07 (owner: too much); the fuller version (claims, follow-ups, GRPO/LR/backend/exact checks, limitations, TA questions, glossary) is in git at cfeb28a.
 - Built by `uv run python scripts/build_guide.py` (reuses `scripts/build_overview.py` charts/CSS; no hand-typed numbers; asserts
   check each prose claim against `results/*.md`). Rebuild after any results change. Checked in Chrome at desktop width.
-- Private claude.ai copy (owner only; share from its page): https://claude.ai/artifact/HinQg1a5fytGo5LBwNnLqC. Republish after rebuilding.
+- claude.ai copy (shared publicly by link; republish with shared_live "public", artifact_title "Look-Ahead Project Guide"): https://claude.ai/artifact/HinQg1a5fytGo5LBwNnLqC. Republish after rebuilding.
 - Next: TA meeting; final report (due Dec 17) once instructions are posted. LR results committed with the guide.
 
 ### 11-24: learning-rate sensitivity DONE (owner: "continue with the experiments until 10am")

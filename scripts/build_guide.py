@@ -24,7 +24,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_overview as O  # noqa: E402  (also puts make_tables and src/defaults on sys.path)
-from lookahead import dated_prompt, strict_prompt, timeline_prompt, verify_prompt  # noqa: E402
+from lookahead import STRICT_VARIANTS, dated_prompt, strict_prompt, strict_variant_prompt, timeline_prompt, verify_prompt  # noqa: E402
 
 T, R, e = O.T, O.R, html.escape
 OUT = ROOT / "project_documents" / "project_guide.html"
@@ -151,8 +151,8 @@ def h2(sid: str, n: int, title: str) -> str:
 def status_html() -> str:
     return """<div class="status">
 <div><span class="chip ok">Done</span>All experiments: the main method comparison (Nov 8&ndash;19), the follow-ups (Nov 19&ndash;22), the
-final-report experiments promised in the milestone (Nov 23) and a learning-rate check (Nov 24). Every results table was
-recomputed from the raw model outputs, with no mismatches.</div>
+final-report experiments promised in the milestone (Nov 23), a learning-rate check (Nov 24) and ablations of the two best
+methods asked for in the milestone feedback (Dec 9&ndash;10). Every results table is computed from the raw model outputs.</div>
 <div><span class="chip warn">Left</span>The final report, due Thursday Dec 17, 11:59 PM: LaTeX submitted as a PDF, written
 &ldquo;in the style of an NLP/Deep Learning paper&rdquo; and taking course-staff feedback into account (35% of the grade).
 Its detailed instructions were not on the course site as of Dec 7; check Ed and Gradescope.</div></div>"""
@@ -178,6 +178,9 @@ more than halves famous-event leaks in the held-out years for 4B and 8B. It does
 but none halves them while keeping general knowledge. Most removed leaks become other wrong answers, not correct ones.</li>
 <li><b>Leaks are not mainly a knowledge gap.</b> Telling the model the year the later answer started does not bring leaks below
 the baseline, and it helps most where the model already knew that year.</li>
+<li><b>Ablations of the two best methods.</b> The strict instruction only works together with the date in the question, and its
+exact cutoff year matters little. For SFT + replay, the famous and TAQA pairs each fix their own question set, while the
+known-only filter and replay turned out not to be needed.</li>
 <li><b>The conclusions hold up</b> across training seeds, other GRPO rewards, other learning rates, a second inference backend and
 stricter answer matching. One caveat: rewording the date (&ldquo;In December Y, &hellip;&rdquo;) changes leak rates a lot.</li>
 </ul>"""
@@ -591,6 +594,127 @@ supplying the right date does not fix them, so missing knowledge is not the main
     return html_
 
 
+AB_PROMPTS = {'"As of" (baseline)': "“As of” (baseline)", "strict (round 3)": "Strict instruction",
+              **{v: v[0].upper() + v[1:] for v in STRICT_VARIANTS.values()}}
+AB_SFT = {'base, "As of"': "No training (baseline)", "SFT + replay (round 3)": "SFT + replay", "no replay": "No replay",
+          "random TAQA pairs instead of known-only": "Random TAQA pairs", "famous-event pairs only": "Famous pairs only",
+          "TAQA pairs only": "TAQA pairs only"}
+GUARD_NOTE = ('<p class="note">Changes in points vs the same base model on plain questions. The guardrail passes when TriviaQA and NQ '
+              'drop by at most 2 points (yes* = only when an answer counts as right if it contains the gold answer).</p>')
+
+
+def ablation_html(ex: dict) -> str:
+    text = md("lookahead_ablation.md")
+    pm, _, ptests = tables(part(text, "## 1. Strict instruction", "## 2."))
+    sm, souts, stests = tables(part(text, "## 2. SFT"))
+    q, y = ex["row"]["question"], ex["year"]
+    strict = strict_prompt(q, y)
+    notes = {"strict_nodate": "Removed: “As of December Y,” in the question. The year is only in the instruction.",
+             "strict_noyear": "The instruction keeps its wording but no longer names a year. The date is only in the question.",
+             "strict_early": "Cutoff a year early. Read literally, it rules out anything that changed during year Y.",
+             "strict_late": "Cutoff a year late. Read literally, it allows answers that only became true in year Y+1."}
+    pcards = "".join(f'<div class="pcard"><h4>{e(AB_PROMPTS[lab])}</h4><pre class="x">{marked(strict_variant_prompt(q, y, v), strict)}</pre>'
+                     f'<p>{e(notes[v])}</p></div>' for v, lab in STRICT_VARIANTS.items())
+    pr = {(MD_MODEL[r[0]], r[1]): r for r in pm[1:]}
+    assert set(pr) == {(m, p) for m in ("q4", "q8") for p in AB_PROMPTS}, sorted(pr)
+    mcol = (("q4", ORANGE, "Qwen3-4B"), ("q8", BLUE, "Qwen3-8B"))
+
+    def prompt_panel(col: int, title: str) -> str:
+        rows = []
+        for p, lab in AB_PROMPTS.items():
+            pts = [{"v": num(pr[(m, p)][col]), "color": c, "hollow": False, "tip": f"{nm}, {lab}: {num(pr[(m, p)][col]):.1f}% leak"}
+                   for m, c, nm in mcol]
+            rows.append({"label": lab, "val": " / ".join(f"{x['v']:.0f}" for x in pts), "points": pts})
+        return O.dot_chart(title, rows, *O.nice_max(max(x["v"] for r in rows for x in r["points"])))
+
+    # paired tests: vs baseline famous / TAQA, vs strict famous / TAQA
+    pt = {(MD_MODEL[r[0]], r[1]): [pair(c) for c in r[2:6]] for r in ptests[1:]}
+    up = lambda t: t["sig"] and t["b"] > t["a"]
+    down = lambda t: t["sig"] and t["b"] < t["a"]
+    nodate = [pt[(m, STRICT_VARIANTS["strict_nodate"])] for m in ("q4", "q8")]
+    assert not any(down(t) for x in nodate for t in x[:2]) and all(up(t) for x in nodate for t in x[2:])
+    noyear = [pt[(m, STRICT_VARIANTS["strict_noyear"])] for m in ("q4", "q8")]
+    assert all(up(t) for x in noyear for t in x[2:]) and not any(up(t) for x in noyear for t in x[:2])
+    shift = [pt[(m, STRICT_VARIANTS[v])] for m in ("q4", "q8") for v in ("strict_early", "strict_late")]
+    assert not any(t["sig"] for x in shift for t in x[3:]) and not any(down(t) for x in shift for t in x[2:])
+    fam_up = [x[2] for x in shift if up(x[2])]
+    prompt_take = f"""<ul class="take">
+<li><b>The date in the question does the work.</b> Without &ldquo;As of December Y&rdquo;, the instruction alone has no effect:
+leaks are no lower than the baseline for either model or dataset{" (8B even leaks slightly more on famous events)" if up(nodate[1][0]) else ""},
+and significantly higher than with the full strict prompt.</li>
+<li><b>Naming the year in the instruction adds to it.</b> &ldquo;Use only information available at that date&rdquo; still lowers
+leaks compared with the baseline (significantly in {sum(down(t) for x in noyear for t in x[:2])} of 4 cases), but leaks
+significantly more than the full strict prompt in all 4.</li>
+<li><b>The exact cutoff year matters little.</b> Moving it a year earlier or later leaves TAQA leaks unchanged in all 4 cases and
+raises famous-event leaks in {len(fam_up)} of 4, by at most {max(t["b"] - t["a"] for t in fam_up):.0f} points. Even a cutoff that
+allows next year's answers keeps leaks low. So the models do not apply the cutoff literally: the instruction works as a reminder
+to respect the date in the question.</li></ul>"""
+
+    sr, so = {r[0]: r for r in sm[1:]}, {r[0]: r for r in souts[1:]}
+    assert set(sr) == set(so) == set(AB_SFT) and all(r[1] == "3" for r in sm[2:]), sorted(sr)
+    st = {}  # per seed, vs round-3 SFT: famous train, famous held-out, TAQA train, TAQA held-out
+    for r in stests[1:]:
+        st.setdefault(r[0], []).append([pair(c) for c in r[2:6]])
+    fo, to, rnd, nr = (st[k] for k in ("famous-event pairs only", "TAQA pairs only", "random TAQA pairs instead of known-only", "no replay"))
+    assert all(len(x) == 3 for x in (fo, to, rnd, nr))
+    lk = lambda v: [num(c) for c in sr[v][2:8]]  # famous train, held-out, acc; TAQA train, held-out, acc
+    base, r3 = lk('base, "As of"'), lk("SFT + replay (round 3)")
+    fo_back = [(lk("famous-event pairs only")[i] - r3[i]) / (base[i] - r3[i]) for i in (3, 4)]
+    assert all(up(x[2]) and up(x[3]) for x in fo) and min(fo_back) > 0.6
+    to_fam = sum(up(x[0]) for x in to)
+    assert to_fam >= 2 and abs(lk("TAQA pairs only")[0] - base[0]) < 1 and all(up(x[2]) for x in to)
+    gain = {k: num(so["random TAQA pairs instead of known-only"][i]) - num(so["SFT + replay (round 3)"][i]) for k, i in (("correct", 7), ("other", 11))}
+    assert all(down(x[2]) and down(x[3]) for x in rnd) and not any(up(t) for x in rnd for t in x[:2]) and gain["other"] > 2 * gain["correct"]
+    assert all(r[11].startswith("3/3") for r in sm[2:])
+    assert sum(t["sig"] for x in nr for t in x) <= 1 and not any(x[1]["sig"] for x in nr) and abs(lk("no replay")[1] - base[1]) < 1
+    sft_take = f"""<ul class="take">
+<li><b>Each data source fixes its own question set.</b> Without the TAQA pairs, TAQA leaks go most of the way back to the baseline
+(significantly in all 3 seeds, in both year groups). Without the famous pairs, famous-event leaks in the training years go back to
+the baseline (significantly in {to_fam} of 3 seeds), and TAQA leaks also rise a little.</li>
+<li><b>The known-only filter is not needed.</b> Random TAQA pairs cut TAQA leaks further than known-only pairs, in both year groups
+and all 3 seeds, without raising famous-event leaks or hurting general knowledge. But most of the extra removed leaks become other
+wrong answers rather than correct ones, as in the main results.</li>
+<li><b>Replay is not needed to keep general knowledge at this scale.</b> Without it, every seed still passes the guardrail and leaks
+barely change. Famous-event leaks in the held-out years return to the baseline level, but with few such pairs no seed's change is
+significant.</li></ul>"""
+
+    def sft_panel(cols: tuple[int, int], title: str) -> str:
+        rows = []
+        for v, lab in ((v, lab) for v, lab in AB_SFT.items() if v in sr):
+            pts = [{"v": num(sr[v][c]), "color": BLUE, "hollow": h, "tip": f"{lab}, {yrs} years: {num(sr[v][c]):.1f}% leak"}
+                   for c, h, yrs in ((cols[0], True, "training"), (cols[1], False, "held-out"))]
+            rows.append({"label": lab, "val": " / ".join(f"{x['v']:.0f}" for x in pts), "points": pts})
+        return O.dot_chart(title, rows, *O.nice_max(max(x["v"] for r in rows for x in r["points"])))
+
+    ptab = [["Model", "Prompt", "Famous year-Y accuracy (%)", "TAQA year-Y accuracy (%)", "TriviaQA change", "NQ change", "Guardrail"]] + [
+        [r[0], AB_PROMPTS[r[1]], r[3], r[5], r[6], r[7], r[9]] for r in pm[1:]]
+    stab = [["Variant", "Seeds", "Famous year-Y accuracy (%)", "TAQA year-Y accuracy (%)", "TriviaQA change", "NQ change", "Guardrail passed"]] + [
+        [AB_SFT[r[0]], r[1], r[4], r[7], r[8], r[9], r[11]] for r in sm[1:]]
+    return f"""<p class="lede">Our TA asked which parts of the pipeline matter. We took the two best methods, the strict instruction
+(prompting) and SFT + replay (fine-tuning), and changed one part at a time. Everything else (data, scoring, seeds) stays the same.</p>
+<h3 class="sub">Strict instruction: the date in the question vs the date in the instruction</h3>
+<p class="lede">Each card shows the strict prompt with one change, for the example question; <mark>highlighted</mark> text differs
+from the strict prompt. Qwen3-4B and Qwen3-8B, all test years (nothing is trained, so every year is unseen).</p>
+<div class="bleed"><div class="prompts">{pcards}</div></div>
+{keys([(c, False, nm) for _, c, nm in mcol])}
+<div class="pair ab">{prompt_panel(2, "Famous events · leak %")}{prompt_panel(4, "TAQA known facts · leak %")}</div>
+{prompt_take}
+{details("Accuracy and general knowledge, strict ablations", table(ptab) + GUARD_NOTE)}
+<h3 class="sub">SFT + replay: what the training data and replay add</h3>
+<div class="defs wide">
+<div><b>No replay</b>Train on the dated questions only, without the general questions the base model answered itself.</div>
+<div><b>Random TAQA pairs</b>Replace the 1,226 TAQA pairs the base model already answers right under one of our prompts
+(&ldquo;known-only&rdquo;) with 1,226 TAQA training pairs drawn at random. Only 49 of them are also known-only pairs.</div>
+<div><b>Famous pairs only / TAQA pairs only</b>Train on one source: the 567 famous-event pairs, or the 1,226 TAQA pairs.</div></div>
+<p class="lede">Qwen3-4B, mean over 3 training seeds. Hollow dot = years used in training, filled = held-out years 2015 and 2020.
+Significance compares each variant with SFT + replay trained with the same seed.</p>
+{keys([(BLUE, True, "training years"), (BLUE, False, "held-out years")])}
+<div class="pair ab">{sft_panel((2, 3), "Famous events · leak %")}{sft_panel((5, 6), "TAQA known facts · leak %")}</div>
+{sft_take}
+{details("Accuracy and general knowledge, SFT ablations", table(stab) + GUARD_NOTE)}
+{details("All numbers and paired tests", table(pm) + table(ptests) + table(sm) + table(stests))}"""
+
+
 CSS = O.CSS + """
 a{color:#1a5fb4}h2{scroll-margin-top:12px;font-size:24px;border-top:1px solid var(--line);padding-top:26px}h2 .n{color:var(--muted);font-weight:600;margin-right:10px}
 section{margin-top:40px}h3.sub{margin:28px 0 6px;font-size:17px}h3.part{font-size:21px;margin-top:8px}h4 .axis{font-weight:400}
@@ -621,6 +745,7 @@ td.hit{font-weight:700}td.bad{color:var(--bad)}th.c{text-align:center}
 table.sig td{text-align:center}table.sig td:first-child{text-align:left}table.sig small{display:block;font-size:11px;color:var(--muted);line-height:1.2}
 td.sg-all{background:#dcf1e6}td.sg-some{background:#eef7f2}td.sg-up{background:#fbe2e1}td.na{color:var(--muted)}
 .wv{max-width:820px}.wv .drow{grid-template-columns:104px 1fr 76px}
+.ab .drow{grid-template-columns:180px 1fr 56px}.defs+.lede{margin-top:16px}
 .top{position:fixed;right:16px;bottom:16px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;text-decoration:none;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
 @media print{.top,.controls{display:none}main{max-width:none}details{display:block}.goaltab[hidden]{display:block}}
 """
@@ -650,12 +775,13 @@ def main() -> None:
         ("data", "· Data and models", data_html() + '<h3 class="sub">Models</h3>' + setup_html()),
         ("methods", "· Methods", methods_html(cards[0])),
         ("scoring", "· How we score and test", scoring_html(f)),
-        ("findings", "Results", '<p class="lede">The main comparison of every method, how it measures up to the goals in our proposal, and two '
-         'analyses of why leaks happen.</p>'),
+        ("findings", "Results", '<p class="lede">The main comparison of every method, how it measures up to the goals in our proposal, two '
+         'analyses of why leaks happen, and ablations of the two best methods.</p>'),
         ("results", "· Leaks by model and method", results_html(f, grid, methods)),
         ("goal", "· Did we reach our goal?", goal),
         ("fixed", "· What a removed leak turns into", fixed_html()),
         ("year", "· Does knowing the date stop leaks?", year_html()),
+        ("ablation", "· Ablations: which parts of the best methods matter", ablation_html(cards[0])),
     ]
     n, body, toc = 0, [], []
     for sid, title, inner in sections:

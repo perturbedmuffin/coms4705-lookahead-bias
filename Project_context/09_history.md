@@ -20,3 +20,6 @@
 - 12-07 Project guide for the TA meeting: `project_documents/project_guide.html` from `scripts/build_guide.py` (every number read from
   `results/`, prose claims checked by asserts). Final report not started; instructions still not posted.
 - 12-07 Guide trimmed to intro, methodology and results (owner found it too long); full version at commit cfeb28a.
+- 12-09 TA asked for ablations. Queued strict-instruction variants (no date, no year, cutoff Y / Y+2; 4B, 8B) and SFT + replay
+  variants (no replay, random TAQA pairs, famous-only, TAQA-only; 4B, 3 seeds): `scripts/run_ablation.sh`.
+- 12-10 Ablations done (23:38-05:17, no FAILED); `results/lookahead_ablation.md`; guide gets an Ablations section; artifact and repo updated.

@@ -1,0 +1,10 @@
+{
+ "command": "uv run python scripts/measure_lookahead.py configs/lookahead/abl/abl_q8_strict_noyear_taqa.yaml",
+ "commit": "854da8a",
+ "started": "2026-12-10 00:00:13",
+ "config": "configs/lookahead/abl/abl_q8_strict_noyear_taqa.yaml",
+ "finished": "2026-12-10 00:02:50",
+ "generate_seconds": 122.7,
+ "n_prompts": 12433,
+ "peak_vram_gb": 0.0
+}
