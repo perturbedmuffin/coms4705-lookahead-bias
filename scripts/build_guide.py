@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_overview as O  # noqa: E402  (also puts make_tables and src/defaults on sys.path)
 from lookahead import STRICT_VARIANTS, dated_prompt, strict_prompt, strict_variant_prompt, timeline_prompt, verify_prompt  # noqa: E402
+from wikipedia_popularity_report import effect_cell, model_label  # noqa: E402
 
 T, R, e = O.T, O.R, html.escape
 OUT = ROOT / "project_documents" / "project_guide.html"
@@ -151,8 +152,8 @@ def h2(sid: str, n: int, title: str) -> str:
 def status_html() -> str:
     return """<div class="status">
 <div><span class="chip ok">Done</span>All experiments: the main method comparison (Nov 8&ndash;19), the follow-ups (Nov 19&ndash;22), the
-final-report experiments promised in the milestone (Nov 23), a learning-rate check (Nov 24) and ablations of the two best
-methods asked for in the milestone feedback (Dec 9&ndash;10). Every results table is computed from the raw model outputs.</div>
+final-report experiments promised in the milestone (Nov 23), a learning-rate check (Nov 24), the two method ablations
+(Dec 9&ndash;10), and the analysis of Wikipedia traffic. Every results table is computed from the saved model outputs.</div>
 <div><span class="chip warn">Left</span>The final report, due Thursday Dec 17, 11:59 PM: LaTeX submitted as a PDF, written
 &ldquo;in the style of an NLP/Deep Learning paper&rdquo; and taking course-staff feedback into account (35% of the grade).
 Its detailed instructions were not on the course site as of Dec 7; check Ed and Gradescope.</div></div>"""
@@ -760,6 +761,42 @@ addEventListener('beforeprint',()=>{document.querySelectorAll('details').forEach
 """
 
 
+def popularity_html() -> str:
+    summary = json.loads((R / "wikipedia_popularity" / "summary.json").read_text(encoding="utf-8"))
+    covered = sum(row["matched"] for row in summary["coverage"])
+    total = sum(row["total"] for row in summary["coverage"])
+    medians = {row["dataset"]: row["median_views"] for row in summary["coverage"]}
+    known = [row for row in summary["baseline"] if row["pool"] == "known"]
+    famous = [row for row in summary["baseline"] if row["dataset"] == "famous"]
+    sample = [row for row in summary["sensitivity"] if row["pool"] == "sample"]
+    assert all(row["ci_high"] < 0 and row["holm_p"] < .05 for row in known) and len(known) == 3
+    assert all(row["ci_low"] <= 0 <= row["ci_high"] for row in famous) and len(famous) == 3
+    assert all(row["ci_low"] <= 0 <= row["ci_high"] for row in sample) and len(sample) == 2
+    assert all(row["holm_p"] >= .05 for row in summary["strict"]) and len(summary["strict"]) == 6
+
+    def effect_table(rows, heading):
+        return table([["Model", "Dataset", "Question-year pairs", heading]] + [
+            [model_label(row), row["dataset"].upper() if row["dataset"] == "taqa" else "Famous",
+             f'{row["matched_pairs"]:,}', effect_cell(row)] for row in rows
+        ])
+
+    return f"""<p>We joined the saved answers to November 2026 English Wikipedia traffic for {covered:,} of {total:,}
+questions. Median monthly views were {medians['famous']:,.0f} for Famous and {medians['taqa']:,.0f} for TAQA.
+Each model and dataset has its own estimate with query-year fixed effects and 95% intervals clustered by article.</p>
+<p>Baseline leakage fell as views rose in TAQA pairs where the model knew the later answer. All three slopes pass the
+Holm correction. The Famous intervals include zero. Slopes in the 4B and 8B random TAQA question samples are close to zero.
+Selection into the known pool therefore matters for interpreting the pattern.</p>
+{effect_table(summary["baseline"], "Leakage slope in pp per tenfold increase [95% CI]")}
+<p>November 2026 traffic is a measure of article attention. Article scope, current events and the evaluation pool can affect
+the association.</p>
+{details("Random-sample and strict-prompt checks",
+          effect_table(sample, "Random TAQA leakage slope [95% CI]") +
+          "<p>Across the six paired comparisons, the traffic slope of the strict prompt's leakage reduction " +
+          "did not pass the Holm correction.</p>" +
+          effect_table(summary["strict"], "Strict-prompt reduction slope [95% CI]"))}
+<p>Source <code>results/wikipedia_popularity/</code>. The analysis reuses saved generations.</p>"""
+
+
 def main() -> None:
     cards = O.examples()
     f = {"base_taqa": {m: O.metric(m, "base", "taqa")[0] for m in O.MODELS}, "dated": O.dated_reference(),
@@ -775,13 +812,14 @@ def main() -> None:
         ("data", "· Data and models", data_html() + '<h3 class="sub">Models</h3>' + setup_html()),
         ("methods", "· Methods", methods_html(cards[0])),
         ("scoring", "· How we score and test", scoring_html(f)),
-        ("findings", "Results", '<p class="lede">The main comparison of every method, how it measures up to the goals in our proposal, two '
-         'analyses of why leaks happen, and ablations of the two best methods.</p>'),
+        ("findings", "Results", '<p class="lede">The method comparison, progress against the proposal goals, '
+         'analyses of leakage, and ablations of the two best methods.</p>'),
         ("results", "· Leaks by model and method", results_html(f, grid, methods)),
         ("goal", "· Did we reach our goal?", goal),
         ("fixed", "· What a removed leak turns into", fixed_html()),
         ("year", "· Does knowing the date stop leaks?", year_html()),
         ("ablation", "· Ablations: which parts of the best methods matter", ablation_html(cards[0])),
+        ("popularity", "· Does Wikipedia traffic predict leakage?", popularity_html()),
     ]
     n, body, toc = 0, [], []
     for sid, title, inner in sections:
