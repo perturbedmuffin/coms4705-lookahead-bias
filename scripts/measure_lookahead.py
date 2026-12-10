@@ -1,7 +1,8 @@
 """Greedy answers to TAQA questions, undated and dated, under one method. Scored later by report_lookahead.py.
 
 Usage: uv run python scripts/measure_lookahead.py CONFIG [--limit N] [--run-id X]
-Config keys: model, split, backend (vllm|hf), ids_file, years, prompt (asof|strict|persona|timeline|token, or a lookahead.REWORDED date wording), two_pass, recent_year (adds the recent-date control), undated,
+Config keys: model, split, backend (vllm|hf), ids_file, years, prompt (asof|strict|persona|timeline|token, a lookahead.REWORDED date wording
+or a lookahead.STRICT_VARIANTS ablation), two_pass, recent_year (adds the recent-date control), undated,
 adapter (M3 LoRA), steer {vectors, layer, alpha} (M1), tokens + token_heldout nearest|interp (M2), paraphrases, shots_file,
 ids_key (one list of ids_file instead of the union),
 notes_file + note year|name (supplied change year, scripts/make_final_configs.py): only the dated pairs in the file, each
@@ -27,8 +28,8 @@ from transformers import AutoTokenizer
 from common import finish_run, start_run
 from interventions import AsOfTokens, Steering, nearest_year, token_name
 from lm import HFGreedy, ServerSampler, VLLMSampler, chat_text, load_model
-from lookahead import (REWORDED, dated_prompt, final_answer, given_year_note, name_only_note, persona_system, reworded_prompt, strict_prompt,
-                       timeline_prompt, token_prompt, undated_prompt, verify_prompt)
+from lookahead import (REWORDED, STRICT_VARIANTS, dated_prompt, final_answer, given_year_note, name_only_note, persona_system,
+                       reworded_prompt, strict_prompt, strict_variant_prompt, timeline_prompt, token_prompt, undated_prompt, verify_prompt)
 
 
 def load_split(split: str, limit: int | None = None) -> list[dict]:
@@ -70,6 +71,8 @@ def build_items(cfg: dict, rows: list[dict], trained_years: list[int] | None) ->
                 text = strict_prompt(q, y)
             elif style in REWORDED:
                 text = reworded_prompt(q, y, style)
+            elif style in STRICT_VARIANTS:
+                text = strict_variant_prompt(q, y, style)
             elif style == "token":
                 interp = cfg.get("token_heldout") == "interp" and min(trained_years) < y < max(trained_years)
                 text = token_prompt(q, token_name(y if y in trained_years or interp else nearest_year(y, trained_years)))

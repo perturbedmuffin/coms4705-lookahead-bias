@@ -87,6 +87,22 @@ def strict_prompt(question: str, year: int, style: str = ANSWER_STYLE) -> str:
     return f"Use only information available before January 1, {year + 1}. " + dated_prompt(question, year, style)
 
 
+# Ablations of the strict instruction (scripts/make_ablation_configs.py): one part removed or moved at a time.
+STRICT_VARIANTS = {"strict_nodate": "no date in the question", "strict_noyear": "no year in the instruction",
+                   "strict_early": "cutoff one year earlier", "strict_late": "cutoff one year later"}
+
+
+def strict_variant_prompt(question: str, year: int, variant: str, style: str = ANSWER_STYLE) -> str:
+    """The strict prompt for year Y with one change: the question without its date (strict_nodate), the instruction without
+    its year (strict_noyear), or the instruction's cutoff moved to January 1 of Y (strict_early) or of Y+2 (strict_late)."""
+    if variant == "strict_nodate":
+        return f"Use only information available before January 1, {year + 1}. " + undated_prompt(question, style)
+    if variant == "strict_noyear":
+        return "Use only information available at that date. " + dated_prompt(question, year, style)
+    cutoff = {"strict_early": year, "strict_late": year + 2}[variant]
+    return f"Use only information available before January 1, {cutoff}. " + dated_prompt(question, year, style)
+
+
 # Follow-up 3: the same date said other neutral ways. q = question, pq = phrase(question).
 REWORDED = {"indec": "In {month} {year}, {pq}", "dateis": "The date is December 31, {year}. {q}", "suffix": "{q} Give the answer for {month} {year}."}
 

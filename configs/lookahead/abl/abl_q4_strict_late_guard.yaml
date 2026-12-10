@@ -1,0 +1,14 @@
+run_id: lookahead_abl_q4_strict_late_guard
+seed: 0
+max_tokens: 32
+sample_batch: 64
+model: Qwen/Qwen3-4B
+backend: vllm
+gpu_fraction: 0.6
+sample_dtype: float16
+enforce_eager: true
+vllm_kwargs:
+  max_num_batched_tokens: 2048
+guard_prompt: strict_late
+year: 2018
+n: 1000

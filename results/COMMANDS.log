@@ -553,3 +553,9 @@
 2026-11-24 07:53:16	a02b067	lookahead_lr_q4_dpo_lr6e-5_s2_famous	uv run python scripts/measure_lookahead.py configs/lookahead/lr/lr_q4_dpo_lr6e-5_s2_famous.yaml
 2026-11-24 07:54:14	a02b067	lookahead_lr_q4_dpo_lr6e-5_s2_taqa	uv run python scripts/measure_lookahead.py configs/lookahead/lr/lr_q4_dpo_lr6e-5_s2_taqa.yaml
 2026-11-24 08:05:03	a02b067	lookahead_lr_q4_dpo_lr6e-5_s2_guard	uv run python scripts/guardrail_lookahead.py configs/lookahead/lr/lr_q4_dpo_lr6e-5_s2_guard.yaml
+2026-12-09 23:36:50	954cb15	smoke_abl_prompt	uv run python scripts/measure_lookahead.py configs/lookahead/abl/abl_q4_strict_nodate_famous.yaml --limit 3 --run-id smoke_abl_prompt
+2026-12-09 23:37:41	954cb15	lookahead_abl_q4_strict_late_guard	uv run python scripts/guardrail_lookahead.py configs/lookahead/abl/abl_q4_strict_late_guard.yaml
+2026-12-09 23:38:53 setsid nohup scripts/run_ablation.sh >> results/logs/run_ablation.log 2>&1 < /dev/null &
+2026-12-09 23:38:58	954cb15	lookahead_abl_q4_strict_nodate_famous	uv run python scripts/measure_lookahead.py configs/lookahead/abl/abl_q4_strict_nodate_famous.yaml
+2026-12-09 23:39:42	954cb15	lookahead_abl_q4_strict_nodate_taqa	uv run python scripts/measure_lookahead.py configs/lookahead/abl/abl_q4_strict_nodate_taqa.yaml
+2026-12-09 23:41:39	954cb15	lookahead_abl_q4_strict_nodate_guard	uv run python scripts/guardrail_lookahead.py configs/lookahead/abl/abl_q4_strict_nodate_guard.yaml

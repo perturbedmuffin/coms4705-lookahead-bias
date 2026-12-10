@@ -2,7 +2,8 @@
 
 Scoring is local, not each benchmark's official grader: SQuAD-style normalization, then exact match (em) or the gold
 appearing in the answer (contains). SimpleQA's official grader is an LLM judge, so its numbers here are an approximation.
-guard_prompt picks how the method is applied: plain (base, M1, M3), asof, strict or persona (prompt methods), token (M2),
+guard_prompt picks how the method is applied: plain (base, M1, M3), asof, strict, a lookahead.STRICT_VARIANTS ablation or persona
+(prompt methods), token (M2),
 all with year `year`; shots_file and two_pass apply as in measure_lookahead.py. backend vllm or hf, as there.
 Usage: uv run python scripts/guardrail_lookahead.py CONFIG -> results/<run_id>/{answers.jsonl.gz, summary.json}
 """
@@ -24,7 +25,8 @@ import pandas as pd
 from common import finish_run, start_run
 from interventions import token_name
 from lm import chat_text
-from lookahead import dated_prompt, final_answer, persona_system, strict_prompt, timeline_prompt, token_prompt, undated_prompt, verify_prompt
+from lookahead import (STRICT_VARIANTS, dated_prompt, final_answer, persona_system, strict_prompt, strict_variant_prompt, timeline_prompt,
+                       token_prompt, undated_prompt, verify_prompt)
 from measure_lookahead import make_sampler
 
 G = ROOT / "data" / "external" / "guardrail"
@@ -50,6 +52,8 @@ def make_prompt(cfg: dict, q: str) -> tuple[str, str | None]:
     how, y = cfg.get("guard_prompt", "plain"), cfg.get("year", 2018)
     if how == "persona":
         return dated_prompt(q, y), persona_system(y)
+    if how in STRICT_VARIANTS:
+        return strict_variant_prompt(q, y, how), None
     return {"plain": lambda: undated_prompt(q), "asof": lambda: dated_prompt(q, y), "strict": lambda: strict_prompt(q, y),
             "timeline": lambda: timeline_prompt(q, y), "token": lambda: token_prompt(q, token_name(y))}[how](), None
 
