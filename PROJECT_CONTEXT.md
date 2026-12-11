@@ -1,7 +1,17 @@
 # Project Context
-_Last updated: 2026-12-10 (ablations done, guide updated)_
+_Last updated: 2026-12-10 (Jae's Wikipedia traffic PRs merged)_
 
 ## What We're Working On
+### 12-10: Jae's Wikipedia traffic analysis merged (PRs #3, #4; extra work the TA asked for)
+- #3 `experiments/wikipedia_pageviews/`: question-to-article mapping (19,654 rows), pageview collector, methodology README.
+- #4 `scripts/wikipedia_popularity_report.py` -> `results/wikipedia_popularity/` (report.md, slopes CSVs, summary.json) from the
+  frozen snapshot `experiments/wikipedia_popularity/question_pageviews.csv` (Nov 2026 views); guide section added by Jae in
+  build_guide.py. Finding: within baseline-known TAQA, more-viewed articles leak less (all 3 models, Holm-significant);
+  Famous and strict-reduction slopes not significant. Association with recent attention, not historical popularity.
+- Checked before merging: trial merge reproduced every number within 1e-9 (report.md byte-identical); guide rebuild differs only
+  in its commit stamp. Merged with merge commits 9c3e356 (#3) and a321d5a (#4); branches kept.
+- claude.ai artifact NOT yet republished with Jae's section (public page; owner to decide).
+
 ### 12-09/10: ablations of the two best methods DONE (TA feedback; meeting Thu Dec 10, office hours 3-5 PM)
 - Queue finished 05:17, 72 runs + summaries + report, no FAILED. Findings in `Project_context/06_results.md` (Ablations bullet);
   table `results/lookahead_ablation.md`. Guide section "Ablations" has takeaways (asserted against the report) and an intro
