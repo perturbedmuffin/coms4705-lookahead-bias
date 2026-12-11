@@ -9,7 +9,14 @@ Source of truth (generated, never edit by hand):
 - `results/lookahead_followups.md` (`scripts/followup_report.py`): strict prompt on adapters, change-year probe, reworded dates.
 - `results/lookahead_final.md` (`scripts/final_report.py`): GRPO variants, supplied change year, two probe wordings, backend control, exact-match guardrails.
 - `results/lookahead_lr.md` (`scripts/lr_report.py`): learning-rate sensitivity, 4B SFT and DPO at ~1/3x and 3x the round-3 rate.
+- `results/wikipedia_popularity/report.md` (`scripts/wikipedia_popularity_report.py`): continuous article-traffic slopes,
+  coverage, baseline-to-strict comparisons, and sensitivity to the TAQA question pool.
 - Milestone: `project_documents/milestone/` (milestone.tex; table and figure from make_tables.py / make_figures.py).
+
+The Dec 10 Wikipedia analysis joined 1,862 of 1,870 questions to November 2026 traffic. Baseline leakage fell by 7.8 to
+16.8 points per tenfold increase in traffic in the known TAQA pool, with all three model slopes passing Holm correction.
+The 4B and 8B random TAQA samples had near-zero slopes. The Famous estimates were imprecise, and none of the six strict
+reduction gradients passed Holm correction. All analyses use existing answers.
 
 Headline (11-24, learning-rate sensitivity, Qwen3-4B, 3 seeds per rate; cells recomputed from summary.json, 0 mismatches):
 - SFT + replay is flat across a 10x range (3e-5 / 1e-4 round 3 / 3e-4): famous train-year leak 18.6 / 16.6 / 15.9, held-out

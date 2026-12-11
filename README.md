@@ -101,6 +101,13 @@ above): [`results/lookahead_followups.md`](results/lookahead_followups.md).
 analysis: [`results/lookahead_errors.md`](results/lookahead_errors.md). Claim check: [`results/lookahead_claims.md`](results/lookahead_claims.md).
 One-page summary: `results/site/index.html`.
 
+## Wikipedia traffic and leakage
+
+The continuous analysis joins saved temporal answers to November 2026 Wikipedia pageviews for 1,862 questions. In the
+baseline-known TAQA pool, tenfold higher traffic is associated with 7.8, 9.6, and 16.8 percentage points less leakage for
+4B, 8B, and 27B. The Famous intervals include zero, and the 4B and 8B random TAQA samples have near-zero slopes. See the
+[results and sensitivity checks](results/wikipedia_popularity/report.md) and [reproduction steps](experiments/wikipedia_popularity/README.md).
+
 ## Layout
 
 `src/defaults/` library code, `scripts/` entry points, `configs/lookahead/` one YAML per run, `data/lookahead/` built datasets,
