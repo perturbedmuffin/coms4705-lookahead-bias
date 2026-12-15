@@ -28,6 +28,10 @@ _Last updated: 2026-12-14 (final report on Overleaf, shared)_
   paragraph. NeurIPS style sets abovecaptionskip=0 for tables, so below-table captions need an explicit \vspace.
   Red draft banner removed; Nabeil's contribution is still a red [to fill in] (no info in git history).
   Gotcha: parallel Edit-tool calls on one WSL file collide (EPERM rename); edit serially or via WSL python.
+  Second Codex pass (8/10 fixed, 2 partly): then Figure 1 final mode uses a degree sign for 'not significant' (tables use
+  * for loose matching) and moves value labels off the dashed baseline; Tables 5-6 get \addlinespace between models;
+  contributors on separate lines; PEFT bib URL is \href+\texttt with one \allowbreak. Skipped by choice: page 8 gap
+  (owner wants sections on new pages) and shared x-scales in Figure 1.
 - `make_final_assets.py` writes tables/{ablation_strict,ablation_sft,supplied_year,wiki}.tex (each ends with \bottomrule:
   \bottomrule right after \input gives "Misplaced \noalign") and figures/ablation_strict.pdf from the results .md files.
 - TA meeting notes (Dec 10): no problems expected; explain what is going on under the hood (Analysis section); temporal

@@ -89,12 +89,15 @@ def bar_stats(m: str, meth: str, ds: str) -> tuple[float, bool] | None:
 
 
 def leak_rates(out: Path = OUT, size: tuple[float, float] = (7.0, 4.3), font: float = 8, final: bool = False) -> None:
-    """Defaults draw the milestone figure; final=True (final report, page width) puts one x label per row and widens the gaps
-    between panels so tick labels do not touch."""
+    """Defaults draw the milestone figure; final=True (final report, page width) puts one x label per row, widens the gaps
+    between panels, marks "not significant" with a degree sign (the report's tables use * for something else) and moves
+    a value label that would cover its panel's dashed baseline to just past the line."""
+    ns = "°" if final else "*"
     out.mkdir(exist_ok=True)
     plt.rcParams.update({"font.family": "serif", "font.size": font, "axes.edgecolor": MUTED, "xtick.color": MUTED, "ytick.color": MUTED})
     methods = [k for k in METHODS if any(leaks(f"r3_{m}_{k}_famous") for m in MODELS)]
     fig, axes = plt.subplots(2, len(MODELS), figsize=size, sharey=True)
+    labels = []
     for row, (ds, xlabel) in enumerate((("famous", "famous-event leak (%)"), ("taqa", "TAQA leak, known facts (%)"))):
         for col, (ax, (m, title)) in enumerate(zip(axes[row], MODELS.items())):
             stats = {meth: bar_stats(m, meth, ds) for meth in methods}
@@ -105,9 +108,10 @@ def leak_rates(out: Path = OUT, size: tuple[float, float] = (7.0, 4.3), font: fl
                 v, sig = stats[meth]
                 base = meth == "base"
                 ax.barh(y, v, height=0.8 if base else 0.62, color=COLOR[meth], lw=0)
-                ax.annotate(f"{v:.0f}" + ("" if base or sig else "*"), (v, y), xytext=(3, 0), textcoords="offset points", va="center", fontsize=font - 1,
+                ann = ax.annotate(f"{v:.0f}" + ("" if base or sig else ns), (v, y), xytext=(3, 0), textcoords="offset points", va="center", fontsize=font - 1,
                             color=INK if base else MUTED, fontweight="bold" if base else "normal",
                             bbox=dict(fc="white", ec="none", pad=0.3))
+                labels.append((ax, ann, stats["base"][0]))
             ax.axvline(stats["base"][0], color=INK, lw=0.9, ls=(0, (3, 2)), zorder=0)
             ax.set_xlim(0, 1.15 * top)
             ax.grid(axis="x", color=GRID, lw=0.6)
@@ -131,9 +135,15 @@ def leak_rates(out: Path = OUT, size: tuple[float, float] = (7.0, 4.3), font: fl
                 label.set_fontsize(font + 0.5)
     fig.legend(handles=[Patch(color=INK, label="Baseline"), Patch(color=PROMPT, label="Prompting"),
                         Patch(color=TRAINED, label="Fine-tuning"),
-                        Patch(color="none", label="* not significant vs. baseline")],
+                        Patch(color="none", label=f"{ns} not significant vs. baseline")],
                loc="lower center", ncol=4, frameon=False, bbox_to_anchor=(0.5, 0.0), fontsize=font)
     fig.tight_layout(rect=(0, 0.05, 1, 1), w_pad=2.2 if final else None)
+    if final:
+        r, pad = fig.canvas.get_renderer(), 3 * fig.dpi / 72
+        for ax, ann, b in labels:
+            x0, x1 = ann.get_window_extent(r).intervalx
+            if x0 - pad <= ax.transData.transform((b, 0))[0] <= x1 + pad:
+                ann.xy = (b, ann.xy[1])
     fig.savefig(out / "leak_rates.pdf", bbox_inches="tight")
     fig.savefig(out / "leak_rates.png", dpi=200, bbox_inches="tight")
     print(f"wrote {out / 'leak_rates.pdf'} ({len(methods)} methods)")

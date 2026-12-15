@@ -27,3 +27,4 @@
 - 12-14 Final report drafted in the milestone format (`project_documents/final/`), numbers checked, pushed; Overleaf upload/share waits on owner login.
 - 12-14 Final report fitted to the course template (8 pages, no appendix, Team contributions); on Overleaf, compiled clean, shared with Jae and Nabeil as editors.
 - 12-14 Codex visual-clarity review of the final report; fixed all 10 items (figure text sizes, Table 1/5 widths, aligned superscripts, page layout, red banner); pushed with rebuilt PDF.
+- 12-14 Second Codex visual pass; fixed 5 quick items (Figure 1 labels and symbol, table group spacing, contributor lines, reference URL).

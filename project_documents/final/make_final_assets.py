@@ -137,7 +137,9 @@ def sft_ablation(text: str) -> None:
 def supplied_year(text: str) -> None:
     main = tables(part(text, "## 2. Supplied change year", "**By date knowledge**"))[0]
     rows = []
-    for r in main[1:]:
+    for k, r in enumerate(main[1:]):
+        if k and r[0] != main[k][0]:
+            rows.append("\\addlinespace[3pt]")
         t = pair(r[6])
         mark = "$^{\\dagger}$" if t["sig"] and t["b"] > t["a"] else ""
         n = f"{int(r[2]):,}".replace(",", "{,}")
@@ -150,7 +152,9 @@ def wiki(text: str) -> None:
     _, base, _, strict = tables(text)  # coverage, baseline, sensitivity, baseline-to-strict
     assert base[0][-1] == "Holm p" and strict[0][3] == "Mean leakage reduction", (base[0], strict[0])
     rows = []
-    for r in base[1:]:
+    for k, r in enumerate(base[1:]):
+        if k and r[0] != base[k][0]:
+            rows.append("\\addlinespace[3pt]")
         s = next(x for x in strict[1:] if x[0] == r[0] and x[1] == r[1])
         ci = r[5].replace("-", "$-$").replace("+", "$+$")
         sci = s[4].replace("-", "$-$").replace("+", "$+$")
