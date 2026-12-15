@@ -5,8 +5,8 @@ _Last updated: 2026-12-14 (final report on Overleaf, shared)_
 ### 12-14: final report (due Dec 17) on Overleaf, shared with the team
 - Overleaf project "COMS4705 Final Project Report" (6b208c2e0e24f506d7042b17), owner's account; Jae (jp4920@columbia.edu) and
   Nabeil (nk3309@columbia.edu) invited as editors (pending). Compiles with 0 errors/warnings: main text ends top of page 8,
-  Team contributions + references on pages 9-10. Overleaf still has 2 unused files (date_recall_table.tex,
-  diagnostic_probes.tex; not deleted, Overleaf calls it permanent). The owner's Overleaf login is in the "EDUARDO-DESKTOP" Chrome.
+  Team contributions + references on pages 9-10. The 2 unused appendix files were deleted in Overleaf
+  (owner's yes); Overleaf and GitHub hold the same files. The owner's Overleaf login is in the "EDUARDO-DESKTOP" Chrome.
 - Course template (Overleaf 6b1b5855bdc070e3f0983ac8, "COMS4705: Final Project Template (F2026)"): 6-8 pages excluding
   references, title/abstract/figures/tables count, strict (nothing graded past page 8), NO appendix, no page break after the
   abstract; sections Introduction, Related Works, body (you decide: approach, experiments, analysis), Conclusion; then
