@@ -60,7 +60,7 @@
 
 \projecttitle
   {Never Say Today What You Only Learned Tomorrow}
-  {look-ahead bias, temporal question answering, LoRA, preference optimization, GRPO, ablation}
+  {look-ahead bias, temporal question answering,\\ LoRA, preference optimization, GRPO, ablation}
   {Yenna Hwang}
   [] % Optional: collaborators at Columbia who are not COMS 4705 students. Leave empty if not applicable.
   [] % Optional: another class with which you are sharing this project. Leave empty if not applicable.
@@ -84,7 +84,7 @@
 }
 
 % Every number comes from a generated results file in the repository (perturbedmuffin/coms4705-lookahead-bias):
-% results/lookahead_round3.md (Table 1, Figure 1; via ../milestone/make_tables.py and make_figures.py), results/lookahead_errors.md,
+% results/lookahead_round3.md (Table 2, Figure 1; via ../milestone/make_tables.py and make_figures.py, laid out for this page by make_final_assets.py), results/lookahead_errors.md,
 % results/lookahead_followups.md, results/lookahead_final.md, results/lookahead_lr.md, results/lookahead_ablation.md and
 % results/wikipedia_popularity/report.md. Tables 3-6 and Figure 2 are written by make_final_assets.py in this folder.
 
@@ -145,19 +145,9 @@ Language models are increasingly used to reason about the past: to backtest fore
 \begin{figure}[!htb]
 \centering
 \includegraphics[width=\linewidth]{figures/leak_rates.pdf}
-\caption{Leak rate (\%) for each method; lower is better. The black bar and dashed line show the baseline. Blue: prompting. Orange: fine-tuning (4B/8B: average of three seeds). An asterisk marks a result that is not significantly different from the baseline. Top: famous events; bottom: TAQA facts the model knows.}
+\caption{Leak rate (\%) for each method; lower is better. The black bar and dashed line show the baseline; fine-tuned 4B/8B bars average three seeds. Top: famous events; bottom: TAQA facts the model knows.}
 \label{fig:ci}
 \end{figure}
-
-\begin{table}[!htb]
-\centering
-\footnotesize
-\setlength{\tabcolsep}{3.2pt}
-\resizebox{\linewidth}{!}{\input{table.tex}}
-\vspace{2pt}
-\caption{Leak rates and accuracy (\%). \textbf{Leak}: famous events in training years. \textbf{Held-out}: famous events in 2015 and 2020, which no method trained on. \textbf{Acc}: famous events answered correctly for year $Y$. \textbf{TAQA}: leaks on TAQA facts the model knows. Trained 4B and 8B rows average three seeds. $^{\times}$: fails the general-knowledge check (TriviaQA or NQ drops by more than 2 points). $^{*}$: passes only with loose answer matching. The 27B baseline fails because adding a date alone lowers its TriviaQA score.}
-\label{tab:main}
-\end{table}
 
 \paragraph{Experimental details.} Qwen3-4B/8B \cite{qwen3} run in bf16 and Qwen3.8-27B \cite{qwen38} in 4-bit; greedy decoding, thinking off, at most 32 new tokens (256 for timeline-first). Training settings and run times are in Table~\ref{tab:train}.
 
@@ -174,10 +164,22 @@ Run time, 4B/8B & 7--16 min & 7--16 min & 31--34 min \\
 Run time, 27B & 1--1.8 h & 1--1.8 h & -- \\
 \bottomrule
 \end{tabular}
+\vspace{6pt}
 \caption{Training settings. Shared by all methods: LoRA with rank 16, $\alpha=32$ and dropout 0.05 on all linear layers; one epoch with cosine decay; batch size 32 (8 for 27B DPO). We train three seeds for 4B/8B and one for 27B, which uses less data because of a time limit. Times are per run on one RTX 3090 Ti.}
 \label{tab:train}
 \end{table}
 
+\begin{table}[!htb]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\resizebox{\linewidth}{!}{\input{table.tex}}
+\vspace{2pt}
+\caption{Leak rates and accuracy (\%). \textbf{Leak}: famous events in training years. \textbf{Held-out}: famous events in 2015 and 2020, which no method trained on. \textbf{Acc}: famous events answered correctly for year $Y$. \textbf{TAQA}: leaks on TAQA facts the model knows. Trained 4B and 8B rows average three seeds. $^{\times}$: fails the general-knowledge check (TriviaQA or NQ drops by more than 2 points). $^{*}$: passes only with loose answer matching. The 27B baseline fails because adding a date alone lowers its TriviaQA score.}
+\label{tab:main}
+\end{table}
+
+\newpage
 \subsection{Main results}
 \begin{experimentitems}
 \item \textbf{Leaks are common and real} (Table~\ref{tab:main}, Figure~\ref{fig:ci}). Our base models leak on a third to a half of the TAQA facts they know. DatedGPT almost never leaks, so our scorer rarely reports false leaks.
@@ -226,6 +228,7 @@ Model & Prompt & \shortstack{Famous\\leak$\downarrow$} & \shortstack{TAQA\\leak$
 \label{tab:abl-strict}
 \end{table}
 
+\newpage
 \paragraph{SFT + replay: each data source fixes its own question set} (Table~\ref{tab:abl-sft}).
 \begin{experimentitems}
 \item \textbf{Training data.} Without the TAQA pairs, TAQA leaks go most of the way back to the baseline. Without the famous pairs, famous-event leaks in the training years go back to the baseline, and TAQA leaks also rise a little.
@@ -255,12 +258,12 @@ Variant (Qwen3-4B) & Train yrs & Held-out & Train yrs & Held-out & Famous & TAQA
 \begin{table}[!htb]
 \centering
 \footnotesize
-\setlength{\tabcolsep}{3.5pt}
+\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}llrrrrrr@{}}
 \toprule
  & & & \multicolumn{3}{c}{Baseline} & \multicolumn{2}{c}{Strict reduction} \\
 \cmidrule(lr){4-6} \cmidrule(lr){7-8}
-Model & Data & Matched pairs & Leak (\%) & Slope [95\% CI] & Holm $p$ & Slope [95\% CI] & Holm $p$ \\
+Model & Data & \shortstack{Matched\\pairs} & \shortstack{Leak\\(\%)} & Slope [95\% CI] & Holm $p$ & Slope [95\% CI] & Holm $p$ \\
 \midrule
 \input{tables/wiki.tex}
 \end{tabular}
@@ -311,7 +314,7 @@ Open models often answer questions about the past with facts from the future, ev
 
 \newpage
 
-\paragraph{Team contributions} \textcolor{red}{[Draft: each member, please check and edit your own sentence.]}
+\paragraph{Team contributions}
 \textbf{Eduardo Barrera} built the data pipeline, scorer, prompting and fine-tuning methods, ablations and evaluation, and drafted the report.
 \textbf{Jaehyung Park} mapped the test questions to Wikipedia articles, collected their pageviews and ran the article-traffic analysis (Section~\ref{sec:ablations}).
 \textbf{Nabeil Kizilbash} \textcolor{red}{[to fill in]}.

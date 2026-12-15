@@ -1,13 +1,15 @@
 """Tables and the ablation figure for the final report, read from the generated results files (no GPU, no hand-typed numbers).
 
 Inputs: results/lookahead_ablation.md (scripts/ablation_report.py), results/lookahead_final.md section 2 (scripts/final_report.py),
-results/wikipedia_popularity/report.md (scripts/wikipedia_popularity_report.py). The main table (table.tex) and Figure 1
-(figures/leak_rates.pdf) are the milestone's, from project_documents/milestone/make_tables.py and make_figures.py.
-Usage: uv run python project_documents/final/make_final_assets.py -> project_documents/final/{tables/*.tex, figures/ablation_strict.pdf}
+results/wikipedia_popularity/report.md (scripts/wikipedia_popularity_report.py). The main table (table.tex) is the milestone's
+(project_documents/milestone/make_tables.py) relabelled to fit the page, and Figure 1 (figures/leak_rates.pdf) is drawn by the
+milestone's make_figures.py at page width.
+Usage: uv run python project_documents/final/make_final_assets.py -> project_documents/final/{table.tex, tables/*.tex, figures/*.pdf}
 """
 from __future__ import annotations
 
 import re
+import sys
 from pathlib import Path
 
 import matplotlib
@@ -68,6 +70,25 @@ def signed(s: str) -> str:
     return f"$-${num(s) * -1:.1f}" if num(s) < 0 else f"{num(s):.1f}"
 
 
+def sup(v: float, mark: str) -> str:
+    """A table number with its superscript marks set in zero width, so the numbers in a column stay aligned."""
+    return f"{v:.1f}\\rlap{{{mark}}}" if mark else f"{v:.1f}"
+
+
+def main_table() -> None:
+    """The milestone's main table, relabelled to fit the page without shrinking: shorter method names, arrows under the
+    column names, and superscripts that do not shift the numbers."""
+    t = (HERE.parent / "milestone" / "table.tex").read_text()
+    for a, b in (("``As of'' prompt (baseline)", "``As of'' (baseline)"), ("Self-check (2 passes)", "Self-check"),
+                 ("GRPO pilot (TEMPO-style)", "GRPO pilot")):
+        assert a in t, a
+        t = t.replace(a, b)
+    t = re.sub(r"([A-Za-z-]+)\$\\(downarrow|uparrow)\$", r"\\shortstack{\1\\\\$\\\2$}", t)
+    t = re.sub(r"(\d)(\$\^\{[^}]*\}\$)", r"\1\\rlap{\2}", t)
+    (HERE / "table.tex").write_text(t)
+    print("wrote table.tex")
+
+
 def write(name: str, rows: list[str]) -> None:
     """Table body rows plus \\bottomrule: a \\bottomrule right after \\input in the .tex gives 'Misplaced \\noalign'."""
     TAB.mkdir(exist_ok=True)
@@ -85,7 +106,7 @@ def strict_ablation(text: str) -> dict:
         mark = lambda i: ("$^{\\dagger}$" if t and t[2 + i]["sig"] and t[2 + i]["b"] > t[2 + i]["a"] else "") + \
                          ("$^{\\circ}$" if t and not (t[i]["sig"] and t[i]["b"] < t[i]["a"]) else "")
         data[(m, p)] = (num(r[2]), num(r[4]))
-        rows.append(f"{m} & {PROMPTS[p]} & {num(r[2]):.1f}{mark(0)} & {num(r[4]):.1f}{mark(1)} & {num(r[3]):.1f} & {num(r[5]):.1f} & "
+        rows.append(f"{m} & {PROMPTS[p]} & {sup(num(r[2]), mark(0))} & {sup(num(r[4]), mark(1))} & {num(r[3]):.1f} & {num(r[5]):.1f} & "
                     f"{signed(r[6])} & {signed(r[7])} & {r[9]} \\\\" + ("\n\\midrule" if p == "cutoff one year later" and m == "4B" else ""))
     write("ablation_strict.tex", rows)
     return data
@@ -107,7 +128,7 @@ def sft_ablation(text: str) -> None:
         for j, col in enumerate((2, 3, 5, 6)):
             down, up = counts.get((v, j, "down"), 0), counts.get((v, j, "up"), 0)
             note = (f"$^{{{down}\\downarrow}}$" if down else "") + (f"$^{{{up}\\uparrow}}$" if up else "")
-            cells.append(f"{num(r[col]):.1f}{note}")
+            cells.append(sup(num(r[col]), note))
         guard = r[11].split(" ")[0] if r[11] != "-" else "--"
         rows.append(f"{SFT[v]} & " + " & ".join(cells) + f" & {num(r[4]):.1f} & {num(r[7]):.1f} & {guard} \\\\")
     write("ablation_sft.tex", rows)
@@ -121,7 +142,7 @@ def supplied_year(text: str) -> None:
         mark = "$^{\\dagger}$" if t["sig"] and t["b"] > t["a"] else ""
         n = f"{int(r[2]):,}".replace(",", "{,}")
         rows.append(f"{MODEL[r[0]]} & {'Famous' if r[1] == 'famous' else 'TAQA'} & {n} & {num(r[3]):.1f} & {num(r[4]):.1f} & "
-                    f"{num(r[5]):.1f}{mark} & {num(r[8]):.1f} & {num(r[9]):.1f} & {num(r[10]):.1f} \\\\")
+                    f"{sup(num(r[5]), mark)} & {num(r[8]):.1f} & {num(r[9]):.1f} & {num(r[10]):.1f} \\\\")
     write("supplied_year.tex", rows)
 
 
@@ -140,18 +161,19 @@ def wiki(text: str) -> None:
 
 def strict_figure(data: dict) -> None:
     plt.rcParams.update({"font.family": "serif", "font.size": 8, "axes.edgecolor": MUTED, "xtick.color": MUTED, "ytick.color": INK})
-    fig, axes = plt.subplots(1, 2, figsize=(6.6, 1.9), sharey=True)
-    labels = [v.replace("``", "“").replace("''", "”") for v in PROMPTS.values()]
+    fig, axes = plt.subplots(1, 2, figsize=(5.5, 2.1), sharey=True)
+    labels = [v.replace("``", '"').replace("''", '"') for v in PROMPTS.values()]
     for ax, (i, title) in zip(axes, ((0, "Famous events"), (1, "TAQA facts the model knows"))):
         for k, p in enumerate(PROMPTS):
             y = len(PROMPTS) - 1 - k
             xs = [data[(m, p)][i] for m in ("4B", "8B")]
             ax.plot(xs, [y, y], color=GRID, lw=1.6, zorder=1)
-            for x, (m, c) in zip(xs, (("4B", ORANGE), ("8B", BLUE))):
-                ax.scatter(x, y, s=22, color=c, zorder=2, edgecolor="white", linewidth=0.6, label=f"Qwen3-{m}" if k == 0 else None)
+            for x, (m, c, mk) in zip(xs, (("4B", ORANGE, "o"), ("8B", BLUE, "s"))):
+                ax.scatter(x, y, s=34, marker=mk, color=c, zorder=2, edgecolor="white", linewidth=0.6,
+                           label=f"Qwen3-{m}" if k == 0 else None)
         base = [data[(m, '"As of" (baseline)')][i] for m in ("4B", "8B")]
         for x, c in zip(base, (ORANGE, BLUE)):
-            ax.axvline(x, color=c, lw=0.7, ls=(0, (3, 2)), zorder=0, alpha=0.8)
+            ax.axvline(x, color=c, lw=1.0, ls=(0, (3, 2)), zorder=0)
         ax.set_yticks(range(len(PROMPTS)), labels[::-1])
         ax.set_xlim(*((0, 20) if i == 0 else (30, 60)))
         ax.set_xlabel("Leak rate (%), all test years", color=MUTED)
@@ -175,6 +197,10 @@ def main() -> None:
     supplied_year((R / "lookahead_final.md").read_text())
     wiki((R / "wikipedia_popularity" / "report.md").read_text())
     strict_figure(data)
+    main_table()
+    sys.path.insert(0, str(HERE.parent / "milestone"))
+    from make_figures import leak_rates
+    leak_rates(FIG, (5.5, 3.5), font=8, final=True)
 
 
 if __name__ == "__main__":

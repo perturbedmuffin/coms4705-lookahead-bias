@@ -26,3 +26,4 @@
 - 12-10 Merged Jae's PRs #3 (Wikipedia question mapping + pageview collector) and #4 (leakage vs article traffic; guide section) after reproducing their results.
 - 12-14 Final report drafted in the milestone format (`project_documents/final/`), numbers checked, pushed; Overleaf upload/share waits on owner login.
 - 12-14 Final report fitted to the course template (8 pages, no appendix, Team contributions); on Overleaf, compiled clean, shared with Jae and Nabeil as editors.
+- 12-14 Codex visual-clarity review of the final report; fixed all 10 items (figure text sizes, Table 1/5 widths, aligned superscripts, page layout, red banner); pushed with rebuilt PDF.

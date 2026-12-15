@@ -88,13 +88,15 @@ def bar_stats(m: str, meth: str, ds: str) -> tuple[float, bool] | None:
     return (float(np.mean(vals)), meth != "base" and all(sig)) if vals else None
 
 
-def leak_rates() -> None:
-    OUT.mkdir(exist_ok=True)
-    plt.rcParams.update({"font.family": "serif", "font.size": 8, "axes.edgecolor": MUTED, "xtick.color": MUTED, "ytick.color": MUTED})
+def leak_rates(out: Path = OUT, size: tuple[float, float] = (7.0, 4.3), font: float = 8, final: bool = False) -> None:
+    """Defaults draw the milestone figure; final=True (final report, page width) puts one x label per row and widens the gaps
+    between panels so tick labels do not touch."""
+    out.mkdir(exist_ok=True)
+    plt.rcParams.update({"font.family": "serif", "font.size": font, "axes.edgecolor": MUTED, "xtick.color": MUTED, "ytick.color": MUTED})
     methods = [k for k in METHODS if any(leaks(f"r3_{m}_{k}_famous") for m in MODELS)]
-    fig, axes = plt.subplots(2, len(MODELS), figsize=(7.0, 4.3), sharey=True)
+    fig, axes = plt.subplots(2, len(MODELS), figsize=size, sharey=True)
     for row, (ds, xlabel) in enumerate((("famous", "famous-event leak (%)"), ("taqa", "TAQA leak, known facts (%)"))):
-        for ax, (m, title) in zip(axes[row], MODELS.items()):
+        for col, (ax, (m, title)) in enumerate(zip(axes[row], MODELS.items())):
             stats = {meth: bar_stats(m, meth, ds) for meth in methods}
             top = max(v[0] for v in stats.values() if v)
             for y, meth in enumerate(methods):
@@ -103,7 +105,7 @@ def leak_rates() -> None:
                 v, sig = stats[meth]
                 base = meth == "base"
                 ax.barh(y, v, height=0.8 if base else 0.62, color=COLOR[meth], lw=0)
-                ax.annotate(f"{v:.0f}" + ("" if base or sig else "*"), (v, y), xytext=(3, 0), textcoords="offset points", va="center", fontsize=7,
+                ax.annotate(f"{v:.0f}" + ("" if base or sig else "*"), (v, y), xytext=(3, 0), textcoords="offset points", va="center", fontsize=font - 1,
                             color=INK if base else MUTED, fontweight="bold" if base else "normal",
                             bbox=dict(fc="white", ec="none", pad=0.3))
             ax.axvline(stats["base"][0], color=INK, lw=0.9, ls=(0, (3, 2)), zorder=0)
@@ -113,9 +115,10 @@ def leak_rates() -> None:
             for side in ("top", "right"):
                 ax.spines[side].set_visible(False)
             ax.tick_params(axis="y", length=0)
-            ax.set_xlabel(xlabel, color=MUTED)
+            if not final or col == 1:
+                ax.set_xlabel(xlabel, color=MUTED)
             if row == 0:
-                ax.set_title(title, fontsize=8.5, color=INK)
+                ax.set_title(title, fontsize=font + 0.5, color=INK)
     axes[0, 0].set_yticks(range(len(methods)))
     axes[0, 0].set_yticklabels([METHODS[k] for k in methods], color=INK)
     axes[0, 0].invert_yaxis()
@@ -125,15 +128,15 @@ def leak_rates() -> None:
             label.set_color(INK)
             if i == 0:
                 label.set_fontweight("bold")
-                label.set_fontsize(8.5)
+                label.set_fontsize(font + 0.5)
     fig.legend(handles=[Patch(color=INK, label="Baseline"), Patch(color=PROMPT, label="Prompting"),
                         Patch(color=TRAINED, label="Fine-tuning"),
                         Patch(color="none", label="* not significant vs. baseline")],
-               loc="lower center", ncol=4, frameon=False, bbox_to_anchor=(0.5, 0.0), fontsize=8)
-    fig.tight_layout(rect=(0, 0.05, 1, 1))
-    fig.savefig(OUT / "leak_rates.pdf", bbox_inches="tight")
-    fig.savefig(OUT / "leak_rates.png", dpi=200, bbox_inches="tight")
-    print(f"wrote {OUT / 'leak_rates.pdf'} ({len(methods)} methods)")
+               loc="lower center", ncol=4, frameon=False, bbox_to_anchor=(0.5, 0.0), fontsize=font)
+    fig.tight_layout(rect=(0, 0.05, 1, 1), w_pad=2.2 if final else None)
+    fig.savefig(out / "leak_rates.pdf", bbox_inches="tight")
+    fig.savefig(out / "leak_rates.png", dpi=200, bbox_inches="tight")
+    print(f"wrote {out / 'leak_rates.pdf'} ({len(methods)} methods)")
 
 
 if __name__ == "__main__":

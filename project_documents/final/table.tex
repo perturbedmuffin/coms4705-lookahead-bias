@@ -2,16 +2,16 @@
 \toprule
  & \multicolumn{4}{c}{Qwen3-4B} & \multicolumn{4}{c}{Qwen3-8B} & \multicolumn{4}{c}{Qwen3.8-27B (4-bit)} \\
 \cmidrule(lr){2-5} \cmidrule(lr){6-9} \cmidrule(lr){10-13}
-Method & Leak$\downarrow$ & Held-out$\downarrow$ & Acc$\uparrow$ & TAQA$\downarrow$ & Leak$\downarrow$ & Held-out$\downarrow$ & Acc$\uparrow$ & TAQA$\downarrow$ & Leak$\downarrow$ & Held-out$\downarrow$ & Acc$\uparrow$ & TAQA$\downarrow$ \\
+Method & \shortstack{Leak\\$\downarrow$} & \shortstack{Held-out\\$\downarrow$} & \shortstack{Acc\\$\uparrow$} & \shortstack{TAQA\\$\downarrow$} & \shortstack{Leak\\$\downarrow$} & \shortstack{Held-out\\$\downarrow$} & \shortstack{Acc\\$\uparrow$} & \shortstack{TAQA\\$\downarrow$} & \shortstack{Leak\\$\downarrow$} & \shortstack{Held-out\\$\downarrow$} & \shortstack{Acc\\$\uparrow$} & \shortstack{TAQA\\$\downarrow$} \\
 \midrule
-``As of'' prompt (baseline) & 19.4 & 13.8 & 37.4 & 49.0 & 12.8 & 8.5 & 53.7 & 51.7 & 9.4 & 7.4 & 72.0$^{\times}$ & 34.0 \\
-Strict instruction & 11.1 & 5.3 & 39.6$^{*}$ & 42.0 & 7.1 & 2.1 & 49.4 & 39.5 & 7.1 & 7.4 & 71.0$^{\times}$ & 32.9 \\
-3-shot demos & 17.7 & 11.7 & 35.4$^{*}$ & 37.0 & 14.5 & 11.7 & 54.5$^{\times}$ & 44.4 & 10.0 & 7.4 & 70.4$^{\times}$ & 33.4 \\
-Self-check (2 passes) & 14.6 & 10.6 & 37.5 & 46.3 & 13.2 & 9.6 & 54.1 & 51.7 & 6.7 & 6.4 & 71.5$^{\times}$ & 31.2 \\
-Timeline-first & 20.8 & 14.9 & 25.5$^{*}$ & 25.9 & 9.9 & 9.6 & 34.2$^{\times}$ & 30.7 & 6.5 & 4.3 & 72.7$^{*}$ & 20.7 \\
+``As of'' (baseline) & 19.4 & 13.8 & 37.4 & 49.0 & 12.8 & 8.5 & 53.7 & 51.7 & 9.4 & 7.4 & 72.0\rlap{$^{\times}$} & 34.0 \\
+Strict instruction & 11.1 & 5.3 & 39.6\rlap{$^{*}$} & 42.0 & 7.1 & 2.1 & 49.4 & 39.5 & 7.1 & 7.4 & 71.0\rlap{$^{\times}$} & 32.9 \\
+3-shot demos & 17.7 & 11.7 & 35.4\rlap{$^{*}$} & 37.0 & 14.5 & 11.7 & 54.5\rlap{$^{\times}$} & 44.4 & 10.0 & 7.4 & 70.4\rlap{$^{\times}$} & 33.4 \\
+Self-check & 14.6 & 10.6 & 37.5 & 46.3 & 13.2 & 9.6 & 54.1 & 51.7 & 6.7 & 6.4 & 71.5\rlap{$^{\times}$} & 31.2 \\
+Timeline-first & 20.8 & 14.9 & 25.5\rlap{$^{*}$} & 25.9 & 9.9 & 9.6 & 34.2\rlap{$^{\times}$} & 30.7 & 6.5 & 4.3 & 72.7\rlap{$^{*}$} & 20.7 \\
 \midrule
 LoRA SFT + replay & 16.6 & 9.6 & 39.4 & 39.5 & 11.9 & 4.3 & 55.3 & 37.2 & 7.3 & 5.3 & 72.9 & 33.5 \\
-Year-swapped DPO & 14.4 & 11.7 & 31.4 & 37.5 & 12.2 & 6.4 & 49.9$^{\times}$ & 31.4 & 7.1 & 4.3 & 72.5$^{*}$ & 22.5 \\
-GRPO pilot (TEMPO-style) & 15.9 & 8.9 & 39.5 & 44.7 & -- & -- & -- & -- & -- & -- & -- & -- \\
+Year-swapped DPO & 14.4 & 11.7 & 31.4 & 37.5 & 12.2 & 6.4 & 49.9\rlap{$^{\times}$} & 31.4 & 7.1 & 4.3 & 72.5\rlap{$^{*}$} & 22.5 \\
+GRPO pilot & 15.9 & 8.9 & 39.5 & 44.7 & -- & -- & -- & -- & -- & -- & -- & -- \\
 \bottomrule
 \end{tabular}

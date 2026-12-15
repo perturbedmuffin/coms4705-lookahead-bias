@@ -19,6 +19,15 @@ _Last updated: 2026-12-14 (final report on Overleaf, shared)_
   sections on new pages when possible. Done: \newpage before Experiments, Ablations, Analysis, Limitations (not Intro:
   template forbids a break after the abstract; Related Works/Approach would push past 8 pages); all floats [!htb] so the
   headings sit at page tops. Main text ends page 8 (~40% down); 10 pages total. final_report.pdf in the repo = this build.
+- 12-14 (evening): Codex CLI (WSL, ~/.nvm/versions/node/v22.17.0/bin/codex, `codex exec -s read-only -i page*.png`)
+  reviewed the PDF for visual clarity only; all 10 fixes applied. Figure 1 now drawn at page width by
+  make_final_assets.py via milestone make_figures.leak_rates(out, size, font, final=True) (defaults still give the
+  identical milestone figure). final/table.tex is now GENERATED from milestone/table.tex (shorter method names, arrows
+  under headers, \rlap superscripts). Generated superscripts use sup() -> \rlap so numbers stay aligned. Floats:
+  training table is Table 1 (page 3), main table is Table 2 (page 4); \newpage before 4.1 and before the SFT ablation
+  paragraph. NeurIPS style sets abovecaptionskip=0 for tables, so below-table captions need an explicit \vspace.
+  Red draft banner removed; Nabeil's contribution is still a red [to fill in] (no info in git history).
+  Gotcha: parallel Edit-tool calls on one WSL file collide (EPERM rename); edit serially or via WSL python.
 - `make_final_assets.py` writes tables/{ablation_strict,ablation_sft,supplied_year,wiki}.tex (each ends with \bottomrule:
   \bottomrule right after \input gives "Misplaced \noalign") and figures/ablation_strict.pdf from the results .md files.
 - TA meeting notes (Dec 10): no problems expected; explain what is going on under the hood (Analysis section); temporal
