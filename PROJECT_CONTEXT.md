@@ -15,6 +15,10 @@ _Last updated: 2026-12-14 (final report on Overleaf, shared)_
 - `project_documents/final/final_report.tex` follows it (subtitle "Columbia COMS 4705 Final Project"); floats sit in the text;
   milestone date-recall table dropped (no appendix). Team contributions is a red-marked draft: Nabeil's sentence is a
   placeholder, each member should edit theirs. GitHub copy = Overleaf copy as of 12-14; copy later Overleaf edits back.
+- 12-14 later: owner asked for milestone-style wording (plain, few numbers in paragraphs; numbers stay in tables) and
+  sections on new pages when possible. Done: \newpage before Experiments, Ablations, Analysis, Limitations (not Intro:
+  template forbids a break after the abstract; Related Works/Approach would push past 8 pages); all floats [!htb] so the
+  headings sit at page tops. Main text ends page 8 (~40% down); 10 pages total. final_report.pdf in the repo = this build.
 - `make_final_assets.py` writes tables/{ablation_strict,ablation_sft,supplied_year,wiki}.tex (each ends with \bottomrule:
   \bottomrule right after \input gives "Misplaced \noalign") and figures/ablation_strict.pdf from the results .md files.
 - TA meeting notes (Dec 10): no problems expected; explain what is going on under the hood (Analysis section); temporal
