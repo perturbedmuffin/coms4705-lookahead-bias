@@ -1,7 +1,22 @@
 # Project Context
-_Last updated: 2026-12-10 (Jae's Wikipedia traffic PRs merged)_
+_Last updated: 2026-12-14 (final report drafted)_
 
 ## What We're Working On
+### 12-14: final report (due Dec 17) drafted and pushed
+- `project_documents/final/final_report.tex`: same NeurIPS-2019 course format as the milestone (subtitle "Final Project
+  Report"); sections Intro, Related Work, Approach (+ Ablations paragraph), Experiments (main results + milestone follow-ups),
+  Ablations (strict, SFT data, Wikipedia traffic), Analysis "what explains the results" (TA ask), Limitations/Future Work
+  (Qwen4 35B only as future work, per the TA), Conclusion; tables/figures after the text; appendix = milestone date-recall table.
+- `make_final_assets.py` writes tables/{ablation_strict,ablation_sft,supplied_year,wiki}.tex and figures/ablation_strict.pdf
+  from the results .md files; table.tex, leak_rates.pdf, date_recall_table.tex, neurips_2019.sty, references.bib copied
+  from the milestone. Every number in the text checked against results files. Uses natbib \citet -> unsrtnat.
+- Body is ~4.6 pages by the milestone's estimate script; no TeX in WSL, so it is not compiled yet.
+- Blocked: Overleaf needs the owner to log in in Chrome (never enter passwords). Then read the final template project
+  6b1b5855bdc070e3f0983ac8 (page limit, required sections), upload/compile, fix, share with Jae (jp4920@columbia.edu) and
+  Nabeil (nk3309@columbia.edu) as editors, push any fixes.
+- TA meeting notes (Dec 10): no problems expected; explain what is going on under the hood; temporal ablation most impactful,
+  Wikipedia ablation for extra credit; no further work; Qwen4 35B optional (not run).
+
 ### 12-10: Jae's Wikipedia traffic analysis merged (PRs #3, #4; extra work the TA asked for)
 - #3 `experiments/wikipedia_pageviews/`: question-to-article mapping (19,654 rows), pageview collector, methodology README.
 - #4 `scripts/wikipedia_popularity_report.py` -> `results/wikipedia_popularity/` (report.md, slopes CSVs, summary.json) from the
@@ -9,7 +24,7 @@ _Last updated: 2026-12-10 (Jae's Wikipedia traffic PRs merged)_
   build_guide.py. Finding: within baseline-known TAQA, more-viewed articles leak less (all 3 models, Holm-significant);
   Famous and strict-reduction slopes not significant. Association with recent attention, not historical popularity.
 - Checked before merging: trial merge reproduced every number within 1e-9 (report.md byte-identical); guide rebuild differs only
-  in its commit stamp. Merged with merge commits 9c3e356 (#3) and a321d5a (#4); branches kept.
+  in its commit stamp. Merged with merge commits 9c3e356 (#3) and a321d5a (#4); both branches deleted afterwards (owner's yes).
 - claude.ai artifact NOT yet republished with Jae's section (public page; owner to decide).
 
 ### 12-09/10: ablations of the two best methods DONE (TA feedback; meeting Thu Dec 10, office hours 3-5 PM)
