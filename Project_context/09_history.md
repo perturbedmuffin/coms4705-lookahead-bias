@@ -28,3 +28,4 @@
 - 12-14 Final report fitted to the course template (8 pages, no appendix, Team contributions); on Overleaf, compiled clean, shared with Jae and Nabeil as editors.
 - 12-14 Codex visual-clarity review of the final report; fixed all 10 items (figure text sizes, Table 1/5 widths, aligned superscripts, page layout, red banner); pushed with rebuilt PDF.
 - 12-14 Second Codex visual pass; fixed 5 quick items (Figure 1 labels and symbol, table group spacing, contributor lines, reference URL).
+- 12-14 Rewrote slogan-style headings and sentences in the final report in plain wording (owner request).
