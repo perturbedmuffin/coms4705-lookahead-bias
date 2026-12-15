@@ -32,7 +32,7 @@
   \title{%
     #1\\[0.7em]
     {\normalsize\normalfont
-      Columbia COMS 4705 Final Project Report
+      Columbia COMS 4705 Final Project
     }\\[0.8em]
     \parbox{0.95\textwidth}{%
       \normalfont\small\centering
@@ -108,7 +108,7 @@ Language models are increasingly used to reason about the past: to backtest fore
 \item Analyses of why leaks happen: whether supplying the change year helps, what removed leaks turn into, and which leaks are hardest.
 \end{experimentitems}
 
-\section{Related Work}
+\section{Related Works}
 
 \textbf{Temporal alignment.} Set the Clock \cite{zhao2024setclock} introduced TAQA and showed that pretrained models default to an internal ``current'' year and can be aligned to a target year. We use TAQA's yearly answers to define leaks at many past dates. \textbf{Prompted cutoffs.} \citet{gao2025rewind} test whether prompts that state a knowledge cutoff make models forget later facts, and \citet{ding2026tcft} train models to critique answers that rely on information unavailable at the time. Our strict instruction is a prompted cutoff, and our ablations test which of its parts matter. \textbf{Look-ahead bias in backtesting.} DatedGPT \cite{yan2026datedgpt} avoids leaks by time-aware pretraining; we use it as a no-leak reference. TEMPO \cite{zhang2026tempo} uses mode-separated policy optimization for trustworthy LLM backtesting and inspired our GRPO reward. HindsightBench \cite{jia2026hindsight} audits implicit hindsight in decision tasks; we focus on explicit factual leaks. \textbf{Methods.} We build on step-back prompting \cite{zheng2024stepback}, context distillation for replay \cite{snell2022context}, LoRA \cite{hu2022lora}, DPO \cite{rafailov2023dpo} and GRPO \cite{shao2024deepseekmath}.
 
@@ -141,62 +141,6 @@ Language models are increasingly used to reason about the past: to backtest fore
 
 \paragraph{Evaluation method.} We report the leak rate and year-$Y$ accuracy on all famous test pairs and on the TAQA \emph{known pairs}: those where the base model gives the later answer when asked without a date. A recent-date control and undated questions check that a method does not simply prefer older answers. Exact McNemar tests \cite{mcnemar1947} compare two methods on the same pairs; for trained methods we test every seed. A label spot-check found few errors.
 
-\paragraph{Experimental details.} Qwen3-4B/8B \cite{qwen3} run in bf16 and Qwen3.8-27B \cite{qwen38} in 4-bit; greedy decoding, thinking off, at most 32 new tokens (256 for timeline-first). Training settings and run times are in Table~\ref{tab:train}.
-
-\subsection{Main results}
-\begin{experimentitems}
-\item \textbf{Leaks are common and real} (Table~\ref{tab:main}, Figure~\ref{fig:ci}). Our base models leak on a third to a half of the TAQA facts they know. DatedGPT is almost never flagged (under 1\%), so our scorer rarely reports false leaks.
-\item \textbf{One sentence works best on famous events.} Strict more than halves held-out famous leaks for 4B and 8B ($p<0.05$), though 8B loses some accuracy, and on famous events it beats every trained method for both models. It does not lower 27B's held-out famous leaks.
-\item \textbf{Fine-tuning helps on TAQA, but not enough.} SFT and DPO cut TAQA leaks in every 4B/8B seed, including held-out years ($p<0.001$). SFT keeps accuracy and passes the guardrails; DPO cuts more leaks but lowers famous-event accuracy. The GRPO pilot gives small, steady gains at no cost to accuracy. Timeline-first cuts many TAQA leaks but loses much accuracy on 4B and 8B. On 27B, strict and SFT no longer cut TAQA leaks, while DPO and timeline-first still do.
-\end{experimentitems}
-
-\subsection{Follow-up experiments promised in the milestone}
-\begin{experimentitems}
-\item \textbf{GRPO study} (4B, three seeds each). Removing mode separation, a graded reward (leak $<$ wrong $<$ abstain $<$ correct) and a second epoch all cut leaks and pass the guardrails, but none beats the pilot beyond seed noise. The graded reward leads to some abstentions in two of three seeds, and the second epoch fits the training prompts (year-$Y$ answers on training prompts rise from about 47\% to 59\%) with no test gain.
-\item \textbf{Combining methods.} Adding the strict instruction to a trained adapter lowers leaks further in 40 of 60 paired tests against the same adapter without it, and never raises them significantly.
-\item \textbf{Robustness.} SFT's leak rates are flat across a tenfold range of learning rates. For DPO, a higher rate removes more leaks but turns answers into wrong ones (across a tenfold range, famous ``other'' answers rise from 25\% to 52\%). Base runs on a second inference backend match, and requiring exact-match guardrails changes a few verdicts (the $^{*}$ in Table~\ref{tab:main}).
-\item \textbf{Wording.} Rewording the date changes leak rates a lot: ``In December $Y$, \ldots'' raises leaks in 16 of 21 paired tests against ``As of December $Y$'', while ``The date is December 31, $Y$.'' lowers them in 11 of 21.
-\end{experimentitems}
-
-\section{Ablations}
-
-\paragraph{Strict instruction: the date in the question does the work} (Figure~\ref{fig:ablation}, Table~\ref{tab:abl-strict}).
-\begin{experimentitems}
-\item \textbf{Without ``As of December $Y$''}, the instruction alone has no effect: leaks are no lower than the baseline for either model or dataset, and significantly higher than with the full strict prompt.
-\item \textbf{Without the year in the instruction} (``Use only information available at that date''), leaks still fall below the baseline in 3 of 4 cases, but stay significantly above the full strict prompt in all 4.
-\item \textbf{Moving the cutoff a year earlier or later changes little}: TAQA leaks equal the strict prompt's in all 4 cases, and famous-event leaks rise in 2 of 4, by at most 4 points. Even a cutoff that, read literally, allows next year's answers keeps leaks low. The models do not apply the cutoff as a rule; the sentence works as a reminder to respect the question's date.
-\end{experimentitems}
-
-\paragraph{SFT + replay: each data source fixes its own question set} (Table~\ref{tab:abl-sft}).
-\begin{experimentitems}
-\item \textbf{Training data.} Without the TAQA pairs, TAQA leaks go most of the way back to the baseline (significant in all three seeds, in training and held-out years). Without the famous pairs, famous-event leaks in the training years return to the baseline (two of three seeds), and TAQA leaks also rise a little.
-\item \textbf{The known-only filter is not needed.} Random TAQA pairs cut TAQA leaks further (39.7\% to 33.1\% in training years, all seeds), without raising famous-event leaks or hurting the guardrails. But most of the extra removed leaks become other wrong answers rather than correct ones.
-\item \textbf{Replay is not needed at this scale.} Without it every seed still passes the guardrails and leaks barely change.
-\end{experimentitems}
-
-\paragraph{Article attention: popular topics leak less} (Table~\ref{tab:wiki}). We matched 1,862 of 1,870 test questions to an article. On the TAQA facts each model knows, leaks fall by 7.8, 9.6 and 16.8 points per tenfold increase in views for 4B, 8B and 27B, all significant after Holm correction. Famous-event intervals include zero, and on a random TAQA sample that is not restricted to known facts the 4B and 8B slopes are near zero, so selection into the known pool matters. Strict's leak reduction does not vary significantly with traffic. Traffic from 2026 measures recent attention, not popularity at the cutoff.
-
-\section{Analysis: what explains the results?}
-
-\paragraph{Leaks are not mainly a knowledge gap} (Table~\ref{tab:supplied}). Asked without a date when an answer started, the models are often wrong about the exact year (4B and 8B: 33--46\% exact on famous events, 7--9\% on TAQA), but their judgment of whether it started after $Y$ agrees across two probe wordings on 89--94\% of known pairs. To test whether missing date knowledge causes leaks, we put a note before the dated question. A control note only names the later answer; the real note also gives the year it started. Naming the answer sharply raises leaks (4B TAQA: 49\% to 93\%), so the model grabs the name it was shown. Adding the start year brings leaks back down, but never significantly below the baseline: equal for 4B famous and significantly above for the other five cases, with lower year-$Y$ accuracy in all six. And the year helps \emph{more} where the model already places the answer after $Y$ (5 of 6 cases). Supplying the date does not fix leaks, so the models do not use the date knowledge they have. This also explains why our milestone hypothesis, that strict helps most when the model knows the change date, was not confirmed (Appendix Table~\ref{tab:diagnostic-probes}).
-
-\paragraph{The date is a cue, not a constraint.} Three results point the same way. The strict instruction works only when the question itself carries the date, and its cutoff year can be wrong by a year with little effect (Section~5). Small rewordings of the date change leak rates significantly. And strict cuts leaks to answers that started within two years after $Y$ by relatively more than leaks to answers that started later, in all 6 model--dataset cells: a reminder helps most near the boundary, where the model's retrieval is closest to the right answer. Older cutoffs also leak more (4B famous: 26.8\% for 2005--09 vs 12.0\% for 2016--19), consistent with a pull toward recent answers that grows with distance.
-
-\paragraph{Training suppresses the later answer more than it recovers the earlier one.} When a method removes a leak, the new answer is correct only 13.4\% of the time on TAQA (38.5\% on famous events); 65.9\% become other wrong answers. The same pattern appears in the levers that remove the most leaks: DPO at a higher learning rate, random training pairs instead of known-only pairs, and timeline-first. Each training source also fixes only its own question set, so the adapters learn to avoid specific later answers in a familiar format rather than a general rule about dates.
-
-\paragraph{Attention and dated records.} One explanation for the traffic result is that widely followed topics generate more dated records of each change (announcements, tenure lists), so pretraining text pairs the earlier answer with its date more often. For niche topics, text mostly repeats the current answer, and that association persists even when the prompt names an earlier year. We have not measured training exposure, so this remains a hypothesis.
-
-\paragraph{Putting it together.} The evidence fits a retrieval account: asked about the past, the model retrieves the answer most strongly associated with the question, which is usually the latest and most repeated one, and treats the date as one weak cue among many. Prompts that make the date more salient help, especially near the boundary; training against later answers suppresses them but cannot supply the earlier answer the model does not retrieve. Fixing leaks therefore needs either stronger use of the date, as in our strict and DPO results, or access to dated sources, as in DatedGPT's time-aware pretraining.
-
-\section{Limitations and Future Work}
-Our analyses are behavioral: we did not probe internal representations, so the retrieval account is an interpretation of outputs, not a mechanism we observed. A direct test would compare how often pretraining text dates the earlier answer, or patch the date tokens' activations. We tested one model family; a newer and larger model such as Qwen4 (35B) is a natural next step. The 27B model runs in 4-bit with one training seed, ablations of fine-tuning cover only 4B, and each prompt is one greedy run (although every comparison is paired). Our guardrails use local string matching, so SimpleQA is approximate. Finally, article traffic is measured in 2026, long after our cutoffs.
-
-\paragraph{Changes since the milestone.} We ran the promised GRPO study, supplied-change-year test, probe validation and exact-match guardrails, and added a learning-rate check, a backend control, the ablations requested in the milestone feedback and the Wikipedia attention analysis. The date-recall hypothesis from the milestone was not confirmed and is reported in the appendix.
-
-\section{Conclusion}
-Open models often answer questions about the past with facts from the future, even facts whose dates they know. A single sentence that makes the date salient is the most effective fix for well-known events, and fine-tuning reliably reduces leaks on obscure facts, but no method halves leaks without cost. Our ablations show why: the models do not reason with the date as a rule; they retrieve the most salient answer and use the date as a hint.
-
-\clearpage
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/leak_rates.pdf}
@@ -214,7 +158,9 @@ Open models often answer questions about the past with facts from the future, ev
 \label{tab:main}
 \end{table}
 
-\begin{table}[b]
+\paragraph{Experimental details.} Qwen3-4B/8B \cite{qwen3} run in bf16 and Qwen3.8-27B \cite{qwen38} in 4-bit; greedy decoding, thinking off, at most 32 new tokens (256 for timeline-first). Training settings and run times are in Table~\ref{tab:train}.
+
+\begin{table}[t]
 \centering
 \footnotesize
 \begin{tabular}{@{}lccc@{}}
@@ -231,7 +177,31 @@ Run time, 27B & 1--1.8 h & 1--1.8 h & -- \\
 \label{tab:train}
 \end{table}
 
-\clearpage
+\subsection{Main results}
+\begin{experimentitems}
+\item \textbf{Leaks are common and real} (Table~\ref{tab:main}, Figure~\ref{fig:ci}). Our base models leak on a third to a half of the TAQA facts they know. DatedGPT is almost never flagged (under 1\%), so our scorer rarely reports false leaks.
+\item \textbf{One sentence works best on famous events.} Strict more than halves held-out famous leaks for 4B and 8B ($p<0.05$), though 8B loses some accuracy, and on famous events it beats every trained method for both models. It does not lower 27B's held-out famous leaks.
+\item \textbf{Fine-tuning helps on TAQA, but not enough.} SFT and DPO cut TAQA leaks in every 4B/8B seed, including held-out years ($p<0.001$). SFT keeps accuracy and passes the guardrails; DPO cuts more leaks but lowers famous-event accuracy. The GRPO pilot gives small, steady gains at no cost to accuracy. Timeline-first cuts many TAQA leaks but loses much accuracy on 4B and 8B. On 27B, strict and SFT no longer cut TAQA leaks, while DPO and timeline-first still do.
+\end{experimentitems}
+
+\subsection{Follow-up experiments promised in the milestone}
+\begin{experimentitems}
+\item \textbf{GRPO study} (4B, three seeds each). Removing mode separation, a graded reward (leak $<$ wrong $<$ abstain $<$ correct) and a second epoch all cut leaks and pass the guardrails, but none beats the pilot beyond seed noise. The graded reward leads to some abstentions in two of three seeds, and the second epoch fits the training prompts (year-$Y$ answers on training prompts rise from about 47\% to 59\%) with no test gain.
+\item \textbf{Combining methods.} Adding the strict instruction to a trained adapter lowers leaks further in 40 of 60 paired tests against the same adapter without it, and never raises them significantly.
+\item \textbf{Robustness.} SFT's leak rates are flat across a tenfold range of learning rates. For DPO, a higher rate removes more leaks but turns answers into wrong ones (across a tenfold range, famous ``other'' answers rise from 25\% to 52\%). Base runs on a second inference backend match, and requiring exact-match guardrails changes a few verdicts (the $^{*}$ in Table~\ref{tab:main}).
+\item \textbf{Wording.} Rewording the date changes leak rates a lot: ``In December $Y$, \ldots'' raises leaks in 16 of 21 paired tests against ``As of December $Y$'', while ``The date is December 31, $Y$.'' lowers them in 11 of 21.
+\end{experimentitems}
+
+\section{Ablations}
+\label{sec:ablations}
+
+\paragraph{Strict instruction: the date in the question does the work} (Figure~\ref{fig:ablation}, Table~\ref{tab:abl-strict}).
+\begin{experimentitems}
+\item \textbf{Without ``As of December $Y$''}, the instruction alone has no effect: leaks are no lower than the baseline for either model or dataset, and significantly higher than with the full strict prompt.
+\item \textbf{Without the year in the instruction} (``Use only information available at that date''), leaks still fall below the baseline in 3 of 4 cases, but stay significantly above the full strict prompt in all 4.
+\item \textbf{Moving the cutoff a year earlier or later changes little}: TAQA leaks equal the strict prompt's in all 4 cases, and famous-event leaks rise in 2 of 4, by at most 4 points. Even a cutoff that, read literally, allows next year's answers keeps leaks low. The models do not apply the cutoff as a rule; the sentence works as a reminder to respect the question's date.
+\end{experimentitems}
+
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/ablation_strict.pdf}
@@ -248,12 +218,18 @@ Run time, 27B & 1--1.8 h & 1--1.8 h & -- \\
 Model & Prompt & \shortstack{Famous\\leak$\downarrow$} & \shortstack{TAQA\\leak$\downarrow$} & \shortstack{Famous\\acc$\uparrow$} & \shortstack{TAQA\\acc$\uparrow$} & TriviaQA & NQ & Guardrail \\
 \midrule
 \input{tables/ablation_strict.tex}
-\bottomrule
 \end{tabular}
 \vspace{2pt}
 \caption{Strict-instruction ablation (\%; all test years). TriviaQA and NQ: change in points vs plain questions. $^{\dagger}$: significantly more leaks than the full strict prompt; $^{\circ}$: not significantly fewer leaks than the baseline (exact McNemar, $p<0.05$). yes*: passes only with loose answer matching.}
 \label{tab:abl-strict}
 \end{table}
+
+\paragraph{SFT + replay: each data source fixes its own question set} (Table~\ref{tab:abl-sft}).
+\begin{experimentitems}
+\item \textbf{Training data.} Without the TAQA pairs, TAQA leaks go most of the way back to the baseline (significant in all three seeds, in training and held-out years). Without the famous pairs, famous-event leaks in the training years return to the baseline (two of three seeds), and TAQA leaks also rise a little.
+\item \textbf{The known-only filter is not needed.} Random TAQA pairs cut TAQA leaks further (39.7\% to 33.1\% in training years, all seeds), without raising famous-event leaks or hurting the guardrails. But most of the extra removed leaks become other wrong answers rather than correct ones.
+\item \textbf{Replay is not needed at this scale.} Without it every seed still passes the guardrails and leaks barely change.
+\end{experimentitems}
 
 \begin{table}[t]
 \centering
@@ -266,30 +242,13 @@ Model & Prompt & \shortstack{Famous\\leak$\downarrow$} & \shortstack{TAQA\\leak$
 Variant (Qwen3-4B) & Train yrs & Held-out & Train yrs & Held-out & Famous & TAQA & Guardrail \\
 \midrule
 \input{tables/ablation_sft.tex}
-\bottomrule
 \end{tabular}
 \vspace{2pt}
 \caption{SFT + replay ablation (\%; mean of three seeds). Each variant changes one part of SFT + replay. Superscripts: number of seeds in which the variant has significantly fewer ($\downarrow$) or more ($\uparrow$) leaks than SFT + replay trained with the same seed. Guardrail: seeds that pass.}
 \label{tab:abl-sft}
 \end{table}
 
-\begin{table}[t]
-\centering
-\footnotesize
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{@{}llrrrrrrr@{}}
-\toprule
- & & & \multicolumn{3}{c}{Leak$\downarrow$} & \multicolumn{3}{c}{Year-$Y$ accuracy$\uparrow$} \\
-\cmidrule(lr){4-6} \cmidrule(lr){7-9}
-Model & Data & Pairs & Base & Name only & Start year & Base & Name only & Start year \\
-\midrule
-\input{tables/supplied_year.tex}
-\bottomrule
-\end{tabular}
-\vspace{2pt}
-\caption{Supplied change year, on each model's known pairs (\%). \textbf{Name only}: a note before the question names the later answer the model gives without a date. \textbf{Start year}: the note also says the year that answer started. $^{\dagger}$: significantly more leaks than the baseline (exact McNemar, $p<0.05$); no case is significantly below it.}
-\label{tab:supplied}
-\end{table}
+\paragraph{Article attention: popular topics leak less} (Table~\ref{tab:wiki}). We matched 1,862 of 1,870 test questions to an article. On the TAQA facts each model knows, leaks fall by 7.8, 9.6 and 16.8 points per tenfold increase in views for 4B, 8B and 27B, all significant after Holm correction. Famous-event intervals include zero, and on a random TAQA sample that is not restricted to known facts the 4B and 8B slopes are near zero, so selection into the known pool matters. Strict's leak reduction does not vary significantly with traffic. Traffic from 2026 measures recent attention, not popularity at the cutoff.
 
 \begin{table}[t]
 \centering
@@ -302,19 +261,57 @@ Model & Data & Pairs & Base & Name only & Start year & Base & Name only & Start 
 Model & Data & Matched pairs & Leak (\%) & Slope [95\% CI] & Holm $p$ & Slope [95\% CI] & Holm $p$ \\
 \midrule
 \input{tables/wiki.tex}
-\bottomrule
 \end{tabular}
 \vspace{2pt}
 \caption{Leaks and Wikipedia article traffic (November 2026 views). Slope: change in leak rate (points) per tenfold increase in views plus one, with one intercept per cutoff year and article-clustered 95\% intervals. Strict reduction: the same regression on the baseline-minus-strict leak indicator; positive means strict helps more for popular articles.}
 \label{tab:wiki}
 \end{table}
 
-\clearpage
-\appendix
-\section{Milestone date-recall analysis}
-\input{date_recall_table.tex}
+\section{Analysis: what explains the results?}
+\label{sec:analysis}
 
-\clearpage
+\paragraph{Leaks are not mainly a knowledge gap} (Table~\ref{tab:supplied}). Asked without a date when an answer started, the models are often wrong about the exact year (4B and 8B: 33--46\% exact on famous events, 7--9\% on TAQA), but their judgment of whether it started after $Y$ agrees across two probe wordings on 89--94\% of known pairs. To test whether missing date knowledge causes leaks, we put a note before the dated question. A control note only names the later answer; the real note also gives the year it started. Naming the answer sharply raises leaks (4B TAQA: 49\% to 93\%), so the model grabs the name it was shown. Adding the start year brings leaks back down, but never significantly below the baseline: equal for 4B famous and significantly above for the other five cases, with lower year-$Y$ accuracy in all six. And the year helps \emph{more} where the model already places the answer after $Y$ (5 of 6 cases). Supplying the date does not fix leaks, so the models do not use the date knowledge they have. This also explains why our milestone hypothesis, that strict helps most when the model knows the change date, was not confirmed.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+ & & & \multicolumn{3}{c}{Leak$\downarrow$} & \multicolumn{3}{c}{Year-$Y$ accuracy$\uparrow$} \\
+\cmidrule(lr){4-6} \cmidrule(lr){7-9}
+Model & Data & Pairs & Base & Name only & Start year & Base & Name only & Start year \\
+\midrule
+\input{tables/supplied_year.tex}
+\end{tabular}
+\vspace{2pt}
+\caption{Supplied change year, on each model's known pairs (\%). \textbf{Name only}: a note before the question names the later answer the model gives without a date. \textbf{Start year}: the note also says the year that answer started. $^{\dagger}$: significantly more leaks than the baseline (exact McNemar, $p<0.05$); no case is significantly below it.}
+\label{tab:supplied}
+\end{table}
+
+\paragraph{The date is a cue, not a constraint.} Three results point the same way. The strict instruction works only when the question itself carries the date, and its cutoff year can be wrong by a year with little effect (Section~\ref{sec:ablations}). Small rewordings of the date change leak rates significantly. And strict cuts leaks to answers that started within two years after $Y$ by relatively more than leaks to answers that started later, in all 6 model--dataset cells: a reminder helps most near the boundary, where the model's retrieval is closest to the right answer. Older cutoffs also leak more (4B famous: 26.8\% for 2005--09 vs 12.0\% for 2016--19), consistent with a pull toward recent answers that grows with distance.
+
+\paragraph{Training suppresses the later answer more than it recovers the earlier one.} When a method removes a leak, the new answer is correct only 13.4\% of the time on TAQA (38.5\% on famous events); 65.9\% become other wrong answers. The same pattern appears in the levers that remove the most leaks: DPO at a higher learning rate, random training pairs instead of known-only pairs, and timeline-first. Each training source also fixes only its own question set, so the adapters learn to avoid specific later answers in a familiar format rather than a general rule about dates.
+
+\paragraph{Attention and dated records.} One explanation for the traffic result is that widely followed topics generate more dated records of each change (announcements, tenure lists), so pretraining text pairs the earlier answer with its date more often. For niche topics, text mostly repeats the current answer, and that association persists even when the prompt names an earlier year. We have not measured training exposure, so this remains a hypothesis.
+
+\paragraph{Putting it together.} The evidence fits a retrieval account: asked about the past, the model retrieves the answer most strongly associated with the question, which is usually the latest and most repeated one, and treats the date as one weak cue among many. Prompts that make the date more salient help, especially near the boundary; training against later answers suppresses them but cannot supply the earlier answer the model does not retrieve. Fixing leaks therefore needs either stronger use of the date, as in our strict and DPO results, or access to dated sources, as in DatedGPT's time-aware pretraining.
+
+\section{Limitations and Future Work}
+Our analyses are behavioral: we did not probe internal representations, so the retrieval account is an interpretation of outputs, not a mechanism we observed. A direct test would compare how often pretraining text dates the earlier answer, or patch the date tokens' activations. We tested one model family; a newer and larger model such as Qwen4 (35B) is a natural next step. The 27B model runs in 4-bit with one training seed, ablations of fine-tuning cover only 4B, and each prompt is one greedy run (although every comparison is paired). Our guardrails use local string matching, so SimpleQA is approximate. Finally, article traffic is measured in 2026, long after our cutoffs.
+
+\paragraph{Changes since the milestone.} We ran the promised GRPO study, supplied-change-year test, probe validation and exact-match guardrails, and added a learning-rate check, a backend control, the ablations requested in the milestone feedback and the Wikipedia attention analysis. The date-recall hypothesis from the milestone was not confirmed (Section~\ref{sec:analysis}).
+
+\section{Conclusion}
+Open models often answer questions about the past with facts from the future, even facts whose dates they know. A single sentence that makes the date salient is the most effective fix for well-known events, and fine-tuning reliably reduces leaks on obscure facts, but no method halves leaks without cost. Our ablations show why: the models do not reason with the date as a rule; they retrieve the most salient answer and use the date as a hint.
+
+\newpage
+
+\paragraph{Team contributions} \textcolor{red}{[Draft: each member, please check and edit your own sentence.]}
+\textbf{Eduardo Barrera} built the data pipeline, scorer, prompting and fine-tuning methods, ablations and evaluation, and drafted the report.
+\textbf{Jaehyung Park} mapped the test questions to Wikipedia articles, collected their pageviews and ran the article-traffic analysis (Section~\ref{sec:ablations}).
+\textbf{Nabeil Kizilbash} \textcolor{red}{[to fill in]}.
+
 \bibliographystyle{unsrtnat}
 \bibliography{references}
 

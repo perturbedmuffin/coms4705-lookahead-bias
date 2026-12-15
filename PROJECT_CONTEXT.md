@@ -1,21 +1,25 @@
 # Project Context
-_Last updated: 2026-12-14 (final report drafted)_
+_Last updated: 2026-12-14 (final report on Overleaf, shared)_
 
 ## What We're Working On
-### 12-14: final report (due Dec 17) drafted and pushed
-- `project_documents/final/final_report.tex`: same NeurIPS-2019 course format as the milestone (subtitle "Final Project
-  Report"); sections Intro, Related Work, Approach (+ Ablations paragraph), Experiments (main results + milestone follow-ups),
-  Ablations (strict, SFT data, Wikipedia traffic), Analysis "what explains the results" (TA ask), Limitations/Future Work
-  (Qwen4 35B only as future work, per the TA), Conclusion; tables/figures after the text; appendix = milestone date-recall table.
-- `make_final_assets.py` writes tables/{ablation_strict,ablation_sft,supplied_year,wiki}.tex and figures/ablation_strict.pdf
-  from the results .md files; table.tex, leak_rates.pdf, date_recall_table.tex, neurips_2019.sty, references.bib copied
-  from the milestone. Every number in the text checked against results files. Uses natbib \citet -> unsrtnat.
-- Body is ~4.6 pages by the milestone's estimate script; no TeX in WSL, so it is not compiled yet.
-- Blocked: Overleaf needs the owner to log in in Chrome (never enter passwords). Then read the final template project
-  6b1b5855bdc070e3f0983ac8 (page limit, required sections), upload/compile, fix, share with Jae (jp4920@columbia.edu) and
-  Nabeil (nk3309@columbia.edu) as editors, push any fixes.
-- TA meeting notes (Dec 10): no problems expected; explain what is going on under the hood; temporal ablation most impactful,
-  Wikipedia ablation for extra credit; no further work; Qwen4 35B optional (not run).
+### 12-14: final report (due Dec 17) on Overleaf, shared with the team
+- Overleaf project "COMS4705 Final Project Report" (6b208c2e0e24f506d7042b17), owner's account; Jae (jp4920@columbia.edu) and
+  Nabeil (nk3309@columbia.edu) invited as editors (pending). Compiles with 0 errors/warnings: main text ends top of page 8,
+  Team contributions + references on pages 9-10. Overleaf still has 2 unused files (date_recall_table.tex,
+  diagnostic_probes.tex; not deleted, Overleaf calls it permanent). The owner's Overleaf login is in the "EDUARDO-DESKTOP" Chrome.
+- Course template (Overleaf 6b1b5855bdc070e3f0983ac8, "COMS4705: Final Project Template (F2026)"): 6-8 pages excluding
+  references, title/abstract/figures/tables count, strict (nothing graded past page 8), NO appendix, no page break after the
+  abstract; sections Introduction, Related Works, body (you decide: approach, experiments, analysis), Conclusion; then
+  \newpage + "Team contributions" paragraph (not counted) before references. Submit PDF + code zip (<=1MB) on Gradescope,
+  tag all members. Reports are posted on the course site unless we opt out on Ed.
+- `project_documents/final/final_report.tex` follows it (subtitle "Columbia COMS 4705 Final Project"); floats sit in the text;
+  milestone date-recall table dropped (no appendix). Team contributions is a red-marked draft: Nabeil's sentence is a
+  placeholder, each member should edit theirs. GitHub copy = Overleaf copy as of 12-14; copy later Overleaf edits back.
+- `make_final_assets.py` writes tables/{ablation_strict,ablation_sft,supplied_year,wiki}.tex (each ends with \bottomrule:
+  \bottomrule right after \input gives "Misplaced \noalign") and figures/ablation_strict.pdf from the results .md files.
+- TA meeting notes (Dec 10): no problems expected; explain what is going on under the hood (Analysis section); temporal
+  ablation most impactful (= our strict-instruction ablation), Wikipedia ablation for extra credit (Jae's, done); no further
+  work; Qwen4 35B only as future work.
 
 ### 12-10: Jae's Wikipedia traffic analysis merged (PRs #3, #4; extra work the TA asked for)
 - #3 `experiments/wikipedia_pageviews/`: question-to-article mapping (19,654 rows), pageview collector, methodology README.

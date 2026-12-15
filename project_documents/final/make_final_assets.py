@@ -58,14 +58,20 @@ def pair(s: str) -> dict:
     return {"a": float(a), "b": float(b), "sig": bool(bold)}
 
 
+def pval(s: str) -> str:
+    """Holm p for a table cell: three decimals, '<0.001' below that."""
+    return "$<$0.001" if float(s) < 0.001 else f"{float(s):.3f}"
+
+
 def signed(s: str) -> str:
     """Guardrail change in points with a typeset minus: '-0.9' -> '$-$0.9'."""
     return f"$-${num(s) * -1:.1f}" if num(s) < 0 else f"{num(s):.1f}"
 
 
 def write(name: str, rows: list[str]) -> None:
+    """Table body rows plus \\bottomrule: a \\bottomrule right after \\input in the .tex gives 'Misplaced \\noalign'."""
     TAB.mkdir(exist_ok=True)
-    (TAB / name).write_text("\n".join(rows) + "\n")
+    (TAB / name).write_text("\n".join(rows + ["\\bottomrule"]) + "\n")
     print("wrote", (TAB / name).relative_to(HERE))
 
 
@@ -128,7 +134,7 @@ def wiki(text: str) -> None:
         ci = r[5].replace("-", "$-$").replace("+", "$+$")
         sci = s[4].replace("-", "$-$").replace("+", "$+$")
         rows.append(f"{r[0]} & {'Famous' if r[1] == 'famous' else 'TAQA (known)'} & {r[3].replace(',', '{,}')} & {num(r[4]):.1f} & {ci} & "
-                    f"{r[6]} & {sci} & {s[5]} \\\\")
+                    f"{pval(r[6])} & {sci} & {pval(s[5])} \\\\")
     write("wiki.tex", rows)
 
 
