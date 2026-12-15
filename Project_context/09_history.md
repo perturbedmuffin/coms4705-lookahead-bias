@@ -29,3 +29,4 @@
 - 12-14 Codex visual-clarity review of the final report; fixed all 10 items (figure text sizes, Table 1/5 widths, aligned superscripts, page layout, red banner); pushed with rebuilt PDF.
 - 12-14 Second Codex visual pass; fixed 5 quick items (Figure 1 labels and symbol, table group spacing, contributor lines, reference URL).
 - 12-14 Rewrote slogan-style headings and sentences in the final report in plain wording (owner request).
+- 12-14 Report says why the strict ablation skips 27B (strict does not lower its held-out famous or TAQA leaks). 27B gaps: 1 seed, GRPO and SFT ablation 4B only, strict ablation 4B/8B.

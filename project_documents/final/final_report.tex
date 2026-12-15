@@ -199,7 +199,7 @@ Run time, 27B & 1--1.8 h & 1--1.8 h & -- \\
 \section{Ablations}
 \label{sec:ablations}
 
-\paragraph{Strict instruction ablation} (Figure~\ref{fig:ablation}, Table~\ref{tab:abl-strict}).
+\paragraph{Strict instruction ablation} (Figure~\ref{fig:ablation}, Table~\ref{tab:abl-strict}). We run it on 4B and 8B only: on 27B, strict does not lower held-out famous leaks or TAQA leaks (Table~\ref{tab:main}), so there is little effect to take apart.
 \begin{experimentitems}
 \item \textbf{Without ``As of December $Y$''}, the instruction alone does nothing: leaks stay at the baseline for both models and both datasets.
 \item \textbf{Without the year in the instruction} (``Use only information available at that date''), leaks still drop in most cases, but much less than with the full strict prompt.
