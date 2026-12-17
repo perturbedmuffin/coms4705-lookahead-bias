@@ -1,7 +1,9 @@
 # Project Context
-_Last updated: 2026-12-16 (code ZIP plan, README)_
+_Last updated: 2026-12-16 (report and code submitted)_
 
 ## What We're Working On
+- 12-16 11:37 PM: SUBMITTED on Gradescope. Report PDF (Overleaf v140+, 10 pages, main text ends p8) and code ZIP,
+  both with Jae Park and Nabeil Kizilbash in the group (Nabeil's Gradescope email is nabeil.kizilbash@columbia.edu).
 - 12-16: code ZIP (Ed #433: not graded, kept for honor-code checks; include README + requirements.txt). Gradescope code
   upload cap: 256 files, 100 MB. Plan: fresh GitHub clone + .git, leave out results/ and configs/ (README: `git checkout -- .`),
   about 93 MB / 173 files. README rewritten for reproduction (no-GPU steps verified on a fresh clone); requirements.txt from uv.lock.
