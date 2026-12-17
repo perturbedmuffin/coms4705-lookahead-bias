@@ -1,17 +1,17 @@
 # Final report
 
-`final_report.tex` is the final project report. It follows the course's final template (Overleaf "COMS4705: Final Project Template (F2026)"): NeurIPS-2019 style, 6–8 pages including figures and tables but excluding references, no appendix, and a Team contributions paragraph before the references. The team edits it in the Overleaf project "COMS4705 Final Project Report" (https://www.overleaf.com/project/6b208c2e0e24f506d7042b17). Copy any Overleaf edits back here. `final_report.pdf` is the Overleaf build of Dec 14 (10 pages; main text ends on page 8).
+The team edits and compiles the [COMS 4705 final report in Overleaf](https://www.overleaf.com/project/6b208c2e0e24f506d7042b17). Download the current PDF there. This directory contains the supporting files and the script that generates the figures and tables.
 
-Every number comes from a generated results file:
+The course template uses NeurIPS 2019 style. The 6-8 page limit includes figures and tables and excludes references. Place team contributions before the references and omit the appendix.
 
-- Table 1 (`table.tex`) and Figure 1 (`figures/leak_rates.pdf`) are copied from `../milestone/`; their generators are `../milestone/make_tables.py` and `make_figures.py`.
+## Report assets
+
+- The main comparison in Table 2 and Figure 1 builds on the milestone table and figure scripts.
 - The other tables (`tables/*.tex`) and Figure 2 (`figures/ablation_strict.pdf`) are written by `make_final_assets.py`. It reads `results/lookahead_ablation.md`, `results/lookahead_final.md` and `results/wikipedia_popularity/report.md`.
 - Numbers in the text come from those files and from `results/lookahead_errors.md`, `results/lookahead_followups.md` and `results/lookahead_lr.md`.
 
-From the repository root:
+Run the following command from the repository root to regenerate the figures and tables.
 
 ```sh
 uv run python project_documents/final/make_final_assets.py
-cd project_documents/final
-latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build final_report.tex
 ```
