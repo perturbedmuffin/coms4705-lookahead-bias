@@ -2,6 +2,8 @@
 _Last updated: 2026-12-14 (final report on Overleaf, shared)_
 
 ## What We're Working On
+- 12-16: teammates edit in Overleaf directly; pull their edits into the repo before any upload (an upload would overwrite them).
+  Due 12-17 11:59 PM on Gradescope: Final Project Report (PDF) and Final Project Code (ZIP); tag teammates. Nabeil line still blank.
 ### 12-14: final report (due Dec 17) on Overleaf, shared with the team
 - Overleaf project "COMS4705 Final Project Report" (6b208c2e0e24f506d7042b17), owner's account; Jae (jp4920@columbia.edu) and
   Nabeil (nk3309@columbia.edu) invited as editors (pending). Compiles with 0 errors/warnings: main text ends top of page 8,

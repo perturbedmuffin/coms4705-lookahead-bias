@@ -30,3 +30,4 @@
 - 12-14 Second Codex visual pass; fixed 5 quick items (Figure 1 labels and symbol, table group spacing, contributor lines, reference URL).
 - 12-14 Rewrote slogan-style headings and sentences in the final report in plain wording (owner request).
 - 12-14 Report says why the strict ablation skips 27B (strict does not lower its held-out famous or TAQA leaks). 27B gaps: 1 seed, GRPO and SFT ablation 4B only, strict ablation 4B/8B.
+- 12-16 Accepted Nabeil (Overleaf v53-64) and Jae (v64-85) edits; removed Jae red markup; local == Overleaf v86. Gradescope: Report + Code (ZIP) due 12-17 11:59 PM, no late.
