@@ -5,7 +5,7 @@ _Last updated: 2026-12-16 (code ZIP plan, README)_
 - 12-16: code ZIP (Ed #433: not graded, kept for honor-code checks; include README + requirements.txt). Gradescope code
   upload cap: 256 files, 100 MB. Plan: fresh GitHub clone + .git, leave out results/ and configs/ (README: `git checkout -- .`),
   about 93 MB / 173 files. README rewritten for reproduction (no-GPU steps verified on a fresh clone); requirements.txt from uv.lock.
-  Repo stays private unless the team agrees: history has Jae's personal email and our working notes.
+  12-16: repo made public at the owner's request (gh repo edit), after being told history has Jae's email and our notes.
 - 12-16: teammates edit in Overleaf directly; pull their edits into the repo before any upload (an upload would overwrite them).
   Due 12-17 11:59 PM on Gradescope: Final Project Report (PDF) and Final Project Code (ZIP); tag teammates. Nabeil line still blank.
 ### 12-14: final report (due Dec 17) on Overleaf, shared with the team
