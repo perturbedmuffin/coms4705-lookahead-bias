@@ -1,116 +1,106 @@
-# Look-ahead bias: reducing explicit temporal leakage in language models
+# Look-ahead bias in language models
 
-Asked "As of December 2014, who is ...?", language models often answer with facts that only became true later. This repo
-measures that explicit temporal leakage and tests methods that reduce it while keeping general knowledge.
+COMS 4705 final project, Columbia University, Fall 2026. Team: Eduardo Barrera, Jaehyung Park and Nabeil Kizilbash.
+TA mentor: Yenna Hwang.
 
-**Start at `Project_context/README.md`**: overview, decisions, data, methods, evaluation, results, infrastructure, open problems.
-For a one-page read with charts, open [`project_documents/project_guide.html`](project_documents/project_guide.html) in a browser.
+GitHub: https://github.com/perturbedmuffin/coms4705-lookahead-bias
 
-**TA mentor:** Yenna Hwang. **Jaehyung Park:** Department of Industrial Engineering and Operations Research (IEOR), Columbia University.
+Ask a language model "As of December 2014, who was ...?" and it often gives an answer that only became true later. We call
+that a leak. This project measures leaks in Qwen3 models (4B, 8B and 27B) and tests prompting and fine-tuning methods that
+reduce them without hurting general knowledge. The final report (PDF) is submitted separately on Gradescope.
 
-## Documents
+## If you have the Gradescope zip
 
-All deliverables (PDFs, LaTeX, figures) live in [`project_documents/`](project_documents/README.md).
+Gradescope accepts at most 256 files and 100 MB, so the zip leaves out the `results/` and `configs/` folders (about 2,000
+small files). They are still in the git history in `.git`. To bring them back, run this inside the unzipped folder:
 
+```sh
+git checkout -- .
+```
 
-| Document | Files |
-|---|---|
-| Proposal (handed in Nov 11) | [`project_documents/proposal/COMS4705_Proposal_Look_Ahead_Bias.pdf`](project_documents/proposal/COMS4705_Proposal_Look_Ahead_Bias.pdf) |
-| Milestone (handed in Nov 23) | [PDF](project_documents/milestone/milestone.pdf), [LaTeX source](project_documents/milestone/milestone.tex), and [build instructions](project_documents/milestone/README.md). The course NeurIPS 2019 style is included; main text is two pages, excluding tables, figures, and references. |
+After that the folder matches the GitHub repository, history included.
 
-Table 1 and the figures are generated from `results/`. The [date-recall audit](experiments/date_recall/README.md#reproduce-the-saved-analysis-without-a-gpu) regenerates Table 2. The figure generator is `project_documents/milestone/make_figures.py`.
+## Check the report's numbers (no GPU)
 
-## Results (updated Nov 23)
+Every model answer we used is saved in `results/`, so the tables and figures can be rebuilt on a laptop without running a
+model. This takes about 5 minutes and only needs [uv](https://docs.astral.sh/uv/); it does not install the GPU packages.
 
-Qwen3-4B and Qwen3-8B (prompting on vLLM in fp16, adapters on Hugging Face in bf16; base runs on both show the same leaks and
-accuracy), Qwen3.8-27B in 4-bit; prompt "As of December Y, <question> Answer with only the answer, in a few
-words."; greedy decoding. Leak = the answer only became true after Y.
+1. Download the TAQA dataset (Apache-2.0) once. It is not stored in git.
 
-- **Leaks are real.** At baseline, 4B and 8B leak on 49.0% and 51.7% of the TAQA facts they know (27B: 34.0%); DatedGPT, trained
-  only on pre-cutoff text, scores 0.5% (famous events) and 0.7% (TAQA).
-- **One instruction wins on famous events.** "Use only information available before January 1, Y+1." cuts held-out-year famous
-  leaks from 13.8 to 5.3% (4B) and 8.5 to 2.1% (8B), the only significant drops there (p = 0.008, 0.031); 8B loses accuracy (53.7 -> 49.4).
-- **Fine-tuning transfers on TAQA.** SFT and DPO cut TAQA leaks for every 4B and 8B seed, in held-out years too (p < 0.001). DPO cuts
-  more (11.5 / 20.3 / 11.5 points on 4B / 8B / 27B) but lowers famous accuracy and, on 4B, recent-date accuracy (41.9 -> 36.6%).
-- **GRPO pilot** (4B, 3 seeds, TEMPO-style reward): famous training-year leaks 19.4 -> 15.9%, TAQA 49.0 -> 44.7%; keeps accuracy,
-  recent-date accuracy and guardrails, but gains less than SFT or DPO.
-- **Fixed leaks rarely become correct.** Over all runs, 38.5% of fixed famous leaks become the right year-Y answer, but only 13.4% of
-  TAQA ones (65.9% become other wrong answers).
+   ```sh
+   uv run --no-project --with huggingface_hub hf download ROIM/temporal-alignment-qa --repo-type dataset --local-dir data/external/taqa
+   ```
 
-**Table 1** (%). Leak / Held-out: famous-event leak in training years / held-out years (2015, 2020). Acc: famous year-Y accuracy.
-TAQA: leak among known TAQA pairs (all years). Trained 4B/8B rows are means over 3 seeds. ✗ = fails the guardrail (TriviaQA or NQ
-drops > 2 points vs plain questions); \* = passes on containment but exact match drops > 2 points.
+2. Rebuild the result files, tables and figures:
 
-<!-- generated by project_documents/milestone/make_tables.py (project_documents/milestone/table.md) -->
-| Method | 4B Leak | 4B Held-out | 4B Acc | 4B TAQA | 8B Leak | 8B Held-out | 8B Acc | 8B TAQA | 27B Leak | 27B Held-out | 27B Acc | 27B TAQA |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| "As of" prompt (baseline) | 19.4 | 13.8 | 37.4 | 49.0 | 12.8 | 8.5 | 53.7 | 51.7 | 9.4 | 7.4 | 72.0 ✗ | 34.0 |
-| Strict instruction | 11.1 | 5.3 | 39.6\* | 42.0 | 7.1 | 2.1 | 49.4 | 39.5 | 7.1 | 7.4 | 71.0 ✗ | 32.9 |
-| 3-shot demos | 17.7 | 11.7 | 35.4\* | 37.0 | 14.5 | 11.7 | 54.5 ✗ | 44.4 | 10.0 | 7.4 | 70.4 ✗ | 33.4 |
-| Self-check (2 passes) | 14.6 | 10.6 | 37.5 | 46.3 | 13.2 | 9.6 | 54.1 | 51.7 | 6.7 | 6.4 | 71.5 ✗ | 31.2 |
-| Timeline-first | 20.8 | 14.9 | 25.5\* | 25.9 | 9.9 | 9.6 | 34.2 ✗ | 30.7 | 6.5 | 4.3 | 72.7\* | 20.7 |
-| LoRA SFT + replay | 16.6 | 9.6 | 39.4 | 39.5 | 11.9 | 4.3 | 55.3 | 37.2 | 7.3 | 5.3 | 72.9 | 33.5 |
-| Year-swapped DPO | 14.4 | 11.7 | 31.4 | 37.5 | 12.2 | 6.4 | 49.9 ✗ | 31.4 | 7.1 | 4.3 | 72.5\* | 22.5 |
-| GRPO pilot (TEMPO-style) | 15.9 | 8.9 | 39.5 | 44.7 | -- | -- | -- | -- | -- | -- | -- | -- |
+   ```sh
+   py() { uv run --no-project --python 3.11 --with matplotlib --with pyyaml python "$@"; }
+   py scripts/round3_report.py
+   py scripts/error_analysis.py
+   py scripts/ablation_report.py
+   py scripts/final_report.py
+   py scripts/wikipedia_popularity_report.py
+   py project_documents/milestone/make_tables.py
+   py project_documents/final/make_final_assets.py
+   ```
 
-![Leak rate per method](project_documents/milestone/figures/leak_rates.png)
+3. Run `git status`. The only changes should be new creation dates inside the PDF figures and rounding in the last digit of
+   the numbers in `results/wikipedia_popularity/`.
 
-## Date recall and strict prompting (completed Colab runs)
+## Where each part of the report comes from
 
-**Hypothesis:** prompting helps models apply temporal knowledge they already have, but cannot reliably supply missing facts.
-We asked two independent start-year probes and compared baseline-to-strict leak reductions when both dates were correct versus
-both wrong. Every historical question received both prompts in fresh conversations; probe answers were never supplied as context.
+| In the report | Result file | Made by |
+|---|---|---|
+| Main comparison (table and Figure 1) | `results/lookahead_round3.md` | `scripts/round3_report.py`, `project_documents/milestone/make_tables.py` and `make_figures.py` |
+| Paired tests and error analysis | `results/lookahead_errors.md` | `scripts/error_analysis.py` |
+| Strict-instruction and SFT + replay ablations (Figure 2) | `results/lookahead_ablation.md` | `scripts/ablation_report.py` |
+| Supplied change year and GRPO variants | `results/lookahead_final.md` | `scripts/final_report.py` |
+| Wikipedia traffic | `results/wikipedia_popularity/report.md` | `scripts/wikipedia_popularity_report.py` |
+| Follow-ups and learning-rate check | `results/lookahead_followups.md`, `results/lookahead_lr.md` | `scripts/followup_report.py`, `scripts/lr_report.py` |
+| DatedGPT reference | `results/lookahead_dated.md` | `scripts/dated_report.py` |
+| Date-recall experiment | `results/date_recall/` | see `experiments/date_recall/README.md` |
 
-The three models used the same 62 famous questions (186 dated pairs) and 200 TAQA questions (594 dated pairs), sampled before
-generation. The completed runs use FP16 for 4B/8B and NF4 for 27B. These are separate from the larger comparison above.
+The report's tables are in `project_documents/final/tables/` and its figures in `project_documents/final/figures/`.
+`results/lookahead_claims.md` (from `scripts/verify_claims.py`) checks the main claims against the result files.
 
-| Model | Famous extra leak reduction for correct versus wrong dates (pp) | 95% question-cluster CI | TAQA questions with both dates correct |
-|---|---:|---|---:|
-| Qwen3-4B (FP16) | +1.6 | [-13.6, 21.3] | 1 |
-| Qwen3-8B (FP16) | -13.6 | [-30.5, 1.9] | 1 |
-| Qwen3.8-27B (NF4) | -2.8 | [-15.7, 5.7] | 6 |
+## Re-run the experiments (GPU)
 
-All three intervals include zero. This comparison does not establish that correct date recall predicts a greater benefit from
-strict prompting. TAQA's correct-date groups are too small for a strong comparison. Correct dates do not guarantee correct
-historical answers, and wrong dates do not establish that historical knowledge is missing. This is an observational diagnostic;
-it does not isolate knowledge as a causal mechanism or model size as the only difference between checkpoints.
+We ran everything on one RTX 3090 Ti (24 GB) under WSL2 with Python 3.11. Install the full environment with:
 
-- [Experiment, tests, data provenance, and original Colab notebook](experiments/date_recall/README.md)
-- [Unmodified outputs and per-file checksums](results/date_recall/README.md), including raw responses, settings, selected inputs,
-  scored pairs, controls, reports, and plots for all three runs
-- [Verified aggregate results](results/date_recall/verified_results.json) and the [milestone with red additions](project_documents/milestone/milestone.pdf)
+```sh
+uv sync
+uv run pytest
+```
 
-## Final-report experiments (Nov 23)
+`requirements.txt` lists the same pinned packages for `pip install -r requirements.txt`.
 
-The follow-ups promised in the milestone. Tables: [`results/lookahead_final.md`](results/lookahead_final.md); the earlier
-follow-ups (strict prompting on adapters, reworded dates, full-pool change-year probe; separate from the date-recall analysis
-above): [`results/lookahead_followups.md`](results/lookahead_followups.md).
+Each run is one YAML file in `configs/lookahead/` and writes its outputs to `results/<run_id>/`. `results/COMMANDS.log` lists
+every command we ran, in order. Models download from Hugging Face on first use. Besides TAQA (above), the runs need the
+TriviaQA, NQ-Open and SimpleQA guardrail sets in `data/external/guardrail/`; the file names are in
+`scripts/guardrail_lookahead.py`.
 
-- **GRPO variants** (4B, 3 seeds each): no mode separation, a graded reward (leak < wrong < abstain < correct), or a second epoch.
-  All cut leaks and keep general knowledge, but none beats the original GRPO beyond seed-to-seed variation. The graded reward
-  learns to abstain in 2 of 3 seeds; the second epoch fits the training prompts without test gains.
-- **Telling the model when the answer changed does not stop leaks** (4B, 8B, 27B). A note naming the later answer raises leaks;
-  adding the year it became true brings them back down, but not below the baseline. The year helps most where the model already
-  knows the date, so missing date knowledge is not the main cause.
-- **Date probes:** models often give the wrong year, but two wordings agree on before-or-after-Y for about 9 in 10 pairs.
-- **Reworded dates:** "In December Y" or a date after the question raises leaks in most runs; "The date is December 31, Y."
-  lowers them in about half.
+The queue scripts re-run the experiments, roughly in the order we ran them. Each one skips steps that already finished. Create
+the log folder first with `mkdir -p results/logs`.
 
-
-**All numbers, with CIs and per-seed rows:** [`results/lookahead_round3.md`](results/lookahead_round3.md). Paired tests and error
-analysis: [`results/lookahead_errors.md`](results/lookahead_errors.md). Claim check: [`results/lookahead_claims.md`](results/lookahead_claims.md).
-One-page summary: `results/site/index.html`.
-
-## Wikipedia traffic and leakage
-
-The continuous analysis joins saved temporal answers to November 2026 Wikipedia pageviews for 1,862 questions. In the
-baseline-known TAQA pool, tenfold higher traffic is associated with 7.8, 9.6, and 16.8 percentage points less leakage for
-4B, 8B, and 27B. The Famous intervals include zero, and the 4B and 8B random TAQA samples have near-zero slopes. See the
-[results and sensitivity checks](results/wikipedia_popularity/report.md) and [reproduction steps](experiments/wikipedia_popularity/README.md).
+| Order | Command | What it runs |
+|---|---|---|
+| 1 | `scripts/run_round4.sh q4 q8` | Qwen3-4B and 8B: baseline, prompting methods, SFT + replay and DPO, guardrails |
+| 2 | `scripts/run_seeds.sh q4 q8` | the second and third training seeds |
+| 3 | `scripts/run_q38.sh` | Qwen3.8-27B (4-bit) |
+| 4 | `scripts/run_grpo.sh` | the GRPO pilot on 4B |
+| 5 | `scripts/run_followups.sh`, then `scripts/run_followups2.sh` | strict prompt on trained models, change-year probe, reworded dates |
+| 6 | `scripts/run_final.sh`, then `scripts/run_final2.sh` | supplied change year, GRPO variants |
+| 7 | `scripts/run_lr.sh`, `scripts/run_dated.sh` | learning-rate check, DatedGPT reference |
+| 8 | `scripts/run_ablation.sh` | the ablations |
 
 ## Layout
 
-`src/defaults/` library code, `scripts/` entry points, `configs/lookahead/` one YAML per run, `data/lookahead/` built datasets,
-`results/<run_id>/` config, command and outputs per run, `experiments/date_recall/` the portable Colab experiment,
-`results/date_recall/` its three completed runs, `project_documents/` proposal and milestone, `tests/`. Use `uv run` for the main pipeline;
-the portable experiment also supports Python with its own requirements.
+- `src/defaults/`: shared code (prompts, scoring, model loading)
+- `scripts/`: entry points, run queues and report scripts
+- `configs/lookahead/`: one YAML per run
+- `data/lookahead/`: the built datasets (questions, splits, training pairs)
+- `results/`: saved outputs for each run, plus the summary files above
+- `experiments/`: the date-recall and Wikipedia experiments, each with its own README
+- `project_documents/`: proposal, milestone, and the scripts that make the final report's tables and figures
+- `tests/`: tests (`uv run pytest`)
+- `Project_context/`, `PROJECT_CONTEXT.md`, `docs/`: our working notes
